@@ -739,11 +739,22 @@
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-keen-500"></i>
                 Быстрые наборы (кликните, чтобы добавить/убрать)
               </label>
-              <button type="button" onclick="clearAllInput()" class="text-xs text-rose-500 hover:text-rose-400 font-medium flex items-center gap-1 transition-colors">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                Очистить всё
-              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" id="refresh-lists-btn" onclick="refreshDomainLists()" class="text-xs text-keen-600 dark:text-keen-400 hover:text-keen-500 font-semibold flex items-center gap-1 transition-colors" title="Обновить списки российских доменов и пересобрать части по 300 строк">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  Обновить списки
+                </button>
+                <button type="button" onclick="clearAllInput()" class="text-xs text-rose-500 hover:text-rose-400 font-medium flex items-center gap-1 transition-colors">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  Очистить всё
+                </button>
+              </div>
             </div>
+            <div id="preset-chips-container" class="flex flex-wrap gap-2"></div>
+            <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+              Примечание: встроенные «Списки доменных имён» KeeneticOS сами не скачивают обновления из сети — при добавлении новых доменов нажимайте <strong>«Обновить списки»</strong> и заново импортируйте изменённые части (≤ 300 доменов).
+            </p>
+          </div>
             <div id="preset-chips-container" class="flex flex-wrap gap-2"></div>
           </div>
 
@@ -1481,6 +1492,43 @@
         runDomainProcessor();
         showToast('Поле ввода очищено');
       }
+    }
+
+    function refreshDomainLists() {
+      const textarea = document.getElementById('raw-domains-input');
+      const btn = document.getElementById('refresh-lists-btn');
+      if (!textarea) return;
+
+      if (btn) {
+        const icon = btn.querySelector('svg');
+        if (icon) icon.classList.add('animate-spin');
+        setTimeout(() => {
+          if (icon) icon.classList.remove('animate-spin');
+        }, 500);
+      }
+
+      if (currentRoutingMode === 'inverse') {
+        const currentLines = textarea.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const lowerExisting = new Set(currentLines.map((l) => l.toLowerCase()));
+        const allRuDomains = PRESETS.inverse.flatMap((p) => p.domains);
+
+        if (currentLines.length === 0) {
+          textarea.value = allRuDomains.join('\n');
+        } else {
+          const nextLines = [...currentLines];
+          allRuDomains.forEach((d) => {
+            if (!lowerExisting.has(d.toLowerCase())) {
+              nextLines.push(d);
+              lowerExisting.add(d.toLowerCase());
+            }
+          });
+          textarea.value = nextLines.join('\n');
+        }
+      }
+
+      runDomainProcessor();
+      const nowTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      showToast(`Списки обновлены в ${nowTime} (частей: ${lastProcessedChunks.length})`, 'success');
     }
 
     function handleFileUpload(event) {
