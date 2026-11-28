@@ -755,8 +755,6 @@
               Примечание: встроенные «Списки доменных имён» KeeneticOS сами не скачивают обновления из сети — при добавлении новых доменов нажимайте <strong>«Обновить списки»</strong> и заново импортируйте изменённые части (≤ 300 доменов).
             </p>
           </div>
-            <div id="preset-chips-container" class="flex flex-wrap gap-2"></div>
-          </div>
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -801,14 +799,26 @@
             <div>
               <h3 class="font-bold text-lg flex items-center gap-2">
                 <i data-lucide="package-check" class="w-5 h-5 text-emerald-500"></i>
-                Готовые части (≤ 300 строк)
+                Готовые файлы (≤ 300 строк в каждом)
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Каждый блок готов к импорту в KeeneticOS</p>
+              <p id="split-limit-notice" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Если доменов больше 300, они автоматически разбиваются на отдельные файлы</p>
             </div>
-            <button type="button" id="download-all-btn" onclick="downloadAllChunks('txt')" disabled class="px-3 py-2 rounded-xl bg-keen-500 hover:bg-keen-600 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-keen-500/20 transition-all">
-              <i data-lucide="download-cloud" class="w-4 h-4"></i>
-              Скачать все (.TXT)
-            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="download-all-btn" onclick="downloadAllChunks('txt')" disabled class="px-3 py-2 rounded-xl bg-keen-500 hover:bg-keen-600 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-keen-500/20 transition-all">
+                <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                Скачать все (.TXT)
+              </button>
+              <button type="button" id="download-all-bat-btn" onclick="downloadAllChunks('bat')" disabled class="px-2.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-mono font-semibold transition-colors" title="Скачать все файлы как .BAT">
+                .BAT
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label for="max-lines-per-file" class="text-xs font-medium text-slate-600 dark:text-slate-300">
+              Строк в одном файле (макс. 300 для KeeneticOS):
+            </label>
+            <input type="number" id="max-lines-per-file" min="1" max="300" value="300" oninput="runDomainProcessor()" class="w-24 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-mono text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-keen-500" />
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800">
@@ -1546,12 +1556,15 @@
           showToast(`Загружен файл ${file.name}`, 'success');
         }
       };
-      reader.readAsText(file, 'utf-8');
+      reader.readAsText(file);
       event.target.value = '';
     }
 
-    function processDomainList(rawText) {
-      const MAX_LINES = 300;
+    function processDomainList(rawText, maxLinesInput = 300) {
+      const parsedLimit = parseInt(maxLinesInput, 10);
+      const MAX_LINES = Number.isFinite(parsedLimit) && parsedLimit >= 1
+        ? Math.min(300, parsedLimit)
+        : 300;
       const lines = String(rawText || '').split(/\r?\n/);
       const cleanedSet = new Set();
       let nonEmptyCount = 0;
@@ -1583,6 +1596,7 @@
         totalInput: nonEmptyCount,
         uniqueCount: domains.length,
         removedCount: Math.max(0, nonEmptyCount - domains.length),
+        maxLinesPerFile: MAX_LINES,
         chunkCount: chunks.length,
         chunks
       };
@@ -1607,12 +1621,18 @@
       const rawText = document.getElementById('raw-domains-input')?.value || '';
       const prefix = (document.getElementById('prefix-input')?.value || 'KeenRoute_VPN').trim() || 'KeenRoute_VPN';
       const iface = (document.getElementById('target-iface-input')?.value || 'Wireguard0').trim() || 'Wireguard0';
+      const limitInputEl = document.getElementById('max-lines-per-file');
+      let maxLinesVal = parseInt(limitInputEl?.value || '300', 10);
+      if (limitInputEl && Number.isFinite(maxLinesVal) && maxLinesVal > 300) {
+        maxLinesVal = 300;
+        limitInputEl.value = '300';
+      }
 
       const totalLines = rawText ? rawText.split(/\r?\n/).filter((l) => l.trim()).length : 0;
       const counterEl = document.getElementById('raw-lines-counter');
       if (counterEl) counterEl.textContent = `Строк на входе: ${totalLines}`;
 
-      const result = processDomainList(rawText);
+      const result = processDomainList(rawText, maxLinesVal);
       lastProcessedChunks = result.chunks;
       lastStats = result;
 
@@ -1620,12 +1640,23 @@
       const chunksEl = document.getElementById('stat-chunks');
       const removedEl = document.getElementById('stat-removed');
       const downloadAllBtn = document.getElementById('download-all-btn');
+      const downloadAllBatBtn = document.getElementById('download-all-bat-btn');
+      const noticeEl = document.getElementById('split-limit-notice');
       const container = document.getElementById('chunks-output-container');
 
       if (uniqueEl) uniqueEl.textContent = String(result.uniqueCount);
       if (chunksEl) chunksEl.textContent = String(result.chunkCount);
       if (removedEl) removedEl.textContent = String(result.removedCount);
       if (downloadAllBtn) downloadAllBtn.disabled = result.chunkCount === 0;
+      if (downloadAllBatBtn) downloadAllBatBtn.disabled = result.chunkCount === 0;
+
+      if (noticeEl) {
+        if (result.chunkCount > 1) {
+          noticeEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Разбито на ${result.chunkCount} отдельных файлов</span> (по ≤ ${result.maxLinesPerFile} строк в каждом)`;
+        } else {
+          noticeEl.textContent = `Если доменов больше ${result.maxLinesPerFile}, они автоматически разбиваются на отдельные файлы`;
+        }
+      }
 
       if (!container) return;
 
@@ -1644,17 +1675,17 @@
       container.innerHTML = '';
       result.chunks.forEach((chunkDomains, idx) => {
         const partName = `${prefix}_${idx + 1}`;
-        const previewText = chunkDomains.slice(0, 5).join('\n') + (chunkDomains.length > 5 ? `\n... ещё ${chunkDomains.length - 5} доменов` : '');
+        const previewText = chunkDomains.slice(0, 5).join('\n') + (chunkDomains.length > 5 ? `\n... ещё ${chunkDomains.length - 5} строк` : '');
 
         const card = document.createElement('div');
         card.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-3 animate-fade-up';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 font-mono text-xs font-bold shrink-0">#${idx + 1}</span>
-              <span class="font-mono font-semibold text-xs sm:text-sm truncate">${partName}</span>
+              <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 font-mono text-xs font-bold shrink-0">Файл #${idx + 1}</span>
+              <span class="font-mono font-semibold text-xs sm:text-sm truncate">${partName}.txt</span>
             </div>
-            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">${chunkDomains.length} / 300</span>
+            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">${chunkDomains.length} / ${result.maxLinesPerFile} строк</span>
           </div>
           <pre class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 font-mono text-[11px] text-slate-600 dark:text-slate-300 overflow-x-auto leading-relaxed">${previewText}</pre>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
