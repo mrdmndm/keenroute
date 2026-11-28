@@ -164,7 +164,7 @@
           <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">3</div>
           <div class="min-w-0">
             <div class="font-bold text-base group-hover:text-keen-500 transition-colors">3. Настройки роутера</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Интерфейс AWG • Политики • Маршрутизация и проверка</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">РУ напрямую, остальное через AWG • Авто-CLI</div>
           </div>
         </a>
       </div>
@@ -352,11 +352,11 @@
         <div>
           <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
             <i data-lucide="router" class="w-4 h-4"></i>
-            Этап 03 • Настройка туннеля и маршрутизации
+            Этап 03 • РУ напрямую, остальное через AmneziaWG + Авто-CLI
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold mt-1">3. Настройки роутера</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Добавление интерфейса AmneziaWG в KeeneticOS / Netcraze, привязка к политике подключений и загрузка списков доменов.
+            Раздельное туннелирование по доменным спискам: <strong>РУ напрямую (ISP)</strong>, всё остальное — через <strong>AmneziaWG</strong>, плюс автоматическая генерация CLI-команд из текущих доменов генератора.
           </p>
         </div>
 
@@ -372,39 +372,94 @@
               <span class="w-7 h-7 rounded-full bg-keen-500 text-white text-xs font-mono font-bold flex items-center justify-center">3.1</span>
               <i data-lucide="file-cog" class="w-4 h-4 text-keen-500"></i>
             </div>
-            <h3 class="font-bold text-base">Импорт конфигурации .conf</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              В веб-интерфейсе роутера откройте <strong>Интернет → Другие подключения</strong>, создайте подключение <strong>AmneziaWG</strong> и загрузите экспортированный файл <code class="font-mono text-keen-500">.conf</code>. Включите интерфейс и проверьте, что появился адрес сервера и обмен пакетами.
-            </p>
+            <h3 class="font-bold text-base">Интерфейс AmneziaWG</h3>
+            <ol class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+              <li>Установите компонент <strong>AmneziaWG</strong> в прошивке KeeneticOS / Netcraze.</li>
+              <li>В разделе <strong>Интернет → Другие подключения</strong> создайте интерфейс <strong>AmneziaWG</strong> и импортируйте <code class="font-mono text-keen-500">.conf</code>.</li>
+              <li>Включите интерфейс и убедитесь, что идёт рукопожатие и обмен пакетами.</li>
+            </ol>
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="w-7 h-7 rounded-full bg-keen-500 text-white text-xs font-mono font-bold flex items-center justify-center">3.2</span>
-              <i data-lucide="sliders" class="w-4 h-4 text-emerald-500"></i>
+              <i data-lucide="git-branch" class="w-4 h-4 text-emerald-500"></i>
             </div>
-            <h3 class="font-bold text-base">Политика и раздельное туннелирование</h3>
+            <h3 class="font-bold text-base">РУ напрямую, остальное — через AWG</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Перейдите в <strong>Интернет → Приоритеты подключений</strong>. Для маршрутизации по доменам создайте отдельную политику (например, <em>AWG-Split</em>), отметьте в ней туннель AmneziaWG и привяжите нужные устройства в <strong>Мои сети и Wi-Fi</strong>.
+              Политика <code class="font-mono text-keen-500">AWG-Split</code> направляет основной трафик в туннель AmneziaWG, а домены из списков РУ — напрямую через провайдера (<code class="font-mono text-emerald-500">ISP</code>).
             </p>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <code class="font-mono text-xs font-semibold text-keen-500">AWG-Split</code>
+              <button type="button" onclick="copyText('AWG-Split', 'Название политики AWG-Split скопировано')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-[11px] font-semibold transition-colors">
+                Копировать
+              </button>
+            </div>
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="w-7 h-7 rounded-full bg-keen-500 text-white text-xs font-mono font-bold flex items-center justify-center">3.3</span>
-              <i data-lucide="list-filter" class="w-4 h-4 text-amber-500"></i>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i>
             </div>
-            <h3 class="font-bold text-base">Списки доменов и проверка</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Сформируйте файлы до 300 строк в <a href="#generator" class="text-keen-500 font-semibold hover:underline">генераторе ниже</a>, загрузите их в списки доменных имён роутера для выбранной политики и проверьте внешний IP на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="text-keen-500 font-semibold hover:underline">2IP</a>.
-            </p>
+            <h3 class="font-bold text-base">Списки до 300 строк и проверка</h3>
+            <ol class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+              <li>Сформируйте чанки по <strong>≤ 300 доменов</strong> в <a href="#generator" class="text-keen-500 font-semibold hover:underline">генераторе ниже</a>.</li>
+              <li>Примените CLI-команды в консоли роутера или загрузите списки в интерфейс и сохраните конфиг.</li>
+              <li>Проверьте внешний IP на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="text-keen-500 font-semibold hover:underline">2IP</a> с подключённого устройства.</li>
+            </ol>
           </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
-          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
-          <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-            <strong>Подсказка:</strong> Если часть зарубежных сайтов открывается напрямую или не попадает в туннель, сверьте привязку устройства к политике и убедитесь, что в каждом списке доменных имён не больше 300 записей.
+        <!-- АВТО-ГЕНЕРАТОР CLI-КОМАНД ДЛЯ КОНСОЛИ РОУТЕРА -->
+        <div class="p-5 rounded-xl bg-slate-950 text-slate-100 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4 h-4 text-keen-400"></i>
+              <h3 class="font-bold text-sm sm:text-base">Автоматические CLI-команды из текущих доменов генератора</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="cliStatsBadge" class="px-2.5 py-1 rounded-md bg-keen-500/15 text-keen-300 border border-keen-500/30 font-mono text-[11px]">
+                0 доменов
+              </span>
+              <button type="button" id="copyCliBtn" onclick="copyCliCommands()" class="px-3 py-1.5 rounded-lg bg-keen-500 hover:bg-keen-600 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Копировать CLI
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="text-xs text-slate-400 space-y-1">
+              <span>Интерфейс AmneziaWG:</span>
+              <input id="cliAwgInterface" type="text" value="Wireguard0" class="w-full px-3 py-1.5 rounded-lg bg-[#080D19] border border-slate-700 text-slate-100 text-xs font-mono focus:outline-none focus:border-keen-500" />
+            </label>
+            <label class="text-xs text-slate-400 space-y-1">
+              <span>Прямой интерфейс (РУ):</span>
+              <input id="cliDirectInterface" type="text" value="ISP" class="w-full px-3 py-1.5 rounded-lg bg-[#080D19] border border-slate-700 text-slate-100 text-xs font-mono focus:outline-none focus:border-keen-500" />
+            </label>
+            <label class="text-xs text-slate-400 space-y-1">
+              <span>Префикс списка в роутере:</span>
+              <input id="cliListPrefix" type="text" value="ru-direct" class="w-full px-3 py-1.5 rounded-lg bg-[#080D19] border border-slate-700 text-slate-100 text-xs font-mono focus:outline-none focus:border-keen-500" />
+            </label>
+          </div>
+
+          <pre id="cliCommandsBlock" class="p-3.5 rounded-lg bg-[#050811] border border-slate-800/90 font-mono text-[11px] sm:text-xs text-slate-200 overflow-x-auto max-h-72 leading-relaxed"></pre>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-keen-500 shrink-0 mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>DNS и IPv6:</strong> Следите, чтобы домены вне списка РУ разрешались без утечек локального DNS и не обходили туннель через активный IPv6 провайдера.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <strong>Лимит 300 строк:</strong> Генератор автоматически разбивает списки по ≤ 300 доменов, чтобы каждый список корректно воспринимался роутером.
+            </div>
           </div>
         </div>
       </div>
@@ -638,6 +693,12 @@
       navigator.clipboard?.writeText(text).then(() => showToast(msg || "Скопировано!"));
     }
 
+    function copyCliCommands() {
+      const block = document.getElementById("cliCommandsBlock");
+      if (!block) return;
+      copyText(block.textContent.trim(), "CLI-команды скопированы в буфер обмена");
+    }
+
     document.getElementById("theme-toggle").addEventListener("click", () => {
       document.documentElement.classList.toggle("dark");
       lucide.createIcons();
@@ -661,6 +722,11 @@
     const autoUpdateVpnBtn = document.getElementById("autoUpdateVpnBtn");
     const autoUpdateTargetSelect = document.getElementById("autoUpdateTarget");
     const autoUpdateToggle = document.getElementById("autoUpdateToggle");
+    const cliAwgInterfaceInput = document.getElementById("cliAwgInterface");
+    const cliDirectInterfaceInput = document.getElementById("cliDirectInterface");
+    const cliListPrefixInput = document.getElementById("cliListPrefix");
+    const cliCommandsBlock = document.getElementById("cliCommandsBlock");
+    const cliStatsBadge = document.getElementById("cliStatsBadge");
 
     let prefixManuallyEdited = false;
     filePrefixInput.addEventListener("input", () => {
@@ -790,6 +856,50 @@
       URL.revokeObjectURL(url);
     }
 
+    function updateCliCommands(domains, limit) {
+      if (!cliCommandsBlock) return;
+      const awgIf = (cliAwgInterfaceInput?.value.trim() || "Wireguard0").replace(/[^a-zA-Z0-9_-]/g, "");
+      const directIf = (cliDirectInterfaceInput?.value.trim() || "ISP").replace(/[^a-zA-Z0-9_-]/g, "");
+      const listPrefix = (cliListPrefixInput?.value.trim() || "ru-direct").replace(/[^a-zA-Z0-9_-]/g, "-");
+
+      const parts = [];
+      for (let i = 0; i < domains.length; i += limit) {
+        parts.push(domains.slice(i, i + limit));
+      }
+
+      if (cliStatsBadge) {
+        cliStatsBadge.textContent = `${domains.length} доменов • ${Math.max(parts.length, 1)} список(ов)`;
+      }
+
+      const lines = [
+        `! 1. Политика AWG-Split: основной трафик идёт в AmneziaWG (${awgIf})`,
+        `ip policy AWG-Split`,
+        `ip policy AWG-Split permit global`,
+        `ip policy AWG-Split global ${awgIf}`,
+        ``
+      ];
+
+      if (parts.length === 0) {
+        lines.push(`! Добавьте домены в генератор ниже, чтобы сформировать команды списка ${listPrefix}`);
+      } else {
+        parts.forEach((part, idx) => {
+          const listName = `${listPrefix}-${idx + 1}`;
+          lines.push(`! 2.${idx + 1}. Список ${listName} (${part.length} доменов) -> напрямую в ${directIf}`);
+          lines.push(`dns-proxy route list add ${listName}`);
+          part.forEach(d => {
+            lines.push(`dns-proxy route list ${listName} domain ${d}`);
+          });
+          lines.push(`dns-proxy route list ${listName} policy AWG-Split ${directIf}`);
+          lines.push(``);
+        });
+      }
+
+      lines.push(`! 3. Сохраняем конфигурацию`);
+      lines.push(`system configuration save`);
+
+      cliCommandsBlock.textContent = lines.join("\n");
+    }
+
     function renderChunks() {
       const limit = getLimit();
       chunkLimitInput.value = limit;
@@ -802,6 +912,8 @@
       for (let i = 0; i < domains.length; i += limit) {
         parts.push(domains.slice(i, i + limit));
       }
+
+      updateCliCommands(domains, limit);
 
       if (domains.length > limit) {
         splitStatus.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-500 border border-amber-500/40";
@@ -826,6 +938,15 @@
         title.className = "font-mono text-xs font-bold";
         title.textContent = `${fileName} (${part.length})`;
 
+        const actions = document.createElement("div");
+        actions.className = "flex items-center gap-1.5 shrink-0";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs font-semibold transition-colors";
+        copyBtn.textContent = "Копировать";
+        copyBtn.addEventListener("click", () => copyText(content, `Скопирован ${fileName} (${part.length})`));
+
         const dlBtn = document.createElement("button");
         dlBtn.type = "button";
         dlBtn.className = "px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors";
@@ -836,7 +957,8 @@
         pre.className = "p-2.5 rounded-lg bg-slate-950 text-slate-200 font-mono text-[11px] max-h-40 overflow-auto m-0";
         pre.textContent = content;
 
-        header.append(title, dlBtn);
+        actions.append(copyBtn, dlBtn);
+        header.append(title, actions);
         card.append(header, pre);
         chunksContainer.appendChild(card);
       });
@@ -920,6 +1042,9 @@
     domainInput.addEventListener("input", renderChunks);
     chunkLimitInput.addEventListener("change", renderChunks);
     exportFormatSelect.addEventListener("change", renderChunks);
+    cliAwgInterfaceInput?.addEventListener("input", renderChunks);
+    cliDirectInterfaceInput?.addEventListener("input", renderChunks);
+    cliListPrefixInput?.addEventListener("input", renderChunks);
 
     domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
     renderChunks();
