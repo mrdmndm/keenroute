@@ -78,6 +78,7 @@
 
     .btn:hover { border-color: var(--accent); text-decoration: none; }
     .btn-primary { background: var(--accent); color: #061018; border-color: var(--accent); }
+    .btn-success { background: var(--accent-2); color: #05140b; border-color: var(--accent-2); }
     .btn-donate { background: #ff7a00; color: #ffffff; border-color: #ff7a00; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
 
@@ -167,12 +168,60 @@
     .section h2 { margin: 0 0 12px; font-size: 1.3rem; }
     .muted { color: var(--muted); font-size: 0.92rem; }
 
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .step-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       margin: 14px 0;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0;
     }
 
     input[type="text"], input[type="number"], textarea, select {
@@ -293,10 +342,10 @@
     </div>
 
     <nav class="nav-links">
-      <a href="#vps">VPS</a>
+      <a href="#amneziawg">AmneziaWG</a>
       <a href="#generator">Генератор списков</a>
       <a href="#ip-check">Проверка 2IP</a>
-      <a href="#guide">Инструкция</a>
+      <a href="#guide">Инструкция Keenetic</a>
       <a class="btn btn-donate btn-sm" href="https://www.donationalerts.com/r/de8989" target="_blank" rel="noopener noreferrer">
         Поддержать автора
       </a>
@@ -306,10 +355,10 @@
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#vps">VPS</a>
+    <a href="#amneziawg">AmneziaWG</a>
     <a href="#generator">Генератор списков</a>
     <a href="#ip-check">Проверка 2IP</a>
-    <a href="#guide">Инструкция</a>
+    <a href="#guide">Инструкция Keenetic</a>
     <a class="btn btn-donate btn-sm" href="https://www.donationalerts.com/r/de8989" target="_blank" rel="noopener noreferrer">
       Поддержать автора
     </a>
@@ -317,11 +366,10 @@
 
   <main class="container">
     <section class="hero" id="vps">
-      <h1>KeenRoute — настройка маршрутизации AmneziaWG на KeeneticOS</h1>
+      <h1>KeenRoute — настройка AmneziaWG и маршрутизации на KeeneticOS</h1>
       <p>
-        Клиентский генератор списков доменов и пошаговая инструкция без бэкенда. Учитывает лимит KeeneticOS
-        (до 300 записей на один список доменных имён), отсутствие автообновления внешних списков в штатном веб-интерфейсе
-        и защиту от утечек DNS/IPv6.
+        Пошаговая схема запуска собственного сервера AmneziaWG на VPS, защиты от утечек DNS/IPv6 и генератор списков
+        доменов под лимиты KeeneticOS (до 300 записей на один список доменных имён без автообновления извне).
       </p>
 
       <div class="vps-grid">
@@ -331,7 +379,7 @@
               <img src="logo.svg" alt="Логотип IWIHost" />
             </div>
             <p class="muted" style="margin: 10px 0 0;">
-              <strong>IWIHost</strong> — аренда зарубежного VPS для развёртывания сервера AmneziaWG.
+              <strong>IWIHost</strong> — аренда зарубежного VPS для сервера AmneziaWG.
             </p>
           </div>
           <div>
@@ -359,13 +407,73 @@
       </div>
     </section>
 
+    <section class="section" id="amneziawg">
+      <h2>Инструкция по развёртыванию AmneziaWG</h2>
+      <p class="muted">
+        Чтобы трафик шёл через ваш личный сервер с обфускацией протокола WireGuard и не утекал в обход правил,
+        выполните базовую настройку сервера и клиента AmneziaWG перед привязкой к роутеру Keenetic:
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>Шаг 1. Выбор и подготовка VPS</h3>
+          <p>
+            Арендуйте VPS в нужной локации (через <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer">IWIHost</a>
+            или <a href="#vps">AdminVPS</a> с промокодом <code>OFF60</code>), выберите чистую ОС (обычно Ubuntu 22.04 / 24.04 или Debian)
+            и сохраните IP-адрес, логин и пароль/SSH-ключ.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <h3>Шаг 2. Установка AmneziaWG на сервер</h3>
+          <p>
+            Подключитесь к серверу через AmneziaVPN или по SSH и разверните протокол <strong>AmneziaWG</strong>.
+            Убедитесь, что порт туннеля открыт в фаерволе сервера и интерфейс поднялся без ошибок.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <h3>Шаг 3. Параметры обфускации и ключи</h3>
+          <p>
+            Сохраните сгенерированную конфигурацию клиента/интерфейса: ключи, endpoint, а также параметры обфускации
+            (<code>Jc</code>, <code>Jmin</code>, <code>Jmax</code>, <code>S1</code>, <code>S2</code>, <code>H1</code>–<code>H4</code>) —
+            они должны совпадать между клиентом и сервером.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <h3>Шаг 4. Защита DNS/IPv6 и маршрутизация</h3>
+          <p>
+            Отключите неиспользуемый IPv6 на интерфейсах при необходимости, задайте надёжный DNS и настройте
+            в KeeneticOS политику для туннеля и DNS-маршруты для доменов, которым нужен прямой вход через провайдера.
+          </p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Как работает связка AmneziaWG + KeeneticOS:</strong> VPN-туннель поднимается для доступа к нужным ресурсам,
+        а российские сервисы и сайты для проверки провайдера (например, <code>2ip.ru</code>) направляются через
+        «Подключение Ethernet» по спискам доменных имён и политике «Только провайдер».
+      </div>
+    </section>
+
     <section class="section" id="generator">
       <h2>Генератор списков доменов (разбивка по 300 строк)</h2>
       <p class="muted">
         Штатные списки доменных имён в KeeneticOS не обновляются автоматически из внешних источников и вмещают до 300 записей на список.
-        Нажмите <strong>«Обновить списки»</strong>, чтобы синхронизировать актуальные домены РФ для инверсного маршрута, очистить дубли
-        и автоматически разбить результат на отдельные файлы при превышении лимита строк.
+        Используйте готовый <strong>расширенный пресет РФ</strong> (более 320 сервисов: банки, Госуслуги, маркетплейсы, Яндекс, VK, операторы, медиа и <code>2ip.ru</code>) —
+        генератор автоматически очистит дубли и разобьёт список на несколько файлов по 300 строк.
       </p>
+
+      <div class="preset-bar">
+        <span class="muted"><strong>Быстрые пресеты (инверсный маршрут Direct ISP):</strong></span>
+        <button class="btn btn-success btn-sm" id="loadExtendedPresetBtn" type="button">
+          Загрузить расширенный список РФ (320+ доменов → 2 файла)
+        </button>
+        <button class="btn btn-sm" id="loadCompactPresetBtn" type="button">
+          Базовый минимум РФ (20 доменов)
+        </button>
+      </div>
 
       <div class="controls-row">
         <button class="btn btn-primary" id="updateListsBtn" type="button">Обновить списки</button>
@@ -436,7 +544,7 @@
 
       <div class="guide-step">
         <h3>3. Создание списка доменных имён (до 300 записей)</h3>
-        <p class="muted">Вставьте в список до 300 доменов (включая <code>2ip.ru</code> для проверки провайдера) и сохраните.</p>
+        <p class="muted">Вставьте в список до 300 доменов (включая <code>2ip.ru</code> для проверки провайдера) и сохраните. Если частей больше одной — создайте отдельные списки <code>ru_domains_1</code>, <code>ru_domains_2</code> и привяжите каждый к «Подключение Ethernet».</p>
         <img src="32.DhlWgObi_6Buwx.webp" alt="Создание списка доменных имён в KeeneticOS" />
       </div>
 
@@ -485,7 +593,7 @@
   </main>
 
   <script>
-    const DEFAULT_RU_DOMAINS = [
+    const COMPACT_RU_DOMAINS = [
       "2ip.ru",
       "gosuslugi.ru",
       "nalog.gov.ru",
@@ -506,6 +614,77 @@
       "hh.ru",
       "dns-shop.ru",
       "citilink.ru"
+    ];
+
+    const EXTENDED_RU_DOMAINS = [
+      "2ip.ru", "2ip.io", "myip.ru", "yandex.ru", "ya.ru", "yandex.net", "yandex.com",
+      "gosuslugi.ru", "esia.gosuslugi.ru", "lkfl2.nalog.ru", "nalog.gov.ru", "nalog.ru",
+      "mos.ru", "ag.mos.ru", "emias.info", "uslugi.mosreg.ru", "pfr.gov.ru", "sfr.gov.ru",
+      "fssp.gov.ru", "gibdd.ru", "mvd.ru", "rosreestr.gov.ru", "pochta.ru", "russianpost.ru",
+      "cbr.ru", "rzd.ru", "pass.rzd.ru", "ticket.rzd.ru", "aeroflot.ru", "s7.ru", "pobeda.aero",
+      "utair.ru", "uralairlines.ru", "avtodor-tr.ru", "platon.ru", "gosweb.ru", "gost.ru",
+      "sberbank.ru", "online.sberbank.ru", "sber.ru", "sberid.ru", "spasibosberbank.ru",
+      "tbank.ru", "tinkoff.ru", "acdn.tinkoff.ru", "alfabank.ru", "alfa.me", "vtb.ru",
+      "online.vtb.ru", "gazprombank.ru", "raiffeisen.ru", "open.ru", "sovcombank.ru",
+      "halvacard.ru", "psbank.ru", "rshb.ru", "mkb.ru", "rosbank.ru", "unicreditbank.ru",
+      "otpbank.ru", "home.bank", "rencredit.ru", "pochtabank.ru", "mtsbank.ru", "ozon.bank",
+      "finance.ozon.ru", "bank.yandex.ru", "yoomoney.ru", "yookassa.ru", "qiwi.com",
+      "mirconnect.ru", "nspk.ru", "sbp.nspk.ru", "moex.com", "bcs.ru", "finam.ru",
+      "ozon.ru", "ozone.ru", "ozonusercontent.com", "wildberries.ru", "wb.ru", "wbbasket.ru",
+      "market.yandex.ru", "lavka.yandex.ru", "eda.yandex.ru", "go.yandex", "taxi.yandex.ru",
+      "megamarket.ru", "sbermegamarket.ru", "kuper.ru", "sbermarket.ru", "samokat.ru",
+      "avito.ru", "youla.ru", "cian.ru", "domclick.ru", "realty.yandex.ru", "auto.ru",
+      "drom.ru", "exist.ru", "emex.ru", "autodoc.ru", "dns-shop.ru", "citilink.ru",
+      "mvideo.ru", "eldorado.ru", "re-store.ru", "biggeek.ru", "regard.ru", "onlinetrade.ru",
+      "nix.ru", "holodilnik.ru", "lamoda.ru", "sportmaster.ru", "detmir.ru", "goldapple.ru",
+      "letu.ru", "rivegauche.ru", "magnit.ru", "x5.ru", "5ka.ru", "perekrestok.ru",
+      "vprok.ru", "lenta.com", "vkusvill.ru", "okeydostavka.ru", "auchan.ru", "metro-cc.ru",
+      "globus.ru", "azbukavkusa.ru", "dodo.pizza", "dodopizza.ru", "rostics.ru", "vkusnoitochka.ru",
+      "cdek.ru", "boxberry.ru", "dellin.ru", "pecom.ru", "dpd.ru", "5post.ru",
+      "disk.yandex.ru", "mail.yandex.ru", "id.yandex.ru", "passport.yandex.ru", "music.yandex.ru",
+      "kinopoisk.ru", "hd.kinopoisk.ru", "plus.yandex.ru", "maps.yandex.ru", "yandex.maps",
+      "translate.yandex.ru", "pogoda.yandex.ru", "afisha.yandex.ru", "travel.yandex.ru",
+      "practicum.yandex.ru", "cloud.yandex.ru", "metrika.yandex.ru", "direct.yandex.ru",
+      "vk.com", "vk.ru", "vkvideo.ru", "vkplay.ru", "my.games", "ok.ru", "odnoklassniki.ru",
+      "dzen.ru", "zen.yandex.ru", "mail.ru", "e.mail.ru", "cloud.mail.ru", "my.mail.ru",
+      "rambler.ru", "lenta.ru", "gazeta.ru", "championat.com", "sports.ru", "sportbox.ru",
+      "ivi.ru", "okko.tv", "wink.ru", "kion.ru", "start.ru", "premier.one", "more.tv",
+      "amediateka.ru", "rutube.ru", "smotrim.ru", "1tv.ru", "ntv.ru", "matchtv.ru",
+      "ctc.ru", "tnt-online.ru", "friday.ru", "ren.tv", "zvuk.com", "litres.ru",
+      "mybook.ru", "bookmate.ru", "stroki.mts.ru",
+      "mts.ru", "lk.mts.ru", "megafon.ru", "lk.megafon.ru", "beeline.ru", "tele2.ru",
+      "t2.ru", "yota.ru", "rt.ru", "rostelecom.ru", "dom.ru", "ertelecom.ru",
+      "ttk.ru", "akado.ru", "mgts.ru", "onlime.ru", "skynet.ru", "ufanet.ru", "tattelecom.ru",
+      "hh.ru", "superjob.ru", "rabota.ru", "aviasales.ru", "tutu.ru", "onetwotrip.com",
+      "ostrovok.ru", "sutochno.ru", "101hotels.com", "2gis.ru", "2gis.com",
+      "gismeteo.ru", "rp5.ru", "kp.ru", "rbc.ru", "kommersant.ru", "vedomosti.ru",
+      "iz.ru", "ria.ru", "tass.ru", "interfax.ru", "fontanka.ru", "ngs.ru", "e1.ru",
+      "74.ru", "29.ru", "161.ru", "63.ru", "59.ru", "nn.ru", "gorodrabot.ru",
+      "timeweb.com", "timeweb.cloud", "reg.ru", "nic.ru", "beget.com", "selectel.ru",
+      "firstvds.ru", "vdsina.ru", "ispserver.com", "kaspersky.ru", "drweb.ru",
+      "1c.ru", "1c-bitrix.ru", "bitrix24.ru", "kontur.ru", "sbis.ru", "moedelo.org",
+      "elba.kontur.ru", "consultant.ru", "garant.ru", "ucheba.ru", "uchi.ru",
+      "yaklass.ru", "foxford.ru", "skillbox.ru", "geekbrains.ru", "netology.ru",
+      "stepik.org", "habr.com", "vc.ru", "dtf.ru", "pikabu.ru", "yaplakal.com",
+      "drive2.ru", "ixbt.com", "3dnews.ru", "4pda.to", "overclockers.ru", "playground.ru",
+      "stopgame.ru", "igromania.ru", "kanobu.ru", "cybersport.ru", "livelib.ru",
+      "irecommend.ru", "otzovik.com", "flamp.ru", "zoon.ru", "prodoctorov.ru",
+      "sberhealth.ru", "docdoc.ru", "invitro.ru", "gemotest.ru", "helix.ru", "kdl.ru",
+      "apteka.ru", "eapteka.ru", "zdravcity.ru", "rigla.ru", "366.ru", "planetazdorovo.ru",
+      "gorzdrav.org", "stolichki.ru", "maksavit.ru", "vitaexpress.ru", "april-apteka.ru",
+      "petshop.ru", "4lapy.ru", "bethowen.ru", "vseinstrumenti.ru", "lemanapro.ru",
+      "leroymerlin.ru", "petrovich.ru", "obi.ru", "hoff.ru", "askona.ru", "ormatek.com",
+      "divan.ru", "stolplit.ru", "kuchenland.ru", "fix-price.com", "fix-price.ru",
+      "famila.ru", "kari.com", "rendez-vous.ru", "ecco.ru", "ralf.ru", "ostin.com",
+      "gloria-jeans.ru", "befree.ru", "zarina.ru", "love-republic.ru", "sela.ru",
+      "lime-shop.com", "12storeez.com", "henderson.ru", "colins.ru", "fundayshop.com",
+      "zolla.com", "incity.ru", "baon.ru", "finn-flare.ru", "tervolina.ru", "tamaris.ru",
+      "sokolov.ru", "sunlight.net", "585zolotoy.ru", "adamant.ru", "miuz.ru",
+      "chitai-gorod.ru", "labirint.ru", "book24.ru", "respublica.ru", "leonardo.ru",
+      "komus.ru", "officemag.ru", "krasnykarandash.ru", "peredvizhnik.ru", "muztorg.ru",
+      "pult.ru", "doctorhead.ru", "bigtv.ru", "technopark.ru", "bork.ru", "polaris.ru",
+      "redmond.company", "kitfort.ru", "haier.com", "kuppersberg.ru", "korting.ru",
+      "sberdevices.ru", "alice.yandex.ru", "smart-home.yandex.ru", "tuya.ru"
     ];
 
     const domainInput = document.getElementById("domainInput");
@@ -572,12 +751,12 @@
         parts.push(domains.slice(i, i + limit));
       }
 
-      if (domains.length > 300) {
+      if (domains.length > limit) {
         splitStatus.className = "status-badge warn";
-        splitStatus.textContent = `Превышен лимит 300 строк (${domains.length}) — разбито на ${parts.length} файлов`;
+        splitStatus.textContent = `Превышен лимит ${limit} строк (${domains.length}) — разбито на ${parts.length} файлов`;
       } else {
         splitStatus.className = "status-badge";
-        splitStatus.textContent = `Строк: ${domains.length} / 300 • Файлов: ${Math.max(parts.length, 1)}`;
+        splitStatus.textContent = `Строк: ${domains.length} / ${limit} • Файлов: ${Math.max(parts.length, 1)}`;
       }
 
       chunksContainer.innerHTML = "";
@@ -609,11 +788,25 @@
       });
     }
 
+    document.getElementById("loadExtendedPresetBtn").addEventListener("click", () => {
+      const cleaned = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n"));
+      domainInput.value = cleaned.join("\n");
+      lastSyncInfo.textContent = `Загружен расширенный пресет РФ: ${cleaned.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
+      renderChunks();
+    });
+
+    document.getElementById("loadCompactPresetBtn").addEventListener("click", () => {
+      const cleaned = normalizeDomains(COMPACT_RU_DOMAINS.join("\n"));
+      domainInput.value = cleaned.join("\n");
+      lastSyncInfo.textContent = `Загружен базовый минимум РФ: ${cleaned.length} доменов`;
+      renderChunks();
+    });
+
     document.getElementById("updateListsBtn").addEventListener("click", () => {
       const current = normalizeDomains(domainInput.value);
-      const merged = Array.from(new Set([...DEFAULT_RU_DOMAINS, ...current]));
+      const merged = Array.from(new Set([...EXTENDED_RU_DOMAINS, ...current]));
       domainInput.value = merged.join("\n");
-      lastSyncInfo.textContent = `Списки обновлены: ${new Date().toLocaleTimeString("ru-RU")}`;
+      lastSyncInfo.textContent = `Списки синхронизированы: ${merged.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
       renderChunks();
     });
 
@@ -640,7 +833,7 @@
     exportFormatSelect.addEventListener("change", renderChunks);
     filePrefixInput.addEventListener("input", renderChunks);
 
-    domainInput.value = DEFAULT_RU_DOMAINS.join("\n");
+    domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
     renderChunks();
   </script>
 </body>
