@@ -426,17 +426,28 @@
       </div>
 
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Пресеты РФ (Direct ISP):</span>
-          <button type="button" id="loadExtendedPresetBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors">
-            Расширенный список РФ (300+ → несколько файлов)
-          </button>
-          <button type="button" id="loadCompactPresetBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">
-            Базовый список РФ (20 доменов)
-          </button>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Пресеты РФ (Direct ISP):</span>
+            <button type="button" id="loadExtendedPresetBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors">
+              Расширенный список РФ (300+ → несколько файлов)
+            </button>
+            <button type="button" id="loadCompactPresetBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">
+              Базовый список РФ (20 доменов)
+            </button>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            <input id="autoUpdateToggle" type="checkbox" class="rounded border-slate-300 dark:border-slate-700 text-keen-500 focus:ring-keen-500" />
+            <span>Автообновление РУ раз в 24 ч</span>
+          </label>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="autoUpdateRuBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="cloud-download" class="w-4 h-4"></i>
+            Автообновить РУ
+          </button>
           <button type="button" id="updateListsBtn" class="px-4 py-2 rounded-xl bg-keen-500 hover:bg-keen-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             Обновить списки
@@ -574,6 +585,13 @@
       "sberdevices.ru", "alice.yandex.ru", "smart-home.yandex.ru", "tuya.ru"
     ];
 
+    const RU_SOURCES = [
+      "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru",
+      "public/data/routes.json"
+    ];
+    const AUTO_UPDATE_PREF_KEY = "keenroute_ru_autoupdate_enabled";
+    const LAST_AUTO_UPDATE_KEY = "keenroute_ru_last_autoupdate_ts";
+
     function showToast(message) {
       const container = document.getElementById("toast-container");
       const el = document.createElement("div");
@@ -606,18 +624,90 @@
     const chunksContainer = document.getElementById("chunksContainer");
     const splitStatus = document.getElementById("splitStatus");
     const lastSyncInfo = document.getElementById("lastSyncInfo");
+    const autoUpdateRuBtn = document.getElementById("autoUpdateRuBtn");
+    const autoUpdateToggle = document.getElementById("autoUpdateToggle");
+
+    function cleanSingleDomain(raw) {
+      let d = String(raw || "").trim().toLowerCase();
+      d = d.replace(/^(regexp:|full:|keyword:)/, "");
+      d = d.replace(/#.*$/, "").trim();
+      d = d.replace(/^[.*]+/, "");
+      d = d.replace(/^https?:\/\//, "").replace(/\/.*$/, "").trim();
+      if (!d || !/^[a-z0-9.-]+$/.test(d) || !d.includes(".")) return "";
+      return d;
+    }
 
     function normalizeDomains(rawText) {
       const seen = new Set();
       return rawText
         .split(/\r?\n/)
-        .map(line => line.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, ""))
-        .filter(line => {
-          if (!line || line.startsWith("#")) return false;
-          if (seen.has(line)) return false;
-          seen.add(line);
+        .map(cleanSingleDomain)
+        .filter(d => {
+          if (!d || seen.has(d)) return false;
+          seen.add(d);
           return true;
         });
+    }
+
+    function parseRemoteRuDomains(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return [];
+      if (trimmed.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const sample = parsed?.ru_direct?.domains_sample;
+          if (Array.isArray(sample)) {
+            return sample.map(cleanSingleDomain).filter(Boolean);
+          }
+        } catch (_) {
+          return [];
+        }
+      }
+      return trimmed
+        .split(/\r?\n/)
+        .map(line => line.split(/\s+/)[0])
+        .map(cleanSingleDomain)
+        .filter(Boolean);
+    }
+
+    async function fetchExternalRuDomains() {
+      for (const url of RU_SOURCES) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const body = await res.text();
+          const parsed = parseRemoteRuDomains(body);
+          if (parsed.length > 0) {
+            return { domains: parsed, source: url };
+          }
+        } catch (_) {
+          // пробуем следующий источник или локальный список
+        }
+      }
+      return { domains: EXTENDED_RU_DOMAINS, source: "встроенный список РФ" };
+    }
+
+    async function runAutoUpdateRu(silent = false) {
+      const originalHtml = autoUpdateRuBtn.innerHTML;
+      autoUpdateRuBtn.disabled = true;
+      autoUpdateRuBtn.textContent = "Обновление...";
+      try {
+        const current = normalizeDomains(domainInput.value);
+        const { domains: remote, source } = await fetchExternalRuDomains();
+        const merged = Array.from(new Set([...remote, ...current]));
+        domainInput.value = merged.join("\n");
+        localStorage.setItem(LAST_AUTO_UPDATE_KEY, String(Date.now()));
+        lastSyncInfo.textContent = `Автообновление РУ (${source}): ${merged.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
+        renderChunks();
+        if (!silent) showToast(`Обновлено доменов РФ: ${merged.length}`);
+      } finally {
+        autoUpdateRuBtn.disabled = false;
+        autoUpdateRuBtn.innerHTML = originalHtml;
+        lucide.createIcons();
+      }
     }
 
     function getLimit() {
@@ -694,6 +784,18 @@
       });
     }
 
+    autoUpdateRuBtn.addEventListener("click", () => runAutoUpdateRu(false));
+
+    autoUpdateToggle.checked = localStorage.getItem(AUTO_UPDATE_PREF_KEY) === "1";
+    autoUpdateToggle.addEventListener("change", () => {
+      localStorage.setItem(AUTO_UPDATE_PREF_KEY, autoUpdateToggle.checked ? "1" : "0");
+      if (autoUpdateToggle.checked) {
+        runAutoUpdateRu(false);
+      } else {
+        showToast("Автообновление РУ при запуске отключено");
+      }
+    });
+
     document.getElementById("loadExtendedPresetBtn").addEventListener("click", () => {
       const cleaned = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n"));
       domainInput.value = cleaned.join("\n");
@@ -745,6 +847,12 @@
     domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
     renderChunks();
     lucide.createIcons();
+
+    const lastAutoUpdateTs = parseInt(localStorage.getItem(LAST_AUTO_UPDATE_KEY) || "0", 10);
+    const dayMs = 24 * 60 * 60 * 1000;
+    if (autoUpdateToggle.checked && Date.now() - lastAutoUpdateTs >= dayMs) {
+      runAutoUpdateRu(true);
+    }
   </script>
 </body>
 </html>
