@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -191,6 +191,7 @@
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div class="lg:col-span-5 space-y-4">
+            <!-- Плашка AdminVPS -->
             <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-keen-500/10 via-blue-500/5 to-transparent border border-keen-500/30 flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
@@ -225,20 +226,30 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="bg-white rounded-lg px-2.5 py-1 border border-slate-200 h-8 inline-flex items-center">
-                  <img src="logo.svg" alt="IWIHost" class="max-h-full w-auto object-contain" />
+            <!-- Плашка IWIHost -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-500/10 via-keen-500/5 to-transparent border border-slate-300/80 dark:border-slate-700/80 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-keen-500/15 text-keen-600 dark:text-keen-400 text-xs font-bold">
+                    <i data-lucide="server" class="w-3.5 h-3.5"></i> Альтернативный провайдер • VPS
+                  </div>
+                  <div class="bg-white rounded-lg px-2.5 py-1.5 border border-slate-200 h-9 flex items-center">
+                    <img src="logo.svg" alt="IWIHost" class="max-h-full w-auto object-contain" />
+                  </div>
                 </div>
-                <p class="text-xs text-slate-600 dark:text-slate-400">Альтернативный хостинг-провайдер VPS по реферальной ссылке.</p>
+                <h3 class="text-xl font-bold">Регистрация на IWIHost</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Альтернативный хостинг-провайдер виртуальных серверов по реферальной ссылке. Выберите сервер с виртуализацией <strong>KVM</strong> и чистой ОС <strong>Ubuntu 22.04 / 24.04</strong>.
+                </p>
               </div>
-              <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0">
-                IWIHost <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+
+              <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-keen-500 dark:bg-slate-800 dark:hover:bg-keen-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                Перейти к аренде на IWIHost <i data-lucide="external-link" class="w-4 h-4"></i>
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
             <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2">
               <div class="flex items-center gap-2 font-bold text-sm text-keen-500">
                 <i data-lucide="cpu" class="w-4 h-4"></i>
@@ -298,7 +309,6 @@
 
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Карточка 1: Windows -->
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
@@ -317,7 +327,6 @@
             </a>
           </div>
 
-          <!-- Карточка 2: macOS -->
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
@@ -336,7 +345,6 @@
             </a>
           </div>
 
-          <!-- Карточка 3: Linux / VPS -->
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
@@ -355,7 +363,6 @@
             </a>
           </div>
 
-          <!-- Карточка 4: Keenetic / Netcraze -->
           <div class="p-4 rounded-xl bg-keen-500/10 border border-keen-500/30 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
@@ -448,7 +455,7 @@
             <span class="w-9 h-9 rounded-xl bg-keen-500/15 text-keen-600 dark:text-keen-400 font-mono font-bold flex items-center justify-center border border-keen-500/30">3.1</span>
             <div>
               <h3 class="text-xl font-bold">Подготовка KeeneticOS, импорт .conf и маршрутизация</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Визуальный гид по интерфейсу Keenetic Hopper SE (Ethernet, IPv6, DNS-маршруты, политики и применение)</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Визуальный гид по интерфейсу Keenetic (Ethernet, IPv6, DNS-маршруты, политики и применение)</p>
             </div>
           </div>
 
@@ -466,7 +473,7 @@
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/90 dark:border-slate-800 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
-                <span id="stepper-badge" class="px-2.5 py-1 rounded-lg bg-keen-500 text-white font-mono text-xs font-bold">ШАГ 1 / 24</span>
+                <span id="stepper-badge" class="px-2.5 py-1 rounded-lg bg-keen-500 text-white font-mono text-xs font-bold">ШАГ 1 / 23</span>
                 <h4 id="stepper-title" class="font-bold text-base sm:text-lg">Подключение к интернету по Ethernet-кабелю</h4>
               </div>
               <div class="flex items-center gap-2 self-end sm:self-auto">
@@ -498,8 +505,8 @@
 
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Все скриншоты настройки KeeneticOS (24 шага, нажмите для увеличения)</h4>
-              <span class="text-xs text-slate-400">Скриншоты интерфейса Keenetic Hopper SE</span>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Все скриншоты настройки KeeneticOS (23 шага, нажмите для увеличения)</h4>
+              <span class="text-xs text-slate-400">Скриншоты интерфейса Keenetic</span>
             </div>
             <div id="screenshots-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
           </div>
@@ -652,6 +659,9 @@
     const VISUAL_STEPS = [
       { file: "27.BFkBPlfP_VVJHN.webp", title: "Подключение к интернету по Ethernet-кабелю", path: "Интернет → Кабель Ethernet", desc: "Проверьте статус основного кабельного подключения и убедитесь, что выбран приоритет «Основное подключение».", tip: "Имя подключения («Подключение Ethernet») понадобится при настройке правил маршрутизации и политик." },
       { file: "28.BEt88Lua_Z1jIo0I.webp", title: "Параметры IPv4 и отключение IPv6", path: "Интернет → Кабель Ethernet → Параметры IPv6", desc: "Для предотвращения утечек IPv6 переведите параметр «Настройка IPv6» в положение «Не используется» и сохраните настройки.", tip: "Отключение неиспользуемого IPv6 защищает от обхода туннеля через IPv6-маршруты." },
+      { file: "29.CcrkMrqm_Z8yy4L.webp", title: "Настройка интерфейса и параметров подключения", path: "Интернет → Подключения", desc: "Проверьте параметры подключения и статус интерфейса перед настройкой туннеля и списков.", tip: "Убедитесь, что основной канал работает стабильно." },
+      { file: "30.DKMjo5sQ_Z6r8wN.webp", title: "Параметры туннеля и маршрутизации", path: "Интернет → Туннели и интерфейсы", desc: "Проверьте состояние туннельного интерфейса и корректность сетевых настроек.", tip: "При импорте конфигурации .conf проверьте активность интерфейса." },
+      { file: "31.CUYazpx6_2PtXa.webp", title: "Дополнительные сетевые параметры", path: "Сетевые правила → Параметры", desc: "Проверьте дополнительные параметры маршрутизации и сетевых интерфейсов.", tip: "Сохраняйте изменения после каждой вкладки." },
       { file: "32.DhlWgObi_6Buwx.webp", title: "Создание списка доменных имён (до 300 строк)", path: "Сетевые правила → Маршрутизация → Списки доменных имён", desc: "Создайте список доменных имён и вставьте домены по одному в строке (включая 2ip.ru для проверки провайдера). Максимум — 300 записей на один список.", tip: "Если доменов больше 300, используйте генератор KeenRoute — он разобьёт список на несколько частей." },
       { file: "33.BlbcF41k_ZTViWC.webp", title: "Вкладка «Маршруты DNS» и добавление правила", path: "Сетевые правила → Маршрутизация → Маршруты DNS", desc: "Перейдите на вкладку «Маршруты DNS» и нажмите «+ Добавить» в блоке «Правила маршрутизации».", tip: "DNS-маршруты позволяют направлять трафик по доменным именам без ручного поиска всех подсетей." },
       { file: "34.BWKbS8jt_Z1C4Opp.webp", title: "Выбор списка доменов и интерфейса провайдера", path: "Параметры DNS-маршрута → Имя списка и Интерфейс", desc: "Выберите созданный список доменных имён и укажите интерфейс «Подключение Ethernet» для прямого трафика через провайдера.", tip: "Убедитесь, что выбрана нужная политика доступа." },
@@ -660,20 +670,16 @@
       { file: "37.e5-8NFc7_Kpf5L.webp", title: "Добавление политики в «Приоритетах подключений»", path: "Интернет → Приоритеты подключений → Политики доступа в интернет", desc: "Откройте «Приоритеты подключений» и нажмите «+ Добавить политику», чтобы создать отдельную политику доступа.", tip: "Отдельные политики позволяют гибко управлять маршрутизацией клиентов и сегментов." },
       { file: "38.BRD9KS1Q_Z17v7a9.webp", title: "Настройка политики «Только провайдер»", path: "Приоритеты подключений → Только провайдер", desc: "В политике «Только провайдер» оставьте отмеченным «Подключение Ethernet» и снимите отметки с VPN-подключений.", tip: "Так сайты из списка исключений гарантированно пойдут напрямую через провайдера." },
       { file: "39.B3OQHGpD_27jjs8.webp", title: "Подтверждение сохранения настроек", path: "Приоритеты подключений → Настройки сохранены", desc: "Дождитесь сообщения «Настройки сохранены» и проверьте свой IP-адрес на 2ip.ru для подтверждения работы исключений.", tip: "Если на 2ip.ru отображается адрес провайдера, настройка исключений выполнена верно." },
-      { file: "27.BFkBPlfP_VVJHN_2.webp", title: "Проверка Ethernet-подключения (повторная сверка)", path: "Интернет → Кабель Ethernet", desc: "Убедитесь, что расписание установлено «Работает постоянно», а приоритет — «Основное подключение».", tip: "Стабильный основной канал важен для корректной работы DNS-маршрутов." },
-      { file: "28.BEt88Lua_Z1jIo0I.webp", title: "Контроль параметров IPv4 и IPv6", path: "Интернет → Кабель Ethernet → Параметры IPv6", desc: "Проверьте, что IPv6 не используется, а параметры IPv4 заданы корректно.", tip: "Это исключает обход правил через IPv6." },
-      { file: "32.DhlWgObi_6Buwx_2.webp", title: "Список доменных имён: до 300 записей", path: "Сетевые правила → Маршрутизация → Списки доменных имён", desc: "Проверьте количество доменов в списке — в один список помещается не более 300 записей.", tip: "Остальные домены поместите в следующий список (например, часть 2)." },
-      { file: "33.BlbcF41k_ZTViWC_2.webp", title: "Настройка правила в «Маршрутах DNS»", path: "Сетевые правила → Маршрутизация → Маршруты DNS", desc: "Откройте «Маршруты DNS» и добавьте правило маршрутизации для созданного списка.", tip: "Правило можно привязать к нужной политике доступа." },
-      { file: "34.BWKbS8jt_Z1C4Opp_2.webp", title: "Параметры DNS-маршрута и выбор шлюза/интерфейса", path: "Параметры DNS-маршрута", desc: "Укажите имя списка доменов и интерфейс «Подключение Ethernet».", tip: "Не оставляйте пустым интерфейс, если трафик должен идти напрямую через провайдера." },
-      { file: "35.CQy8lmqy_ZI7v9i_2.webp", title: "Включение «Добавлять автоматически»", path: "Параметры DNS-маршрута → Сохранение", desc: "Активируйте «Добавлять автоматически» и сохраните параметры DNS-маршрута.", tip: "Система будет автоматически добавлять маршрут при поднятии интерфейса." },
-      { file: "36.Bd-TgY-S_1dQAfE_2.webp", title: "Активный маршрут в таблице правил", path: "Маршрутизация → Правила маршрутизации", desc: "Проверьте, что правило включено и отображается в списке активных маршрутов.", tip: "Уведомление «Настройки сохранены» подтверждает применение." },
-      { file: "37.e5-8NFc7_Kpf5L_2.webp", title: "Создание новой политики доступа", path: "Приоритеты подключений → Добавить политику", desc: "Введите название политики и сохраните её для назначения клиентам.", tip: "Поле «Имя политики» должно быть заполнено." },
-      { file: "38.BRD9KS1Q_Z17v7a9_2.webp", title: "Политика «Только провайдер» — выбор интерфейсов", path: "Приоритеты подключений → Только провайдер", desc: "Оставьте активным интерфейс провайдера и снимите галочки с туннельных подключений.", tip: "Это предотвращает уход трафика исключений в VPN." },
-      { file: "39.B3OQHGpD_27jjs8_2.webp", title: "Сохранение изменений политики", path: "Приоритеты подключений → Настройки сохранены", desc: "Дождитесь подтверждения сохранения настроек политики доступа.", tip: "После сохранения перейдите к назначению клиентов." },
-      { file: "40.DOOU__fZ_1oNHGV.webp", title: "Применение политик к клиентам сети", path: "Приоритеты подключений → Применение политик", desc: "На вкладке «Применение политик» проверьте привязку устройств к нужным политикам доступа.", tip: "Вы можете назначить политику конкретным клиентам или сегментам." },
-      { file: "36.Bd-TgY-S_1dQAfE.webp", title: "Итоговая проверка DNS-маршрутов", path: "Сетевые правила → Маршрутизация → Маршруты DNS", desc: "Убедитесь, что все части списка доменов (до 300 строк каждая) включены и привязаны к провайдеру.", tip: "При добавлении новых доменов обновите списки в генераторе KeenRoute." },
-      { file: "38.BRD9KS1Q_Z17v7a9.webp", title: "Итоговая проверка приоритетов подключений", path: "Интернет → Приоритеты подключений", desc: "Проверьте, что основное подключение и политики доступа настроены без конфликтов.", tip: "Откройте 2ip.ru для финальной проверки IP-адреса провайдера." },
-      { file: "40.DOOU__fZ_1oNHGV.webp", title: "Контроль применения политик и готовность", path: "Приоритеты подключений → Применение политик", desc: "Убедитесь, что клиенты и сервисы работают по заданным правилам: зарубежный трафик — через AmneziaWG, исключения — через провайдера.", tip: "Настройка завершена." }
+      { file: "11.BDHKQuqm_z2oyaU.webp", title: "Дополнительный шаг настройки роутера (11)", path: "Настройки роутера Keenetic", desc: "Контроль параметров подключения и маршрутизации в веб-интерфейсе роутера.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "12.BaMxVjGv_1kO61r.webp", title: "Дополнительный шаг настройки роутера (12)", path: "Настройки роутера Keenetic", desc: "Проверка параметров сетевых правил и интерфейсов.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "13.jpbqVy69_Z1rcXUX.webp", title: "Дополнительный шаг настройки роутера (13)", path: "Настройки роутера Keenetic", desc: "Настройка списков и правил маршрутизации трафика.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "14.-XBqZWoF_Z1rABaR.webp", title: "Дополнительный шаг настройки роутера (14)", path: "Настройки роутера Keenetic", desc: "Проверка параметров правила маршрутизации и выбора интерфейса.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "15.SV4X2BH0_Z11CqMn.webp", title: "Дополнительный шаг настройки роутера (15)", path: "Настройки роутера Keenetic", desc: "Сохранение и применение изменений маршрутизации.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "16.ea9GgJyj_ZPsasR.webp", title: "Дополнительный шаг настройки роутера (16)", path: "Настройки роутера Keenetic", desc: "Контроль активности правил в таблице маршрутов.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "17.CdetUkv_7FhY1X.webp", title: "Дополнительный шаг настройки роутера (17)", path: "Настройки роутера Keenetic", desc: "Настройка политик доступа в интернет.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "18.DoqDoeV-_Z1KGXWM.webp", title: "Дополнительный шаг настройки роутера (18)", path: "Настройки роутера Keenetic", desc: "Проверка приоритетов подключений для выбранной политики.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "19.II_Ioyz2_ZvtoSk.webp", title: "Дополнительный шаг настройки роутера (19)", path: "Настройки роутера Keenetic", desc: "Подтверждение сохранения изменений политики.", tip: "Нажмите на изображение, чтобы открыть его в крупном окне." },
+      { file: "20.BwWwNSM_Z2isVyx.webp", title: "Применение политик и итоговая проверка", path: "Приоритеты подключений → Применение политик", desc: "Убедитесь, что политики применены и исключения работают корректно.", tip: "Проверьте адрес через 2ip.ru." }
     ];
 
     const COMPACT_RU_DOMAINS = [
