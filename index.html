@@ -428,25 +428,42 @@
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Пресеты РФ (Direct ISP):</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Пресеты и режимы:</span>
             <button type="button" id="loadExtendedPresetBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors">
-              Расширенный список РФ (300+ → несколько файлов)
+              Расширенный список РФ (Direct)
             </button>
             <button type="button" id="loadCompactPresetBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">
               Базовый список РФ (20 доменов)
             </button>
+            <button type="button" id="loadVpnPresetBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-colors">
+              Список доменов для VPN
+            </button>
           </div>
 
-          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
-            <input id="autoUpdateToggle" type="checkbox" class="rounded border-slate-300 dark:border-slate-700 text-keen-500 focus:ring-keen-500" />
-            <span>Автообновление РУ раз в 24 ч</span>
-          </label>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+              Цель автообновления:
+              <select id="autoUpdateTarget" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                <option value="ru">РУ (Direct)</option>
+                <option value="vpn">VPN (AmneziaWG)</option>
+              </select>
+            </label>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+              <input id="autoUpdateToggle" type="checkbox" class="rounded border-slate-300 dark:border-slate-700 text-keen-500 focus:ring-keen-500" />
+              <span>Автообновление раз в 24 ч</span>
+            </label>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
           <button type="button" id="autoUpdateRuBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
             <i data-lucide="cloud-download" class="w-4 h-4"></i>
             Автообновить РУ
+          </button>
+          <button type="button" id="autoUpdateVpnBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Автообновить VPN
           </button>
           <button type="button" id="updateListsBtn" class="px-4 py-2 rounded-xl bg-keen-500 hover:bg-keen-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
@@ -585,12 +602,28 @@
       "sberdevices.ru", "alice.yandex.ru", "smart-home.yandex.ru", "tuya.ru"
     ];
 
+    const FALLBACK_VPN_DOMAINS = [
+      "youtube.com", "youtu.be", "googlevideo.com", "ytimg.com", "ggpht.com",
+      "instagram.com", "cdninstagram.com", "facebook.com", "fbcdn.net",
+      "x.com", "twitter.com", "twimg.com", "discord.com", "discordapp.com",
+      "telegram.org", "t.me", "telegram.me", "openai.com", "chatgpt.com", "oaistatic.com",
+      "claude.ai", "anthropic.com", "notion.so", "figma.com", "github.com",
+      "reddit.com", "redd.it", "twitch.tv", "spotify.com", "scdn.co", "ntc.party"
+    ];
+
     const RU_SOURCES = [
       "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru",
       "public/data/routes.json"
     ];
-    const AUTO_UPDATE_PREF_KEY = "keenroute_ru_autoupdate_enabled";
-    const LAST_AUTO_UPDATE_KEY = "keenroute_ru_last_autoupdate_ts";
+
+    const VPN_SOURCES = [
+      "https://community.antifilter.download/list/community.lst",
+      "public/data/routes.json"
+    ];
+
+    const AUTO_UPDATE_PREF_KEY = "keenroute_autoupdate_enabled";
+    const AUTO_UPDATE_TARGET_KEY = "keenroute_autoupdate_target";
+    const LAST_AUTO_UPDATE_KEY = "keenroute_last_autoupdate_ts";
 
     function showToast(message) {
       const container = document.getElementById("toast-container");
@@ -625,7 +658,21 @@
     const splitStatus = document.getElementById("splitStatus");
     const lastSyncInfo = document.getElementById("lastSyncInfo");
     const autoUpdateRuBtn = document.getElementById("autoUpdateRuBtn");
+    const autoUpdateVpnBtn = document.getElementById("autoUpdateVpnBtn");
+    const autoUpdateTargetSelect = document.getElementById("autoUpdateTarget");
     const autoUpdateToggle = document.getElementById("autoUpdateToggle");
+
+    let prefixManuallyEdited = false;
+    filePrefixInput.addEventListener("input", () => {
+      prefixManuallyEdited = true;
+      renderChunks();
+    });
+
+    function setDefaultPrefixIfUntouched(prefix) {
+      if (!prefixManuallyEdited) {
+        filePrefixInput.value = prefix;
+      }
+    }
 
     function cleanSingleDomain(raw) {
       let d = String(raw || "").trim().toLowerCase();
@@ -634,6 +681,7 @@
       d = d.replace(/^[.*]+/, "");
       d = d.replace(/^https?:\/\//, "").replace(/\/.*$/, "").trim();
       if (!d || !/^[a-z0-9.-]+$/.test(d) || !d.includes(".")) return "";
+      if (/^(\d{1,3}\.){3}\d{1,3}$/.test(d)) return "";
       return d;
     }
 
@@ -649,15 +697,17 @@
         });
     }
 
-    function parseRemoteRuDomains(text) {
+    function parseRemoteDomains(text, mode) {
       const trimmed = text.trim();
       if (!trimmed) return [];
       if (trimmed.startsWith("{")) {
         try {
           const parsed = JSON.parse(trimmed);
-          const sample = parsed?.ru_direct?.domains_sample;
-          if (Array.isArray(sample)) {
-            return sample.map(cleanSingleDomain).filter(Boolean);
+          const arr = mode === "vpn"
+            ? parsed?.vpn_tunnel?.domains_sample
+            : parsed?.ru_direct?.domains_sample;
+          if (Array.isArray(arr)) {
+            return arr.map(cleanSingleDomain).filter(Boolean);
           }
         } catch (_) {
           return [];
@@ -670,8 +720,10 @@
         .filter(Boolean);
     }
 
-    async function fetchExternalRuDomains() {
-      for (const url of RU_SOURCES) {
+    async function fetchExternalDomains(mode) {
+      const sources = mode === "vpn" ? VPN_SOURCES : RU_SOURCES;
+      const fallback = mode === "vpn" ? FALLBACK_VPN_DOMAINS : EXTENDED_RU_DOMAINS;
+      for (const url of sources) {
         try {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 8000);
@@ -679,7 +731,7 @@
           clearTimeout(timer);
           if (!res.ok) continue;
           const body = await res.text();
-          const parsed = parseRemoteRuDomains(body);
+          const parsed = parseRemoteDomains(body, mode);
           if (parsed.length > 0) {
             return { domains: parsed, source: url };
           }
@@ -687,25 +739,31 @@
           // пробуем следующий источник или локальный список
         }
       }
-      return { domains: EXTENDED_RU_DOMAINS, source: "встроенный список РФ" };
+      return {
+        domains: fallback,
+        source: mode === "vpn" ? "встроенный список VPN" : "встроенный список РФ"
+      };
     }
 
-    async function runAutoUpdateRu(silent = false) {
-      const originalHtml = autoUpdateRuBtn.innerHTML;
-      autoUpdateRuBtn.disabled = true;
-      autoUpdateRuBtn.textContent = "Обновление...";
+    async function runAutoUpdate(mode = "ru", silent = false) {
+      const activeBtn = mode === "vpn" ? autoUpdateVpnBtn : autoUpdateRuBtn;
+      const originalHtml = activeBtn.innerHTML;
+      activeBtn.disabled = true;
+      activeBtn.textContent = "Обновление...";
       try {
         const current = normalizeDomains(domainInput.value);
-        const { domains: remote, source } = await fetchExternalRuDomains();
+        const { domains: remote, source } = await fetchExternalDomains(mode);
         const merged = Array.from(new Set([...remote, ...current]));
         domainInput.value = merged.join("\n");
+        setDefaultPrefixIfUntouched(mode === "vpn" ? "vpn_domains" : "ru_domains");
         localStorage.setItem(LAST_AUTO_UPDATE_KEY, String(Date.now()));
-        lastSyncInfo.textContent = `Автообновление РУ (${source}): ${merged.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
+        const label = mode === "vpn" ? "VPN" : "РУ";
+        lastSyncInfo.textContent = `Автообновление ${label} (${source}): ${merged.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
         renderChunks();
-        if (!silent) showToast(`Обновлено доменов РФ: ${merged.length}`);
+        if (!silent) showToast(`Обновлено доменов (${label}): ${merged.length}`);
       } finally {
-        autoUpdateRuBtn.disabled = false;
-        autoUpdateRuBtn.innerHTML = originalHtml;
+        activeBtn.disabled = false;
+        activeBtn.innerHTML = originalHtml;
         lucide.createIcons();
       }
     }
@@ -784,31 +842,51 @@
       });
     }
 
-    autoUpdateRuBtn.addEventListener("click", () => runAutoUpdateRu(false));
+    autoUpdateRuBtn.addEventListener("click", () => runAutoUpdate("ru", false));
+    autoUpdateVpnBtn.addEventListener("click", () => runAutoUpdate("vpn", false));
+
+    const savedTarget = localStorage.getItem(AUTO_UPDATE_TARGET_KEY);
+    if (savedTarget === "vpn" || savedTarget === "ru") {
+      autoUpdateTargetSelect.value = savedTarget;
+    }
+    autoUpdateTargetSelect.addEventListener("change", () => {
+      localStorage.setItem(AUTO_UPDATE_TARGET_KEY, autoUpdateTargetSelect.value);
+    });
 
     autoUpdateToggle.checked = localStorage.getItem(AUTO_UPDATE_PREF_KEY) === "1";
     autoUpdateToggle.addEventListener("change", () => {
       localStorage.setItem(AUTO_UPDATE_PREF_KEY, autoUpdateToggle.checked ? "1" : "0");
       if (autoUpdateToggle.checked) {
-        runAutoUpdateRu(false);
+        runAutoUpdate(autoUpdateTargetSelect.value, false);
       } else {
-        showToast("Автообновление РУ при запуске отключено");
+        showToast("Автообновление при запуске отключено");
       }
     });
 
     document.getElementById("loadExtendedPresetBtn").addEventListener("click", () => {
       const cleaned = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n"));
       domainInput.value = cleaned.join("\n");
+      setDefaultPrefixIfUntouched("ru_domains");
       lastSyncInfo.textContent = `Загружен расширенный пресет РФ: ${cleaned.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
       renderChunks();
-      showToast(`Загружено ${cleaned.length} доменов`);
+      showToast(`Загружено ${cleaned.length} доменов РФ`);
     });
 
     document.getElementById("loadCompactPresetBtn").addEventListener("click", () => {
       const cleaned = normalizeDomains(COMPACT_RU_DOMAINS.join("\n"));
       domainInput.value = cleaned.join("\n");
+      setDefaultPrefixIfUntouched("ru_domains");
       lastSyncInfo.textContent = `Загружен базовый пресет РФ: ${cleaned.length} доменов`;
       renderChunks();
+    });
+
+    document.getElementById("loadVpnPresetBtn").addEventListener("click", () => {
+      const cleaned = normalizeDomains(FALLBACK_VPN_DOMAINS.join("\n"));
+      domainInput.value = cleaned.join("\n");
+      setDefaultPrefixIfUntouched("vpn_domains");
+      lastSyncInfo.textContent = `Загружен базовый список доменов VPN: ${cleaned.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
+      renderChunks();
+      showToast(`Загружено ${cleaned.length} доменов VPN`);
     });
 
     document.getElementById("updateListsBtn").addEventListener("click", () => {
@@ -842,7 +920,6 @@
     domainInput.addEventListener("input", renderChunks);
     chunkLimitInput.addEventListener("change", renderChunks);
     exportFormatSelect.addEventListener("change", renderChunks);
-    filePrefixInput.addEventListener("input", renderChunks);
 
     domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
     renderChunks();
@@ -851,7 +928,7 @@
     const lastAutoUpdateTs = parseInt(localStorage.getItem(LAST_AUTO_UPDATE_KEY) || "0", 10);
     const dayMs = 24 * 60 * 60 * 1000;
     if (autoUpdateToggle.checked && Date.now() - lastAutoUpdateTs >= dayMs) {
-      runAutoUpdateRu(true);
+      runAutoUpdate(autoUpdateTargetSelect.value, true);
     }
   </script>
 </body>
