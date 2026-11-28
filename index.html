@@ -159,7 +159,7 @@
           <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">3</div>
           <div class="min-w-0">
             <div class="font-bold text-base group-hover:text-keen-500 transition-colors">3. Настройки роутера</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">KeeneticOS 5.2+ • Импорт .conf • Защита DNS/IPv6</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">KeeneticOS 5.2+ • Маршруты DNS • Защита утечек</div>
           </div>
         </a>
       </div>
@@ -374,11 +374,11 @@
       <div>
         <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
           <i data-lucide="router" class="w-4 h-4"></i>
-          Этап 03 • Импорт туннеля, защита DNS и маршрутизация
+          Этап 03 • Импорт туннеля, маршруты DNS, политики и защита утечек
         </div>
         <h2 class="text-2xl sm:text-3xl font-bold mt-1">3. Настройки роутера</h2>
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Установка модуля WireGuard в KeeneticOS 5.2+, загрузка <code class="font-mono text-keen-500">.conf</code> файла, закрытие утечек DNS/IPv6 и раздельное туннелирование.
+          Установка модуля WireGuard в KeeneticOS 5.2+, импорт <code class="font-mono text-keen-500">.conf</code>, настройка маршрутов DNS и политик приоритетов, закрытие утечек и проверка через 2IP.
         </p>
       </div>
 
@@ -387,8 +387,8 @@
           <div class="flex items-center gap-3.5">
             <span class="w-9 h-9 rounded-xl bg-keen-500/15 text-keen-600 dark:text-keen-400 font-mono font-bold flex items-center justify-center border border-keen-500/30">3.1</span>
             <div>
-              <h3 class="text-xl font-bold">Подготовка KeeneticOS и импорт файла .conf</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Пошаговая визуальная инструкция для KeeneticOS 5.2+ и Legacy-режим для старых версий</p>
+              <h3 class="text-xl font-bold">Подготовка KeeneticOS, импорт .conf и маршрутизация</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Визуальный гид по 20 скриншотам интерфейса Keenetic Hopper SE (обновление, туннель, DNS-маршруты и политики)</p>
             </div>
           </div>
 
@@ -406,7 +406,7 @@
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/90 dark:border-slate-800 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
-                <span id="stepper-badge" class="px-2.5 py-1 rounded-lg bg-keen-500 text-white font-mono text-xs font-bold">ШАГ 1 / 10</span>
+                <span id="stepper-badge" class="px-2.5 py-1 rounded-lg bg-keen-500 text-white font-mono text-xs font-bold">ШАГ 1 / 20</span>
                 <h4 id="stepper-title" class="font-bold text-base sm:text-lg">Переход в «Управление» → «Настройки системы»</h4>
               </div>
               <div class="flex items-center gap-2 self-end sm:self-auto">
@@ -441,9 +441,9 @@
           </div>
 
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Все этапы настройки роутера (нажмите на любой скриншот)</h4>
-              <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">10 шагов KeeneticOS</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Все скриншоты настройки Keenetic (нажмите на любой для просмотра)</h4>
+              <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">20 экранов KeeneticOS</span>
             </div>
             <div id="steps-thumbnails-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
           </div>
@@ -539,14 +539,14 @@
         </div>
       </div>
 
-      <!-- ЗАЩИТА ОТ УТЕЧЕК DNS И IPV6 -->
+      <!-- ЗАЩИТА ОТ УТЕЧЕК DNS И IPV6 + ПРОВЕРКА ЧЕРЕЗ 2IP -->
       <div id="dns-leaks" class="scroll-mt-24 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="flex items-center gap-3.5">
             <span class="w-9 h-9 rounded-xl bg-keen-500/15 text-keen-600 dark:text-keen-400 font-mono font-bold flex items-center justify-center border border-keen-500/30 shrink-0">3.2</span>
             <div>
-              <h3 class="text-xl font-bold">Защита от утечек DNS и IPv6 на роутере и клиентах</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Обязательные настройки, чтобы домены корректно попадали в списки маршрутизации</p>
+              <h3 class="text-xl font-bold">Защита от утечек DNS и IPv6 и проверка через 2IP</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Обязательные настройки и проверка того, что сайты из исключений (например, 2ip.ru) открываются через провайдера</p>
             </div>
           </div>
 
@@ -574,7 +574,7 @@
               </p>
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 text-xs space-y-1">
                 <div class="font-semibold text-slate-700 dark:text-slate-200">Путь в KeeneticOS:</div>
-                <div class="text-slate-500 dark:text-slate-400">«Интернет» / «Сетевые правила» → «Кабель Ethernet» (или ваше WAN-подключение) → в поле <strong>IPv6</strong> выберите <strong>«Не используется»</strong>.</div>
+                <div class="text-slate-500 dark:text-slate-400">«Интернет» → «Кабель Ethernet» → «Параметры IPv6» → выберите <strong>«Не используется»</strong> (см. шаг 12).</div>
               </div>
             </div>
           </div>
@@ -634,26 +634,34 @@
           </div>
         </div>
 
-        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-800">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-keen-500/20 text-keen-400 flex items-center justify-center shrink-0">
-              <i data-lucide="radar" class="w-5 h-5"></i>
+        <!-- ПРОВЕРКА ИСКЛЮЧЕНИЙ ЧЕРЕЗ 2IP + ДИАГНОСТИКА УТЕЧЕК -->
+        <div class="p-4 sm:p-6 rounded-2xl bg-slate-900 text-white space-y-4 border border-slate-800 shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="radar" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-bold text-sm sm:text-base">Проверка исключений на 2IP и контроль утечек</h4>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-semibold">2ip.ru → IP провайдера</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Если вы добавили <code class="font-mono text-emerald-300">2ip.ru</code> в список исключений / маршрутизацию через <strong>Подключение Ethernet</strong> (Direct ISP), то при открытии <strong>2IP</strong> здесь уже должен отображаться <strong>IP-адрес вашего провайдера</strong> и ваш реальный регион/провайдер, тогда как на <code class="font-mono text-sky-300">IPLeak.net</code> и <code class="font-mono text-sky-300">BrowserLeaks</code> должен быть виден адрес VPN-сервера.
+                </p>
+              </div>
             </div>
-            <div>
-              <h4 class="font-bold text-sm sm:text-base">Проверка утечек IP, DNS и WebRTC</h4>
-              <p class="text-xs text-slate-400">После настройки откройте сервисы диагностики и убедитесь, что отображаются IP-адрес и DNS сервера VPN</p>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="https://2ip.ru" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
+                Открыть 2IP.ru (адрес провайдера) <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://ipleak.net" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                IPLeak.net <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-400"></i>
+              </a>
+              <a href="https://browserleaks.com/dns" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                BrowserLeaks DNS <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-400"></i>
+              </a>
             </div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://ipleak.net" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-              IPLeak.net <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-400"></i>
-            </a>
-            <a href="https://browserleaks.com/dns" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-              BrowserLeaks DNS <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-400"></i>
-            </a>
-            <a href="https://2ip.ru" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-              2IP.ru (проверка РФ) <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-400"></i>
-            </a>
           </div>
         </div>
       </div>
@@ -711,7 +719,7 @@
             </div>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            В «Приоритетах подключений» <strong>VPN ставится первым</strong> по умолчанию, а российские домены (<code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">.ru</code>, <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">.рф</code>, банки, Госуслуги) направляются в <strong>Основной провайдер</strong>.
+            В «Приоритетах подключений» <strong>VPN ставится первым</strong> по умолчанию, а российские домены (<code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">.ru</code>, <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">.рф</code>, банки, Госуслуги, <code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1 rounded">2ip.ru</code>) направляются в <strong>Основной провайдер</strong>.
           </p>
         </button>
       </div>
@@ -719,7 +727,7 @@
       <div id="mode-instruction-banner" class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-start gap-3 text-sm">
         <i data-lucide="info" class="w-5 h-5 text-keen-500 shrink-0 mt-0.5"></i>
         <div id="mode-instruction-text" class="text-slate-700 dark:text-slate-200">
-          <strong>Инструкция для схемы А:</strong> В веб-интерфейсе Keenetic перейдите в <em>«Сетевые правила» → «Маршрутизация»</em>, создайте правило для загруженного списка доменов и укажите интерфейс <strong>WireGuard / AmneziaWG</strong>.
+          <strong>Инструкция для схемы А:</strong> В веб-интерфейсе Keenetic перейдите в <em>«Сетевые правила» → «Маршрутизация» → «Маршруты DNS»</em>, создайте список доменных имён (до 300 записей) и направьте его через интерфейс <strong>WireGuard / AmneziaWG</strong>.
         </div>
       </div>
 
@@ -755,7 +763,7 @@
             <textarea
               id="raw-domains-input"
               rows="11"
-              placeholder="Вставьте домены, ссылки или содержимое чужих списков (по одному на строку)...&#10;Пример:&#10;https://www.youtube.com/watch?v=...&#10;# Комментарий будет удалён автоматически&#10;discord.com:443&#10;chatgpt.com"
+              placeholder="Вставьте домены, ссылки или содержимое чужих списков (по одному на строку)...&#10;Пример:&#10;https://www.youtube.com/watch?v=...&#10;# Комментарий будет удалён автоматически&#10;2ip.ru&#10;chatgpt.com"
               class="w-full rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-300 dark:border-slate-700/90 p-3.5 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-keen-500 focus:border-transparent transition-all leading-relaxed"
               oninput="runDomainProcessor()"
             ></textarea>
@@ -837,7 +845,7 @@
     <div class="max-w-5xl w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-2xl space-y-0" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-2">
-          <span id="lightbox-badge" class="px-2 py-0.5 rounded bg-keen-500 text-white font-mono text-xs font-bold">ШАГ 1 / 10</span>
+          <span id="lightbox-badge" class="px-2 py-0.5 rounded bg-keen-500 text-white font-mono text-xs font-bold">ШАГ 1 / 20</span>
           <h4 id="lightbox-title" class="font-bold text-sm sm:text-base truncate">Заголовок шага</h4>
         </div>
         <div class="flex items-center gap-2">
@@ -986,8 +994,98 @@
         title: 'Включение туннеля и проверка рукопожатия',
         path: 'Другие подключения → Wireguard → Тумблер ВКЛ',
         desc: 'Переведите переключатель рядом с подключением в активное положение. При успешном соединении статус пира загорится зелёным индикатором, пойдут счётчики трафика и обновится время «Последнее рукопожатие».',
-        tip: 'Готово! Теперь можно переходить к распределению доменов по спискам KeenRoute.',
+        tip: 'Туннель запущен! Далее настроим основной канал и маршруты исключений.',
         mockup: { menuActive: 'Другие подключения', header: 'Другие подключения', sub: '● Подключение активно • Зелёный индикатор пира', highlight: 'Отправлено / Принято • Последнее рукопожатие: 00:01:22', dialog: null }
+      },
+      {
+        num: 11,
+        file: '27.BFkBPlfP_VVJHN.webp',
+        title: 'Проверка основного подключения Ethernet',
+        path: 'Интернет → Кабель Ethernet',
+        desc: 'Откройте раздел «Интернет» → «Кабель Ethernet» и проверьте, что соединение активно (статус «ПОДКЛЮЧЕНО») и задан приоритет «Основное подключение».',
+        tip: 'Этот интерфейс используется как прямой канал (Direct ISP) для исключений и 2ip.ru.',
+        mockup: { menuActive: 'Кабель Ethernet', header: 'Подключения к интернету по Ethernet-кабелю', sub: '● ПОДКЛЮЧЕНО • Основное подключение', highlight: 'Имя провайдера: Подключение Ethernet', dialog: null }
+      },
+      {
+        num: 12,
+        file: '28.BEt88Lua_Z1jIo0I.webp',
+        title: 'Отключение IPv6 на WAN-интерфейсе',
+        path: 'Интернет → Кабель Ethernet → Параметры IPv6',
+        desc: 'Прокрутите страницу «Кабель Ethernet» до блока «Параметры IPv6» и в поле «Настройка IPv6» выберите «Не используется», затем нажмите «Сохранить».',
+        tip: 'Отключение IPv6 предотвращает утечки запросов мимо IPv4-туннеля.',
+        mockup: { menuActive: 'Кабель Ethernet', header: 'Параметры IPv4 и IPv6', sub: 'Настройка IPv4: Автоматическая (DHCP)', highlight: 'Настройка IPv6: Не используется → Сохранить', dialog: null }
+      },
+      {
+        num: 13,
+        file: '32.DhlWgObi_6Buwx.webp',
+        title: 'Создание списка доменных имён (до 300 записей)',
+        path: 'Сетевые правила → Маршрутизация → Маршруты DNS → Добавить',
+        desc: 'Перейдите в «Сетевые правила» → «Маршрутизация» → вкладка «Маршруты DNS», нажмите «Добавить» в блоке «Списки доменных имён», задайте имя списка (например, «Российские сайты 1») и вставьте до 300 доменов (включая 2ip.ru при проверке исключений).',
+        tip: 'Используйте генератор KeenRoute ниже, чтобы автоматически разбить списки на части по 300 доменов.',
+        mockup: { menuActive: 'Маршрутизация', header: 'Списки доменных имён', sub: 'Имя списка: Российские сайты 1', highlight: 'Доменные имена (до 300 записей) → Сохранить', dialog: null }
+      },
+      {
+        num: 14,
+        file: '33.BlbcF41k_ZTViWC.webp',
+        title: 'Добавление правила в блоке «Правила маршрутизации»',
+        path: 'Маршрутизация → Маршруты DNS → Правила маршрутизации → + Добавить',
+        desc: 'Убедитесь, что список доменных имён создан и отображает количество доменов, затем в блоке «Правила маршрутизации» выберите нужную политику и нажмите «+ Добавить».',
+        tip: 'Каждый список доменов привязывается к конкретному интерфейсу через правило маршрутизации.',
+        mockup: { menuActive: 'Маршрутизация', header: 'Маршруты DNS', sub: 'Список: Российские сайты 1 (300 доменов)', highlight: 'Правила маршрутизации → + Добавить', dialog: null }
+      },
+      {
+        num: 15,
+        file: '34.BWKbS8jt_Z1C4Opp.webp',
+        title: 'Выбор списка и интерфейса для DNS-маршрута',
+        path: 'Параметры DNS-маршрута → Имя списка и Интерфейс',
+        desc: 'В окне «Параметры DNS-маршрута» выберите созданный список доменов и укажите интерфейс назначения — например, «Подключение Ethernet» (для вывода исключений напрямую через провайдера).',
+        tip: 'Для выборочного туннелирования сервисов в этом поле выбирается ваш VPN-туннель.',
+        mockup: { menuActive: 'Маршрутизация', header: 'Параметры DNS-маршрута', sub: 'Имя списка: Российские сайты 1', highlight: 'Интерфейс: Подключение Ethernet', dialog: null }
+      },
+      {
+        num: 16,
+        file: '35.CQy8lmqy_ZI7v9i.webp',
+        title: 'Активация «Добавлять автоматически» и сохранение',
+        path: 'Параметры DNS-маршрута → Добавить автоматически → Сохранить',
+        desc: 'Отметьте галочку «Добавить автоматически», чтобы маршруты применялись при доступности выбранного шлюза/интерфейса, и нажмите «Сохранить».',
+        tip: 'Флаг «Добавлять автоматически» обеспечивает корректное применение DNS-маршрутов.',
+        mockup: { menuActive: 'Маршрутизация', header: 'Параметры DNS-маршрута', sub: '☑ Включить маршрут • ☑ Добавлять автоматически', highlight: 'Нажмите «Сохранить»', dialog: null }
+      },
+      {
+        num: 17,
+        file: '36.Bd-TgY-S_1dQAfE.webp',
+        title: 'Проверка активного DNS-маршрута',
+        path: 'Маршрутизация → Маршруты DNS → Правила маршрутизации',
+        desc: 'Проверьте, что правило включено (синий переключатель), указан правильный интерфейс («Подключение Ethernet») и отображается уведомление «Настройки сохранены».',
+        tip: 'Если в список добавлен 2ip.ru, при открытии 2IP в браузере уже будет отображаться IP провайдера.',
+        mockup: { menuActive: 'Маршрутизация', header: 'Маршруты DNS', sub: '● Включено • Российские сайты 1 → Подключение Ethernet', highlight: 'Добавлять автоматически: Да • Настройки сохранены', dialog: null }
+      },
+      {
+        num: 18,
+        file: '37.e5-8NFc7_Kpf5L.webp',
+        title: 'Создание политики в «Приоритетах подключений»',
+        path: 'Интернет → Приоритеты подключений → + Добавить политику',
+        desc: 'Перейдите в «Интернет» → «Приоритеты подключений» и нажмите «+ Добавить политику», чтобы задать отдельную политику доступа в интернет для клиентов или сценариев.',
+        tip: 'В разделе «Приоритеты подключений» удобно управлять резервированием и маршрутами.',
+        mockup: { menuActive: 'Приоритеты подключений', header: 'Приоритеты подключений', sub: 'Политики доступа в интернет', highlight: '+ Добавить политику → Введите имя политики', dialog: null }
+      },
+      {
+        num: 19,
+        file: '38.BRD9KS1Q_Z17v7a9.webp',
+        title: 'Настройка политики и выбор подключений',
+        path: 'Приоритеты подключений → Настройка политики',
+        desc: 'Отметьте нужные подключения в политике (например, «Подключение Ethernet» и/или ваш VPN-туннель) в зависимости от выбранной схемы маршрутизации.',
+        tip: 'В инверсной схеме («Всё через VPN, кроме РФ») VPN ставится первым, а РФ-списки идут через провайдера.',
+        mockup: { menuActive: 'Приоритеты подключений', header: 'Приоритеты подключений', sub: 'Политика: Только провайдер / VPN', highlight: 'Выбор подключений и приоритетов', dialog: null }
+      },
+      {
+        num: 20,
+        file: '39.B3OQHGpD_27jjs8.webp',
+        title: 'Сохранение и применение политики подключений',
+        path: 'Приоритеты подключений → Настройки сохранены',
+        desc: 'Проверьте активную политику по умолчанию и убедитесь, что появилось подтверждение «Настройки сохранены». Откройте 2ip.ru для проверки адреса провайдера на исключённых сайтах.',
+        tip: 'Настройка завершена — проверьте работу туннеля и исключений через 2IP.',
+        mockup: { menuActive: 'Приоритеты подключений', header: 'Приоритеты подключений', sub: 'Политика по умолчанию: Подключение Ethernet', highlight: '✓ Настройки сохранены', dialog: null }
       }
     ];
 
@@ -1015,14 +1113,16 @@
               <span class="font-extrabold tracking-widest text-[10px] text-[#0095D9]">KEENETIC</span>
               <span class="font-bold tracking-wider text-[10px] text-slate-700">HOPPER SE</span>
             </div>
-            <span class="text-[9px] font-mono text-slate-400">Шаг ${step.num}/10</span>
+            <span class="text-[9px] font-mono text-slate-400">Шаг ${step.num}/${KEENETIC_STEPS.length}</span>
           </div>
           <div class="flex-1 flex overflow-hidden">
             <div class="w-1/3 max-w-[145px] bg-[#ECEFF2] border-r border-slate-200 p-2 space-y-1 text-[9px] hidden sm:block">
               <div class="text-[#0095D9] font-bold uppercase text-[8px] pt-1">Интернет</div>
+              <div class="px-1.5 py-1 rounded ${m.menuActive === 'Кабель Ethernet' ? 'bg-white font-bold text-[#0095D9] shadow-sm' : 'text-slate-600'}">Кабель Ethernet</div>
               <div class="px-1.5 py-1 rounded ${m.menuActive === 'Другие подключения' ? 'bg-white font-bold text-[#0095D9] shadow-sm' : 'text-slate-600'}">Другие подключения</div>
+              <div class="px-1.5 py-1 rounded ${m.menuActive === 'Приоритеты подключений' ? 'bg-white font-bold text-[#0095D9] shadow-sm' : 'text-slate-600'}">Приоритеты подключений</div>
               <div class="text-[#0095D9] font-bold uppercase text-[8px] pt-1.5">Сетевые правила</div>
-              <div class="px-1.5 py-1 text-slate-600">Маршрутизация</div>
+              <div class="px-1.5 py-1 rounded ${m.menuActive === 'Маршрутизация' ? 'bg-white font-bold text-[#0095D9] shadow-sm' : 'text-slate-600'}">Маршрутизация</div>
               <div class="text-[#0095D9] font-bold uppercase text-[8px] pt-1.5">Управление</div>
               <div class="px-1.5 py-1 rounded ${m.menuActive === 'Настройки системы' ? 'bg-white font-bold text-[#0095D9] shadow-sm' : 'text-slate-600'}">Настройки системы</div>
             </div>
@@ -1284,6 +1384,7 @@
       ],
       inverse: [
         { id: 'ru-zones', label: 'Зоны .ru / .рф / .su', domains: ['.ru', '.рф', '.su'] },
+        { id: 'ip-check-2ip', label: 'Проверка IP (2ip.ru)', domains: ['2ip.ru', '2ip.io', '2ip.ua'] },
         { id: 'gos-services', label: 'Госуслуги и сервисы РФ', domains: ['gosuslugi.ru', 'esia.gosuslugi.ru', 'nalog.gov.ru', 'nalog.ru', 'mos.ru', 'pochta.ru', 'rzd.ru', 'kinopoisk.ru', 'vk.com', 'ok.ru'] },
         { id: 'ru-banks', label: 'Российские банки и СБП', domains: ['sberbank.ru', 'sber.ru', 'tbank.ru', 'tinkoff.ru', 'alfabank.ru', 'vtb.ru', 'gazprombank.ru', 'raiffeisen.ru', 'sbp.nspk.ru'] },
         { id: 'ru-marketplaces', label: 'Маркетплейсы РФ', domains: ['wildberries.ru', 'wb.ru', 'ozon.ru', 'avito.ru', 'market.yandex.ru', 'yandex.ru', 'ya.ru'] }
@@ -1312,14 +1413,14 @@
         checkSelective.className = 'w-6 h-6 rounded-full bg-keen-500 text-white flex items-center justify-center shrink-0';
         checkInverse.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-700 text-transparent flex items-center justify-center shrink-0';
         if (prefixInput && (prefixInput.value === 'KeenRoute_Direct_RU' || !prefixInput.value.trim())) prefixInput.value = 'KeenRoute_VPN';
-        bannerText.innerHTML = '<strong>Инструкция для схемы А:</strong> В веб-интерфейсе Keenetic перейдите в <em>«Сетевые правила» → «Маршрутизация»</em>, создайте правило для загруженного списка доменов и укажите интерфейс <strong>WireGuard / AmneziaWG</strong>.';
+        bannerText.innerHTML = '<strong>Инструкция для схемы А:</strong> В веб-интерфейсе Keenetic перейдите в <em>«Сетевые правила» → «Маршрутизация» → «Маршруты DNS»</em>, создайте список доменных имён и укажите интерфейс <strong>WireGuard / AmneziaWG</strong>.';
       } else {
         btnInverse.className = activeCardClass;
         btnSelective.className = inactiveCardClass;
         checkInverse.className = 'w-6 h-6 rounded-full bg-keen-500 text-white flex items-center justify-center shrink-0';
         checkSelective.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-700 text-transparent flex items-center justify-center shrink-0';
         if (prefixInput && (prefixInput.value === 'KeenRoute_VPN' || !prefixInput.value.trim())) prefixInput.value = 'KeenRoute_Direct_RU';
-        bannerText.innerHTML = '<strong>Инструкция для схемы Б (инверсный режим):</strong> В разделе <em>«Приоритеты подключений»</em> поднимите <strong>AmneziaWG / WireGuard</strong> на первое место, а списки доменов РФ направьте через интерфейс <strong>основного провайдера (Direct ISP)</strong>.';
+        bannerText.innerHTML = '<strong>Инструкция для схемы Б (инверсный режим):</strong> В разделе <em>«Приоритеты подключений»</em> поднимите <strong>AmneziaWG / WireGuard</strong> на первое место, а списки доменов РФ и <strong>2ip.ru</strong> направьте через интерфейс <strong>основного провайдера (Direct ISP)</strong>.';
       }
 
       renderPresetChips();
