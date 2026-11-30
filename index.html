@@ -397,18 +397,48 @@
           <span class="text-xs text-slate-500 dark:text-slate-400">Базовый шлюз политики — туннель AmneziaWG, исключение — списки РУ</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <span class="w-7 h-7 rounded-full bg-keen-500 text-white text-xs font-mono font-bold flex items-center justify-center">3.1</span>
               <i data-lucide="file-cog" class="w-4 h-4 text-keen-500"></i>
             </div>
-            <h3 class="font-bold text-base">Интерфейс AmneziaWG</h3>
-            <ol class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
-              <li>Убедитесь, что на Вашем роутере выполнена настройка, согласно <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/" target="_blank" rel="noopener noreferrer" class="font-bold text-keen-500 hover:underline">Инструкции</a> и KeeneticOS обновлена до версии 5.xx</li>
-              <li>В разделе <strong>Интернет → Другие подключения</strong> создайте подключение <strong>AmneziaWG</strong> и загрузите файл <code class="font-mono text-keen-500">.conf</code>.</li>
-              <li>Включите интерфейс и убедитесь, что идёт рукопожатие и обмен пакетами.</li>
-            </ol>
+            <h3 class="font-bold text-base">Устанавливаем Amnezia VPN</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Нажимаем кнопку <strong>«+»</strong>.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" class="w-full h-full object-contain" />
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Далее выбираем <strong>Self-hosted VPN</strong>.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="01.png" alt="Выбор Self-hosted VPN" class="w-full h-full object-contain" />
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Вводим IP-адрес, логин и пароль сервера из письма хостера. Далее жмём <strong>«Продолжить»</strong>.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" class="w-full h-full object-contain" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="2.png" alt="Выбор ручного типа установки" class="w-full h-full object-contain" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="2.1.png" alt="Выбор протокола и порта установки" class="w-full h-full object-contain" />
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Тип установки — ручная. Протокол — <strong>AmneziaWG</strong>, порт по умолчанию и нажимаем <strong>«Установить»</strong>.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Создаём конфигурацию для роутера: жмём <strong>«Поделиться»</strong>, выбираем <strong>Оригинальный формат AmneziaWG</strong> и сохраняем файл <code class="font-mono text-keen-500">.conf</code>.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="3.png" alt="Экспорт конфигурации в оригинальном формате AmneziaWG" class="w-full h-full object-contain" />
+            </div>
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-3">
