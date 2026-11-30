@@ -50,6 +50,17 @@
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <div id="image-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center cursor-zoom-out">
+    <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center gap-3 cursor-default">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть изображение" class="self-end px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 flex items-center gap-1.5">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Закрыть</span>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full object-contain rounded-xl border border-slate-700 bg-slate-950 shadow-2xl" />
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 text-center"></p>
+    </div>
+  </div>
+
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B1120]/85 glass-panel">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3 group shrink-0">
@@ -408,26 +419,26 @@
               Нажимаем кнопку <strong>«+»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" class="w-full h-full object-contain" />
+              <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Далее выбираем <strong>Self-hosted VPN</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="01.png" alt="Выбор Self-hosted VPN" class="w-full h-full object-contain" />
+              <img src="01.png" alt="Выбор Self-hosted VPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Вводим IP-адрес, логин и пароль сервера из письма хостера. Далее жмём <strong>«Продолжить»</strong>.
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" class="w-full h-full object-contain" />
+                <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="2.png" alt="Выбор ручного типа установки" class="w-full h-full object-contain" />
+                <img src="2.png" alt="Выбор ручного типа установки" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="2.1.png" alt="Выбор протокола и порта установки" class="w-full h-full object-contain" />
+                <img src="2.1.png" alt="Выбор протокола и порта установки" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -437,7 +448,23 @@
               Создаём конфигурацию для роутера: жмём <strong>«Поделиться»</strong>, выбираем <strong>Оригинальный формат AmneziaWG</strong> и сохраняем файл <code class="font-mono text-keen-500">.conf</code>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="3.png" alt="Экспорт конфигурации в оригинальном формате AmneziaWG" class="w-full h-full object-contain" />
+              <img src="3.png" alt="Экспорт конфигурации в оригинальном формате AmneziaWG" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+            </div>
+
+            <div class="p-4 rounded-xl bg-red-500/10 border-2 border-red-500/70 space-y-2 text-xs sm:text-sm text-red-950 dark:text-red-100">
+              <div class="flex items-center gap-2 font-bold text-red-600 dark:text-red-400">
+                <i data-lucide="alert-octagon" class="w-4 h-4 shrink-0"></i>
+                <span>Если появилась ошибка 305</span>
+              </div>
+              <p class="leading-relaxed">
+                Если на этом этапе появляется ошибка 305, сначала попробуйте подключиться к вашему VPS-серверу по SSH.
+              </p>
+              <p class="leading-relaxed">
+                Если подключение тоже не работает, скорее всего, проблема с доступностью IP-адреса сервера.
+              </p>
+              <p class="leading-relaxed">
+                В таком случае можно обратиться в поддержку AdminVPS с просьбой заменить IP-адрес. Либо удалить неработающий сервер прямо в AdminVPS, при удалении указать, что сервер недоступен из России по SSH, а затем создать новый сервер там же.
+              </p>
             </div>
           </div>
 
@@ -692,6 +719,28 @@
     const AUTO_UPDATE_PREF_KEY = "keenroute_autoupdate_enabled";
     const AUTO_UPDATE_TARGET_KEY = "keenroute_autoupdate_target";
     const LAST_AUTO_UPDATE_KEY = "keenroute_last_autoupdate_ts";
+
+    function openLightbox(src, alt) {
+      const modal = document.getElementById("image-lightbox");
+      const img = document.getElementById("lightbox-img");
+      const caption = document.getElementById("lightbox-caption");
+      img.src = src;
+      img.alt = alt || "";
+      caption.textContent = alt || "";
+      modal.classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("image-lightbox");
+      const img = document.getElementById("lightbox-img");
+      modal.classList.add("hidden");
+      img.src = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
 
     function showToast(message) {
       const container = document.getElementById("toast-container");
