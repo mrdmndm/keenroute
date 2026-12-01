@@ -93,6 +93,10 @@
           <i data-lucide="split" class="w-4 h-4 text-keen-500"></i>
           Генератор маршрутов
         </a>
+        <a href="#errors" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
+          <i data-lucide="wrench" class="w-4 h-4 text-keen-500"></i>
+          Ошибки и решения
+        </a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -115,6 +119,7 @@
       <a href="#step-amnezia" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">2. Настройки Amnezia</a>
       <a href="#step-router" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">3. Настройки роутера</a>
       <a href="#generator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Генератор маршрутов KeenRoute</a>
+      <a href="#errors" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Ошибки и решения</a>
       <a href="https://www.donationalerts.com/r/de8989" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-500 hover:bg-amber-500/10">Поддержать автора</a>
     </div>
   </header>
@@ -619,6 +624,54 @@
         <div id="chunksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
+
+    <!-- ОШИБКИ И РЕШЕНИЯ -->
+    <section id="errors" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            Справочник устранения неполадок
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Ошибки и решения</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Что ломается при настройке VPN и маршрутизации на роутере и как это исправить. Введите запрос: «пир не зелёный», «ошибка 203», «IPv6» — хватит пары букв.
+          </p>
+        </div>
+
+        <a href="https://revelix.org/errors/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-keen-500/10 hover:bg-keen-500/20 text-keen-600 dark:text-keen-400 border border-keen-500/25 text-xs font-semibold flex items-center gap-1.5 transition-colors self-start sm:self-auto">
+          Источник: revelix.org/errors <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="space-y-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="errorSearchInput" type="text" placeholder="Поиск по ошибкам: пир, 203, IPv6, MTU, 5.2, .рф..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-keen-500" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-slate-500 dark:text-slate-400 mr-1">Часто ищут:</span>
+            <button type="button" data-error-query="пир" class="error-quick-tag px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white font-medium transition-colors">пир не зелёный</button>
+            <button type="button" data-error-query="203" class="error-quick-tag px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white font-medium transition-colors">ошибка 203</button>
+            <button type="button" data-error-query="IPv6" class="error-quick-tag px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white font-medium transition-colors">IPv6</button>
+            <button type="button" data-error-query="DNS" class="error-quick-tag px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white font-medium transition-colors">DNS</button>
+            <button type="button" data-error-query="MTU" class="error-quick-tag px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white font-medium transition-colors">MTU</button>
+            <button type="button" data-error-query="5.2" class="error-quick-tag px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white font-medium transition-colors">KeeneticOS 5.2</button>
+          </div>
+
+          <div id="errorCategoryFilters" class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" data-category="all" class="error-cat-btn px-3 py-1.5 rounded-lg bg-keen-500 text-white text-xs font-semibold transition-colors">Все</button>
+            <button type="button" data-category="Обновление" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Обновление</button>
+            <button type="button" data-category="Подключение" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Подключение</button>
+            <button type="button" data-category="Приложение" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Приложение</button>
+          </div>
+        </div>
+
+        <div id="errorsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-12">
@@ -729,6 +782,114 @@
     const VPN_SOURCES = [
       "https://community.antifilter.download/list/community.lst",
       "public/data/routes.json"
+    ];
+
+    const ERRORS_DATA = [
+      {
+        category: "Обновление",
+        title: "Нет обновления до KeeneticOS 5.2",
+        reason: "Нативная поддержка новых параметров AmneziaWG 3.0 и 3.1 появилась начиная с версии KeeneticOS 5.2 Alpha 11; на момент записи нужная версия была доступна не в основном канале.",
+        solution: "Проверьте выбранный канал обновлений системы роутера и при необходимости переключитесь на тестовый/разработческий канал, чтобы получить актуальную сборку с поддержкой AmneziaWG 3.0/3.1.",
+        source: "https://revelix.org/errors/"
+      },
+      {
+        category: "Обновление",
+        title: "Роутер сам поставил следующую бета-сборку",
+        reason: "Бета-версия — следующий этап после альфы, но это всё ещё тестовая сборка.",
+        solution: "1. Перед обновлением сохраните резервную копию системы и настроек.\n2. В канале разработчика отключите автоматическое обновление, чтобы роутер не поставил следующую сборку без вас.\n3. При обновлении выбирайте «Создать резервную копию сейчас» и сохраняйте её.",
+        source: "https://revelix.org/errors/"
+      },
+      {
+        category: "Обновление",
+        title: "Нет компонента WireGuard VPN — некуда загрузить конфиг",
+        reason: "Компонент системы «WireGuard VPN» не установлен.",
+        solution: "1. Откройте «Настройки системы» → «Изменить набор компонентов».\n2. В поиске введите «WireGuard VPN» (или Wire) и отметьте компонент галочкой. Затем внизу нажмите «Обновить». Если компонент уже установлен, просто закройте это окно и нажмите «Обновить KeeneticOS».\n3. Для AWG Manager также обязательно должны быть установлены компоненты «Поддержка открытых пакетов» и «WireGuard VPN».",
+        source: "https://revelix.org/errors/"
+      },
+      {
+        category: "Обновление",
+        title: "Нет вкладки «Маршруты DNS» и сайты на .рф не открываются напрямую",
+        reason: "Вкладка «Маршруты DNS» появилась в KeeneticOS 5.0, а домены на кириллице (.рф) KeeneticOS понимает в «Маршрутах DNS» с версии 5.2.",
+        solution: "Обновите KeeneticOS до актуальной версии (5.0+ для «Маршрутов DNS» и 5.2+ для корректной работы доменов .рф).",
+        source: "https://revelix.org/errors/"
+      },
+      {
+        category: "Обновление",
+        title: "507 Недостаточно места при обновлении или установке компонентов",
+        reason: "Во встроенной памяти роутера не хватает места для выбранного набора компонентов (чаще всего касается моделей с 32 МБ флеш-памяти).",
+        solution: "Удалите неиспользуемые компоненты и устанавливайте только необходимые для вашей задачи.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Обновление",
+        title: "Ошибка 903 / firmware verification failed при загрузке прошивки",
+        reason: "Загружен архив вместо файла прошивки .bin.",
+        solution: "Распакуйте zip-архив и загрузите сам файл .bin для вашей модели роутера.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Обновление",
+        title: "Не удалось подключиться к серверу обновлений",
+        reason: "Временные проблемы с доступом к серверу обновлений, настройками DNS или шифрованными DNS (DoT/DoH).",
+        solution: "1. Проверьте интернет на роутере и попробуйте позже.\n2. Добавьте вручную публичный DNS-сервер.\n3. Если включены DoT/DoH и «Игнорировать DNS провайдера», временно отключите их, перезагрузите роутер и проверьте обновления снова.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Подключение",
+        title: "Пир не загорается зелёным",
+        reason: "Не установилась версия KeeneticOS 5.2 или компонент WireGuard VPN, либо туннель ещё не поднял соединение.",
+        solution: "1. Проверьте, что установилась версия 5.2 и компонент WireGuard VPN.\n2. Включите подключение переключателем и дождитесь, пока индикатор пира станет зелёным, а в счётчиках «Отправлено» и «Принято» появятся данные.",
+        source: "https://revelix.org/errors/"
+      },
+      {
+        category: "Подключение",
+        title: "Статус «пир не в сети», подключение не поднимается",
+        reason: "Свежие версии AmneziaVPN устанавливают AmneziaWG третьей версии, а штатный компонент WireGuard VPN (KeeneticOS 5.1) его пока не поддерживает.",
+        solution: "1. Если в статусе висит «пир не в сети», проверьте версию AmneziaVPN, из которой выгружен конфиг.\n2. Для совместимости со старыми прошивками используйте нужную версию AmneziaVPN/AmneziaWG Legacy.\n3. Для AmneziaWG 3.1 используйте AWG Manager или обновитесь до KeeneticOS 5.2+.",
+        source: "https://revelix.org/errors/"
+      },
+      {
+        category: "Подключение",
+        title: "Конфиг из AmneziaVPN не подходит для роутера",
+        reason: "Выгружен неверный формат конфигурации или не задан оригинальный формат AmneziaWG.",
+        solution: "1. В AmneziaVPN нажмите «Поделиться» и укажите имя пользователя (например, Keenetic).\n2. Выберите протокол AmneziaWG и формат «Оригинальный формат AmneziaWG».\n3. Сохраните конфигурацию файлом .conf.",
+        source: "https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/"
+      },
+      {
+        category: "Подключение",
+        title: "Отдельные сайты не открываются или не передаются файлы (проблема MTU)",
+        reason: "Слишком большой MTU для канала — пакеты фрагментируются или теряются.",
+        solution: "1. Подберите максимальный пакет без фрагментации (например, ping ya.ru -f -l 1450 в Windows), увеличивая размер, и прибавьте 28 байт.\n2. Укажите значение в «Размер MTU» настроек подключения. Если всё работает стабильно, MTU не меняйте.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Подключение",
+        title: "Один и тот же конфиг на роутере и телефоне — VPN рвётся",
+        reason: "Файл конфигурации AmneziaWG и гостевой доступ рассчитаны на одно устройство; при одновременном использовании соединение становится нестабильным.",
+        solution: "Выпустите для каждого устройства свой файл конфигурации или отдельный гостевой доступ через «Поделиться».",
+        source: "https://docs.amnezia.org/ru/"
+      },
+      {
+        category: "Приложение",
+        title: "Ошибки 100, 103, 603, 604–606, 700–701 в приложении AmneziaVPN",
+        reason: "Сбои службы AmneziaVPN-service, нехватка файлов в каталоге программы (например, удалил антивирус) или занятый другим VPN сетевой адаптер.",
+        solution: "Проверьте статус службы AmneziaVPN-service, отключите конкурирующие VPN/адаптеры, проверьте целостность файлов приложения в исключениях антивируса или переустановите AmneziaVPN.",
+        source: "https://docs.amnezia.org/ru/"
+      },
+      {
+        category: "Приложение",
+        title: "Ошибки 900, 901, 902, 1000 при импорте или подключении конфига",
+        reason: "Повреждён или обрезан ключ/файл, несовместимый формат конфигурации, удалённый на сервере протокол или неподдерживаемый сторонний конфиг на Android.",
+        solution: "Проверьте целостность файла/ключа без лишних символов, убедитесь, что на сервере активен нужный протокол, и экспортируйте конфигурацию заново.",
+        source: "https://docs.amnezia.org/ru/"
+      },
+      {
+        category: "Приложение",
+        title: "Ошибки 1100–1112, IPv6 и DNS-утечки при работе VPN и маршрутизации",
+        reason: "Проблемы с доступностью API, лимитом устройств/подписки, утечками DNS или трафиком IPv6 в обход туннеля.",
+        solution: "Проверьте статус подписки и активные устройства, используйте шифрованный DNS (DoT/DoH) при необходимости и убедитесь, что IPv6 и DNS не приводят к утечкам или обходу правил маршрутизации.",
+        source: "https://revelix.org/errors/"
+      }
     ];
 
     const AUTO_UPDATE_PREF_KEY = "keenroute_autoupdate_enabled";
@@ -984,6 +1145,87 @@
       });
     }
 
+    const errorSearchInput = document.getElementById("errorSearchInput");
+    const errorsListContainer = document.getElementById("errorsListContainer");
+    let activeErrorCategory = "all";
+
+    function renderErrors() {
+      const q = (errorSearchInput?.value || "").trim().toLowerCase();
+      const filtered = ERRORS_DATA.filter(item => {
+        const matchesCat = activeErrorCategory === "all" || item.category === activeErrorCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = `${item.category} ${item.title} ${item.reason} ${item.solution}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      errorsListContainer.innerHTML = "";
+      if (filtered.length === 0) {
+        errorsListContainer.innerHTML = `<div class="col-span-full p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ничего не найдено по запросу «${errorSearchInput.value}». Попробуйте ввести «пир», «203», «IPv6» или «DNS».</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-3 flex flex-col justify-between";
+
+        const top = document.createElement("div");
+        top.className = "space-y-2";
+
+        const badge = document.createElement("span");
+        badge.className = "inline-block px-2.5 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 text-[11px] font-semibold";
+        badge.textContent = item.category;
+
+        const h3 = document.createElement("h3");
+        h3.className = "font-bold text-sm sm:text-base";
+        h3.textContent = item.title;
+
+        const reason = document.createElement("p");
+        reason.className = "text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed";
+        reason.textContent = item.reason;
+
+        const solBox = document.createElement("div");
+        solBox.className = "p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed";
+        solBox.textContent = item.solution;
+
+        top.append(badge, h3, reason, solBox);
+
+        const footer = document.createElement("div");
+        footer.className = "pt-1 flex items-center justify-between text-xs";
+
+        const link = document.createElement("a");
+        link.href = item.source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "font-semibold text-keen-500 hover:underline inline-flex items-center gap-1";
+        link.textContent = item.source.includes("keenetic") ? "Справка Keenetic" : item.source.includes("amnezia") ? "Документация Amnezia" : "Источник: revelix.org/errors";
+
+        footer.appendChild(link);
+        card.append(top, footer);
+        errorsListContainer.appendChild(card);
+      });
+    }
+
+    errorSearchInput?.addEventListener("input", renderErrors);
+    document.querySelectorAll(".error-quick-tag").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (errorSearchInput) {
+          errorSearchInput.value = btn.dataset.errorQuery || "";
+          renderErrors();
+        }
+      });
+    });
+    document.querySelectorAll(".error-cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeErrorCategory = btn.dataset.category || "all";
+        document.querySelectorAll(".error-cat-btn").forEach(b => {
+          b.className = "error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors";
+        });
+        btn.className = "error-cat-btn px-3 py-1.5 rounded-lg bg-keen-500 text-white text-xs font-semibold transition-colors";
+        renderErrors();
+      });
+    });
+
     autoUpdateRuBtn.addEventListener("click", () => runAutoUpdate("ru", false));
     autoUpdateVpnBtn.addEventListener("click", () => runAutoUpdate("vpn", false));
 
@@ -1065,6 +1307,7 @@
 
     domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
     renderChunks();
+    renderErrors();
     lucide.createIcons();
 
     const lastAutoUpdateTs = parseInt(localStorage.getItem(LAST_AUTO_UPDATE_KEY) || "0", 10);
