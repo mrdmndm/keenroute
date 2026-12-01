@@ -638,10 +638,6 @@
             Что ломается при настройке VPN и маршрутизации на роутере и как это исправить. Введите запрос: «пир не зелёный», «ошибка 203», «IPv6» — хватит пары букв.
           </p>
         </div>
-
-        <a href="https://revelix.org/errors/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-keen-500/10 hover:bg-keen-500/20 text-keen-600 dark:text-keen-400 border border-keen-500/25 text-xs font-semibold flex items-center gap-1.5 transition-colors self-start sm:self-auto">
-          Источник: revelix.org/errors <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
       </div>
 
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
@@ -666,6 +662,9 @@
             <button type="button" data-category="Обновление" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Обновление</button>
             <button type="button" data-category="Подключение" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Подключение</button>
             <button type="button" data-category="Приложение" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Приложение</button>
+            <button type="button" data-category="Маршрутизация" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Маршрутизация</button>
+            <button type="button" data-category="DNS и IPv6" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">DNS и IPv6</button>
+            <button type="button" data-category="Генератор" class="error-cat-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors">Генератор</button>
           </div>
         </div>
 
@@ -790,28 +789,28 @@
         title: "Нет обновления до KeeneticOS 5.2",
         reason: "Нативная поддержка новых параметров AmneziaWG 3.0 и 3.1 появилась начиная с версии KeeneticOS 5.2 Alpha 11; на момент записи нужная версия была доступна не в основном канале.",
         solution: "Проверьте выбранный канал обновлений системы роутера и при необходимости переключитесь на тестовый/разработческий канал, чтобы получить актуальную сборку с поддержкой AmneziaWG 3.0/3.1.",
-        source: "https://revelix.org/errors/"
+        source: "https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/"
       },
       {
         category: "Обновление",
         title: "Роутер сам поставил следующую бета-сборку",
         reason: "Бета-версия — следующий этап после альфы, но это всё ещё тестовая сборка.",
         solution: "1. Перед обновлением сохраните резервную копию системы и настроек.\n2. В канале разработчика отключите автоматическое обновление, чтобы роутер не поставил следующую сборку без вас.\n3. При обновлении выбирайте «Создать резервную копию сейчас» и сохраняйте её.",
-        source: "https://revelix.org/errors/"
+        source: ""
       },
       {
         category: "Обновление",
         title: "Нет компонента WireGuard VPN — некуда загрузить конфиг",
         reason: "Компонент системы «WireGuard VPN» не установлен.",
         solution: "1. Откройте «Настройки системы» → «Изменить набор компонентов».\n2. В поиске введите «WireGuard VPN» (или Wire) и отметьте компонент галочкой. Затем внизу нажмите «Обновить». Если компонент уже установлен, просто закройте это окно и нажмите «Обновить KeeneticOS».\n3. Для AWG Manager также обязательно должны быть установлены компоненты «Поддержка открытых пакетов» и «WireGuard VPN».",
-        source: "https://revelix.org/errors/"
+        source: "https://help.keenetic.com/"
       },
       {
         category: "Обновление",
         title: "Нет вкладки «Маршруты DNS» и сайты на .рф не открываются напрямую",
         reason: "Вкладка «Маршруты DNS» появилась в KeeneticOS 5.0, а домены на кириллице (.рф) KeeneticOS понимает в «Маршрутах DNS» с версии 5.2.",
         solution: "Обновите KeeneticOS до актуальной версии (5.0+ для «Маршрутов DNS» и 5.2+ для корректной работы доменов .рф).",
-        source: "https://revelix.org/errors/"
+        source: "https://help.keenetic.com/"
       },
       {
         category: "Обновление",
@@ -839,14 +838,14 @@
         title: "Пир не загорается зелёным",
         reason: "Не установилась версия KeeneticOS 5.2 или компонент WireGuard VPN, либо туннель ещё не поднял соединение.",
         solution: "1. Проверьте, что установилась версия 5.2 и компонент WireGuard VPN.\n2. Включите подключение переключателем и дождитесь, пока индикатор пира станет зелёным, а в счётчиках «Отправлено» и «Принято» появятся данные.",
-        source: "https://revelix.org/errors/"
+        source: "https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/"
       },
       {
         category: "Подключение",
         title: "Статус «пир не в сети», подключение не поднимается",
         reason: "Свежие версии AmneziaVPN устанавливают AmneziaWG третьей версии, а штатный компонент WireGuard VPN (KeeneticOS 5.1) его пока не поддерживает.",
         solution: "1. Если в статусе висит «пир не в сети», проверьте версию AmneziaVPN, из которой выгружен конфиг.\n2. Для совместимости со старыми прошивками используйте нужную версию AmneziaVPN/AmneziaWG Legacy.\n3. Для AmneziaWG 3.1 используйте AWG Manager или обновитесь до KeeneticOS 5.2+.",
-        source: "https://revelix.org/errors/"
+        source: "https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/"
       },
       {
         category: "Подключение",
@@ -885,10 +884,73 @@
       },
       {
         category: "Приложение",
-        title: "Ошибки 1100–1112, IPv6 и DNS-утечки при работе VPN и маршрутизации",
-        reason: "Проблемы с доступностью API, лимитом устройств/подписки, утечками DNS или трафиком IPv6 в обход туннеля.",
-        solution: "Проверьте статус подписки и активные устройства, используйте шифрованный DNS (DoT/DoH) при необходимости и убедитесь, что IPv6 и DNS не приводят к утечкам или обходу правил маршрутизации.",
-        source: "https://revelix.org/errors/"
+        title: "Ошибки 1100–1112 при получении конфигурации и работе приложения",
+        reason: "Нет связи с API, истёк срок подписки, заняты слоты устройств или устарела версия приложения.",
+        solution: "Проверьте статус подписки и список подключённых устройств, обновите приложение и убедитесь в доступности сети.",
+        source: "https://docs.amnezia.org/ru/"
+      },
+      {
+        category: "Маршрутизация",
+        title: "Весь трафик идёт через VPN, хотя нужны только выбранные маршруты",
+        reason: "Подключение Amnezia стоит выше провайдера в «Приоритетах подключений», поэтому трафик без отдельных правил направляется через него.",
+        solution: "1. В «Приоритетах подключений» провайдер должен стоять выше туннеля (подключения Amnezia).\n2. В «Политике по умолчанию» на первом месте должно быть подключение провайдера, а ниже — подключение Amnezia.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Маршрутизация",
+        title: "Весь интернет идёт напрямую, а не через VPN (в схеме «Всё, кроме российских»)",
+        reason: "VPN не задан основным подключением роутера или в политике/конфиге не указан выход в интернет через туннель.",
+        solution: "1. В «Приоритетах подключений» подключение Amnezia должно стоять выше провайдера, а устройства — находиться в «Политике по умолчанию».\n2. В настройках VPN-подключения отметьте «Использовать для выхода в интернет».\n3. Проверьте, что в AllowedIPs указано 0.0.0.0/0.",
+        source: "https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/"
+      },
+      {
+        category: "Маршрутизация",
+        title: "Российский сайт или часть сайтов открывается через VPN",
+        reason: "Сайт не попал в списки исключений, в правиле «Маршрутов DNS» выбран интерфейс Amnezia вместо провайдера или создано правило не для каждого списка.",
+        solution: "1. В правиле «Маршрутов DNS» в поле «Интерфейс» выберите подключение провайдера, а не Amnezia.\n2. Для каждого списка из генератора создайте отдельный список доменных имён и своё правило через подключение провайдера.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Маршрутизация",
+        title: "Маршруты загрузились не все или не работают из .bat",
+        reason: "KeeneticOS принимает не больше 1024 маршрутов за один импорт, а при загрузке в поле «Интерфейс» не выбрано VPN-подключение.",
+        solution: "1. Загружайте каждый файл по очереди, выбирая одно и то же VPN-подключение вместо «Любой».\n2. Дождитесь завершения импорта каждого файла.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Маршрутизация",
+        title: "При обрыве VPN трафик уходит в обычный интернет",
+        reason: "В политике отмечено и основное подключение, на которое роутер переключается при падении туннеля.",
+        solution: "1. В VPN-политике в «Приоритетах подключений» оставьте отмеченным только подключение WireGuard/Amnezia.\n2. Для маршрутов DNS включите «Эксклюзивный маршрут».",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "DNS и IPv6",
+        title: "Сервис идёт мимо VPN (IPv6) или доменные правила не срабатывают",
+        reason: "Провайдер поддерживает IPv6 без поддержки в туннеле, либо на устройстве включён свой DNS / в кэше остались старые ответы DNS.",
+        solution: "1. Отключите IPv6 в настройках интернет-подключения («Не используется»).\n2. Отключите сторонний/частный DNS на устройствах и в браузере, чтобы запросы шли через роутер.\n3. Очистите кэш DNS (например, ipconfig /flushdns) и переподключитесь к сети.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "DNS и IPv6",
+        title: "DNS на устройствах в порядке, но доменная маршрутизация не работает",
+        reason: "Провайдер возвращает подменённые или некорректные ответы DNS.",
+        solution: "1. Включите DNS-over-TLS или DNS-over-HTTPS на роутере и отметьте «Игнорировать DNSv4 интернет-провайдера» в параметрах IPv4.\n2. Если у провайдера сервер авторизации задан доменом, не отключайте DNS у интерфейса авторизации.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Генератор",
+        title: "В список доменов Keenetic не помещается больше 300 строк или маршрутов больше 1024",
+        reason: "Ограничение KeeneticOS: до 300 строк в одном списке доменных имён и до 1024 маршрутов за один импорт.",
+        solution: "Используйте разбиение на части по 300 строк в генераторе и загружайте получившиеся списки/файлы по очереди.",
+        source: "https://help.keenetic.com/"
+      },
+      {
+        category: "Генератор",
+        title: "Сервис не попадает в маршруты по IP или через VPN идут лишние сайты",
+        reason: "У части сервисов есть только доменные списки, а большие IP-подсети или общие CDN/хостинги могут захватывать соседние ресурсы.",
+        solution: "Для сервисов с меняющимися адресами и общими сетями используйте доменную маршрутизацию и при необходимости дополняйте её IP-маршрутами.",
+        source: ""
       }
     ];
 
@@ -1193,14 +1255,21 @@
         const footer = document.createElement("div");
         footer.className = "pt-1 flex items-center justify-between text-xs";
 
-        const link = document.createElement("a");
-        link.href = item.source;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "font-semibold text-keen-500 hover:underline inline-flex items-center gap-1";
-        link.textContent = item.source.includes("keenetic") ? "Справка Keenetic" : item.source.includes("amnezia") ? "Документация Amnezia" : "Источник: revelix.org/errors";
+        if (item.source) {
+          const link = document.createElement("a");
+          link.href = item.source;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "font-semibold text-keen-500 hover:underline inline-flex items-center gap-1";
+          link.textContent = item.source.includes("keenetic") ? "Справка Keenetic" : "Документация Amnezia";
+          footer.appendChild(link);
+        } else {
+          const note = document.createElement("span");
+          note.className = "text-slate-500 dark:text-slate-400";
+          note.textContent = "Справочник решений";
+          footer.appendChild(note);
+        }
 
-        footer.appendChild(link);
         card.append(top, footer);
         errorsListContainer.appendChild(card);
       });
