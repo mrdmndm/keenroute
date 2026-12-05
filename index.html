@@ -1,334 +1,248 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KeenRoute — Раздельное туннелирование AmneziaWG для KeeneticOS</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://community.antifilter.download;" />
+  <title>KeenRoute — Инструкция и генератор списков AmneziaWG для KeeneticOS</title>
+  <meta name="description" content="Пошаговое руководство по настройке AmneziaWG на роутерах Keenetic. Генератор списков доменов, раздельное туннелирование и защита от утечек DNS." />
+  <link rel="canonical" href="https://mrdmndm.github.io/keenroute/" />
+
+  <!-- Open Graph / Telegram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mrdmndm.github.io/keenroute/" />
+  <meta property="og:title" content="Настройка AmneziaWG на Keenetic: Полное руководство + Генератор" />
+  <meta property="og:description" content="3 этапа настройки, раздельное туннелирование и локальный генератор списков до 300 строк. Zero-Backend Privacy." />
+  <meta property="og:image" content="https://mrdmndm.github.io/keenroute/og-preview.webp.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Настройка AmneziaWG на Keenetic: Полное руководство" />
+  <meta name="twitter:description" content="3 этапа настройки, раздельное туннелирование и локальный генератор списков до 300 строк." />
+  <meta name="twitter:image" content="https://mrdmndm.github.io/keenroute/og-preview.webp.jpg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
           colors: {
             keen: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
               400: '#38bdf8',
               500: '#0ea5e9',
               600: '#0284c7',
-              900: '#0c4a6e',
             }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
           }
         }
       }
     }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     html { scroll-behavior: smooth; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
-    .glass-panel { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
+    :focus-visible {
+      outline: 3px solid #00f0ff;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-keen-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060A13] dark:text-slate-100 antialiased selection:bg-keen-500/30">
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <div id="image-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center cursor-zoom-out">
-    <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center gap-3 cursor-default">
-      <button type="button" onclick="closeLightbox()" aria-label="Закрыть изображение" class="self-end px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 flex items-center gap-1.5">
+  <!-- ЛАЙТБОКС ДЛЯ УВЕЛИЧЕНИЯ СКРИНШОТОВ -->
+  <div id="image-lightbox" class="fixed inset-0 z-[60] hidden bg-slate-950/90 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" onclick="closeLightbox()">
+    <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть просмотр изображения" class="self-end px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 border border-slate-700">
         <i data-lucide="x" class="w-4 h-4"></i>
-        <span>Закрыть</span>
+        <span>Закрыть (Esc)</span>
       </button>
-      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full object-contain rounded-xl border border-slate-700 bg-slate-950 shadow-2xl" />
-      <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 text-center"></p>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-xl border border-slate-700 shadow-2xl bg-slate-900 object-contain" />
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 text-center max-w-3xl"></p>
     </div>
   </div>
 
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B1120]/85 glass-panel">
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#060A13]/80 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-keen-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-keen-500/25 group-hover:scale-105 transition-transform">
-          <i data-lucide="route" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight">Keen<span class="text-keen-500">Route</span></span>
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 border border-keen-500/30 font-semibold">AWG 3.1</span>
-          </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">KeeneticOS & Netcraze Routing Toolkit</p>
-        </div>
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-keen-400 to-keen-600 flex items-center justify-center text-white shadow-md shadow-keen-500/20">
+          <i data-lucide="route" class="w-4 h-4"></i>
+        </span>
+        <span>Keen<span class="text-keen-500">Route</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/60 dark:border-slate-800">
-        <a href="#step-server" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
-          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">1</span>
-          Покупка сервера
-        </a>
-        <a href="#step-amnezia" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
-          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">2</span>
-          Настройки Amnezia
-        </a>
-        <a href="#step-router" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
-          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">3</span>
-          Настройки роутера
-        </a>
-        <a href="#generator" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
-          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">4</span>
-          Генератор маршрутов
-        </a>
-        <a href="#errors" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
-          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">5</span>
-          Ошибки и решения
-        </a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#step-vps" class="hover:text-keen-500 transition-colors">1. VPS</a>
+        <a href="#step-amnezia" class="hover:text-keen-500 transition-colors">2. Amnezia</a>
+        <a href="#step-router" class="hover:text-keen-500 transition-colors">3. Роутер</a>
+        <a href="#generator" class="hover:text-keen-500 transition-colors">4. Генератор</a>
+        <a href="#errors" class="hover:text-keen-500 transition-colors">5. Ошибки</a>
+        <a href="#support-author" class="text-amber-500 hover:text-amber-400 font-semibold transition-colors">Поддержать</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="#support-author" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition-all shrink-0">
-          <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
-          <span>Поддержать автора</span>
-        </a>
-        <button id="theme-toggle" type="button" aria-label="Переключить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-keen-500 border border-slate-200 dark:border-slate-700/80 transition-colors">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Переключить тему" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-        <button id="mobile-menu-btn" type="button" aria-label="Меню" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">
-          <i data-lucide="menu" class="w-4 h-4"></i>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Меню" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] px-4 py-3 space-y-1">
-      <a href="#step-server" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">1. Покупка сервера</a>
-      <a href="#step-amnezia" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">2. Настройки Amnezia</a>
-      <a href="#step-router" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">3. Настройки роутера</a>
-      <a href="#generator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">4. Генератор маршрутов KeenRoute</a>
-      <a href="#errors" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">5. Ошибки и решения</a>
-      <a href="#support-author" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-500 hover:bg-amber-500/10">Поддержать автора</a>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A13] px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#step-vps" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">1. Покупка VPS</a>
+      <a href="#step-amnezia" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">2. Настройки Amnezia</a>
+      <a href="#step-router" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">3. Настройки роутера</a>
+      <a href="#generator" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">4. Генератор списков</a>
+      <a href="#errors" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">5. Ошибки и решения</a>
+      <a href="#support-author" class="mobile-nav-link block py-2 px-3 rounded-lg text-amber-500 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Поддержать автора</a>
     </div>
   </header>
 
-  <section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-gradient-to-b from-keen-500/5 via-transparent to-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
-      <!-- ДИСКЛЕЙМЕР ВВЕРХУ САЙТА -->
-      <div id="disclaimer" class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-start gap-3 shadow-sm">
-        <i data-lucide="info" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
-        <div class="space-y-1 leading-relaxed">
-          <div class="font-bold text-amber-700 dark:text-amber-400">Дисклеймер</div>
-          <p>
-            Материал носит исключительно информационный и образовательный характер. Пользователь самостоятельно несёт ответственность за соблюдение законодательства своей страны, правил используемых сервисов и иных применимых требований. Все действия выполняются на собственный риск. Revelix не несёт ответственности за последствия использования информации из данного материала.
-          </p>
-        </div>
-      </div>
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
 
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-        <div class="max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-keen-500/10 border border-keen-500/25 text-keen-600 dark:text-keen-400 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-keen-500 animate-pulse"></span>
-            Пошаговое руководство • 3 простых этапа + Генератор списков до 300 доменов
-          </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Настройка <span class="text-transparent bg-clip-text bg-gradient-to-r from-keen-400 to-blue-500">AmneziaWG</span> на роутерах Keenetic
-          </h1>
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Полный цикл развёртывания защищённого туннеля и раздельного туннелирования трафика: от аренды зарубежного VPS и экспорта конфигурации в AmneziaVPN до настройки роутера Keenetic и защиты от утечек DNS/IPv6.
-          </p>
+    <!-- HERO -->
+    <section class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 lg:p-12 shadow-xl shadow-slate-900/5">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-keen-500/10 text-keen-600 dark:text-keen-400 border border-keen-500/20">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Актуальная схема • AmneziaWG + KeeneticOS
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3 shrink-0">
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-            <div class="text-keen-500 font-mono font-bold text-xl">3 этапа</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Сервер → Amnezia → Роутер</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-            <div class="text-emerald-500 font-mono font-bold text-xl">до 300</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Доменов на один файл KeeneticOS</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm col-span-2 sm:col-span-1 lg:col-span-2">
-            <div class="flex items-center gap-2 text-amber-500 font-semibold text-sm">
-              <i data-lucide="cpu" class="w-4 h-4"></i>
-              Zero-Backend Privacy
-            </div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Все списки и параметры обрабатываются локально в вашем браузере</div>
-          </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+          AmneziaWG на Keenetic: <span class="text-transparent bg-clip-text bg-gradient-to-r from-keen-400 to-emerald-400">маршрутизация и генератор списков</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          Пошаговая инструкция по настройке туннеля и раздельного трафика на роутерах <strong>Keenetic</strong>: российские ресурсы идут напрямую через провайдера, остальной трафик — через <strong>AmneziaWG</strong>, а списки доменов формируются генератором с учётом лимита 300 строк.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#step-vps" class="px-5 py-3 rounded-xl bg-keen-500 hover:bg-keen-600 text-white font-semibold text-sm shadow-lg shadow-keen-500/25 transition-all flex items-center gap-2">
+            <span>Начать настройку</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#generator" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-sm transition-all flex items-center gap-2">
+            <i data-lucide="split" class="w-4 h-4 text-keen-500"></i>
+            <span>Открыть генератор списков</span>
+          </a>
         </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="#step-server" class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-keen-500 transition-all flex items-center gap-4 shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">1</div>
-          <div class="min-w-0">
-            <div class="font-bold text-base group-hover:text-keen-500 transition-colors">1. Покупка сервера</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">KVM VPS Ubuntu 22.04/24.04 • AdminVPS • IWIHost • CloudVPS</div>
-          </div>
-        </a>
-
-        <a href="#step-amnezia" class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-keen-500 transition-all flex items-center gap-4 shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">2</div>
-          <div class="min-w-0">
-            <div class="font-bold text-base group-hover:text-keen-500 transition-colors">2. Настройки Amnezia</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Windows • macOS • KeeneticOS 5.хх</div>
-          </div>
-        </a>
-
-        <a href="#step-router" class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-keen-500 transition-all flex items-center gap-4 shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">3</div>
-          <div class="min-w-0">
-            <div class="font-bold text-base group-hover:text-keen-500 transition-colors">3. Настройки роутера</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Настройка подключения в Keenetic • Списки до 300 строк и проверка</div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
-
-    <!-- ЭТАП 1: ПОКУПКА СЕРВЕРА -->
-    <section id="step-server" class="scroll-mt-24 space-y-6">
+    <!-- ЭТАП 1: ПОКУПКА VPS -->
+    <section id="step-vps" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
             <i data-lucide="server" class="w-4 h-4"></i>
-            Этап 01 • Подготовка инфраструктуры
+            Этап 01 • Подготовка сервера
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">1. Покупка сервера</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">1. Покупка VPS</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Аренда зарубежного виртуального сервера (KVM VPS) и получение данных для подключения по SSH.
+            Выберите зарубежный VPS с чистой ОС (<strong>Ubuntu 22.04 / 24.04</strong>) и получите данные для подключения по SSH.
           </p>
         </div>
       </div>
 
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-keen-500/10 via-blue-500/5 to-transparent border border-keen-500/30 flex flex-col justify-between gap-4">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
-                    <i data-lucide="percent" class="w-3.5 h-3.5"></i> Выгодный старт • Скидка 60%
-                  </div>
-                  <div class="bg-white rounded-lg px-2.5 py-1.5 border border-slate-200 h-9 flex items-center">
-                    <img src="logo (1).svg" alt="AdminVPS" class="max-h-full w-auto object-contain" />
-                  </div>
-                </div>
-                <h3 class="text-xl font-bold">Регистрация на AdminVPS</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Выберите тариф виртуального сервера с виртуализацией <strong>KVM</strong> в любой зарубежной локации (Нидерланды, Германия, Финляндия и др.) и примените промокод при заказе:
-                </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base">AdminVPS</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">Рекомендуемый</span>
               </div>
-
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-[#080D19] border border-emerald-500/40 shadow-sm">
-                  <div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Промокод на скидку 60%</div>
-                    <div class="font-mono font-extrabold text-lg text-emerald-600 dark:text-emerald-400 tracking-wider">OFF60</div>
-                  </div>
-                  <button type="button" onclick="copyText('OFF60', 'Промокод OFF60 скопирован в буфер обмена!')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    Копировать
-                  </button>
-                </div>
-
-                <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-keen-500 hover:bg-keen-600 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-keen-500/20 transition-all">
-                  Перейти к аренде KVM VPS на AdminVPS <i data-lucide="external-link" class="w-4 h-4"></i>
-                </a>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Удобный выбор зарубежных локаций и быстрое развёртывание Ubuntu для VPS под VPN.
+              </p>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-slate-700 dark:text-slate-200">
+                Промокод: <code class="font-mono font-bold text-amber-600 dark:text-amber-400">OFF60</code> — скидка 60% на первый месяц аренды любого виртуального сервера (KVM VPS) при заказе от 1 месяца.
               </div>
             </div>
+            <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-keen-500 hover:bg-keen-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+              <span>Перейти на AdminVPS</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
 
-            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-500/10 via-keen-500/5 to-transparent border border-slate-300/80 dark:border-slate-700/80 flex flex-col justify-between gap-4">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-keen-500/15 text-keen-600 dark:text-keen-400 text-xs font-bold">
-                    <i data-lucide="server" class="w-3.5 h-3.5"></i> Альтернативный провайдер • VPS
-                  </div>
-                  <div class="bg-slate-900 rounded-lg px-2.5 py-1.5 border border-slate-700 h-9 flex items-center justify-center shrink-0">
-                    <img src="IWH (2).svg" alt="IWIHost" class="max-h-full w-auto object-contain" />
-                  </div>
-                </div>
-                <h3 class="text-xl font-bold">Регистрация на IWIHost</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Альтернативный хостинг-провайдер виртуальных серверов по реферальной ссылке. Выберите сервер с виртуализацией <strong>KVM</strong> и чистой ОС <strong>Ubuntu 22.04 / 24.04</strong>.
-                </p>
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base">IWIHost</span>
+                <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 text-[11px] font-mono font-semibold">Альтернатива</span>
               </div>
-
-              <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-keen-500 dark:bg-slate-800 dark:hover:bg-keen-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
-                Перейти к аренде на IWIHost <i data-lucide="external-link" class="w-4 h-4"></i>
-              </a>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Подходит для аренды недорогого VPS под личный туннель AmneziaWG.
+              </p>
             </div>
+            <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+              <span>Перейти на IWIHost</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
 
-            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-transparent border border-blue-500/25 flex flex-col justify-between gap-4">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">
-                    <i data-lucide="cloud" class="w-3.5 h-3.5"></i> Ещё один провайдер • VPS
-                  </div>
-                  <div class="bg-white rounded-lg px-2.5 py-1 border border-slate-200 h-9 flex items-center gap-2 shrink-0">
-                    <img src="vps_server.svg" alt="VPS сервер CloudVPS" class="h-7 w-auto object-contain" />
-                    <span class="font-mono text-xs font-bold text-blue-600">CloudVPS</span>
-                  </div>
-                </div>
-                <h3 class="text-xl font-bold">Регистрация на CloudVPS</h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Дополнительный вариант аренды виртуального сервера по партнёрской ссылке. Выбирайте <strong>KVM</strong> и чистую ОС <strong>Ubuntu 22.04 / 24.04</strong>.
-                </p>
+          <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-base">CloudVPS</span>
+                <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 text-[11px] font-mono font-semibold">Альтернатива</span>
               </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Ещё один вариант зарубежного VPS для самостоятельной установки сервера Amnezia.
+              </p>
+            </div>
+            <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+              <span>Перейти на CloudVPS</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
 
-              <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
-                Перейти к аренде на CloudVPS <i data-lucide="external-link" class="w-4 h-4"></i>
-              </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+            <div class="text-xs font-mono uppercase text-keen-500 font-bold">Шаг 1.1 • Выбор локации и ОС</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Выберите подходящую зарубежную локацию и чистый образ <strong>Ubuntu 22.04</strong> или <strong>Ubuntu 24.04</strong> без предустановленных панелей.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+            <div class="text-xs font-mono uppercase text-keen-500 font-bold">Шаг 1.2 • Данные для подключения</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              После активации сервера хостер пришлёт данные доступа — сохраните их для следующего шага:
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+              <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">IP-адрес сервера</span>
+              <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Логин: root</span>
+              <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Пароль</span>
             </div>
           </div>
 
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2">
-              <div class="flex items-center gap-2 font-bold text-sm text-keen-500">
-                <i data-lucide="cpu" class="w-4 h-4"></i>
-                1.1. Минимальные характеристики
-              </div>
-              <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pt-1">
-                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-keen-500"></span>Виртуализация: строго <strong>KVM</strong></li>
-                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-keen-500"></span>ОС: <strong>Ubuntu 22.04</strong> или <strong>Ubuntu 24.04</strong></li>
-                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-keen-500"></span>Ресурсы: от <strong>1 vCPU</strong> и <strong>1 ГБ RAM</strong></li>
-              </ul>
-            </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2">
-              <div class="flex items-center gap-2 font-bold text-sm text-emerald-500">
-                <i data-lucide="key-round" class="w-4 h-4"></i>
-                1.2. Данные после активации
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
-                После оплаты и создания сервера в личном кабинете (и в письме на почте) вы получите 3 обязательных параметра для следующего шага:
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-xs">
-                <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">IP-адрес сервера</span>
-                <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Логин: root</span>
-                <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Пароль</span>
-              </div>
-            </div>
-
-            <div class="sm:col-span-2 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
-              <i data-lucide="shield-check" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
-              <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-                <strong>Важно:</strong> При заказе сервера не устанавливайте никакие сторонние панели управления (Vesta, Hestia, ISPmanager) — нужна чистая система <strong>Ubuntu 22.04 / 24.04</strong>, на которую клиент AmneziaVPN автоматически развернёт Docker-контейнер с AmneziaWG.
-              </div>
+          <div class="sm:col-span-2 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              <strong>Важно:</strong> При заказе сервера не устанавливайте никакие сторонние панели управления (Vesta, Hestia, ISPmanager) — нужна чистая система <strong>Ubuntu 22.04 / 24.04</strong>, на которую клиент AmneziaVPN автоматически развернёт Docker-контейнер с AmneziaWG.
             </div>
           </div>
         </div>
@@ -361,7 +275,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">1</span>
                 <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
-                  <img src="logo-text-colorfull@2x.png" alt="Amnezia" class="max-h-full w-auto object-contain" />
+                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" class="max-h-full w-auto object-contain" />
                 </div>
               </div>
               <div class="font-bold text-sm">🪟 Windows — Установка Amnezia</div>
@@ -379,7 +293,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">2</span>
                 <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
-                  <img src="logo-text-colorfull@2x.png" alt="Amnezia" class="max-h-full w-auto object-contain" />
+                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" class="max-h-full w-auto object-contain" />
                 </div>
               </div>
               <div class="font-bold text-sm">🍎 macOS — Установка Amnezia</div>
@@ -397,7 +311,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">3</span>
                 <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
-                  <img src="logo-text-colorfull@2x.png" alt="Amnezia" class="max-h-full w-auto object-contain" />
+                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" class="max-h-full w-auto object-contain" />
                 </div>
               </div>
               <div class="font-bold text-sm">Подключение роутера Keenetic для OS 5.хх</div>
@@ -451,26 +365,26 @@
               Нажимаем кнопку <strong>«+»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Далее выбираем <strong>Self-hosted VPN</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="01.png" alt="Выбор Self-hosted VPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="01.png" alt="Выбор Self-hosted VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Вводим IP-адрес, логин и пароль сервера из письма хостера. Далее жмём <strong>«Продолжить»</strong>.
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="2.png" alt="Выбор ручного типа установки" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="2.png" alt="Выбор ручного типа установки" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="2.1.png" alt="Выбор протокола и порта установки" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="2.1.png" alt="Выбор протокола и порта установки" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -480,7 +394,7 @@
               Создаём конфигурацию для роутера: жмём <strong>«Поделиться»</strong>, выбираем <strong>Оригинальный формат AmneziaWG</strong> и сохраняем файл <code class="font-mono text-keen-500">.conf</code>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="3.png" alt="Экспорт конфигурации в оригинальном формате AmneziaWG" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="3.png" alt="Экспорт конфигурации в оригинальном формате AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <div class="p-4 rounded-xl bg-red-500/10 border-2 border-red-500/70 space-y-2 text-xs sm:text-sm text-red-950 dark:text-red-100">
@@ -512,10 +426,10 @@
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -524,13 +438,13 @@
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -539,7 +453,7 @@
               Перейдите в командную строку (CLI) роутера Keenetic.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -554,10 +468,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (7).png" alt="Команда show interface в CLI роутера" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (7).png" alt="Команда show interface в CLI роутера" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -565,7 +479,7 @@ system configuration save</pre>
               Откройте экспортированный из AmneziaVPN файл <code class="font-mono text-keen-500">.conf</code> и возьмите из него значения параметров.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -574,8 +488,8 @@ system configuration save</pre>
 
             <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
               <code id="awgTemplateLine" class="font-mono text-[11px] text-slate-200 break-all leading-relaxed">interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}</code>
-              <button type="button" onclick="copyText(document.getElementById('awgTemplateLine').textContent, 'Шаблон команды скопирован!')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-keen-500 text-white text-[11px] font-semibold shrink-0 transition-colors">
-                Копировать
+              <button type="button" aria-label="Копировать шаблон команды CLI" onclick="copyText(document.getElementById('awgTemplateLine').textContent, 'Шаблон команды скопирован!', this)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-keen-500 text-white text-[11px] font-semibold shrink-0 transition-colors">
+                <span>Копировать</span>
               </button>
             </div>
 
@@ -596,15 +510,15 @@ system configuration save</pre>
 
               <textarea id="awgConfTextarea" rows="4" placeholder="Перетащите файл .conf сюда или вставьте содержимое файла .conf (Jc, Jmin, Jmax, S1, S2, H1–H4)..." class="w-full p-2.5 rounded-lg bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:outline-none focus:border-keen-500"></textarea>
 
-              <div id="awgParsedStatus" class="text-[11px] text-slate-500 dark:text-slate-400">
+              <div id="awgParsedStatus" role="status" class="text-[11px] text-slate-500 dark:text-slate-400">
                 Ожидается файл .conf или вставленный текст конфигурации.
               </div>
 
               <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-mono uppercase text-slate-400">Готовая строка</span>
-                  <button type="button" id="copyAwgGeneratedBtn" class="px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-semibold transition-colors">
-                    Копировать строку
+                  <button type="button" id="copyAwgGeneratedBtn" aria-label="Копировать готовую команду CLI" class="px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-semibold transition-colors">
+                    <span>Копировать строку</span>
                   </button>
                 </div>
                 <code id="awgGeneratedCommand" class="block font-mono text-[11px] text-emerald-400 break-all leading-relaxed">interface Wireguard0 wireguard asc ...</code>
@@ -616,10 +530,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -627,7 +541,7 @@ system configuration save</pre>
               Зафиксируйте изменения в энергонезависимой памяти командой <code class="font-mono text-keen-500">system configuration save</code> — без сохранения после перезагрузки роутера настройки сбросятся.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -635,10 +549,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (14).png" alt="Активное состояние подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (14).png" alt="Активное состояние подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -647,13 +561,13 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (15).png" alt="Создание политики доступа в Keenetic" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (15).png" alt="Создание политики доступа в Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (17).png" alt="Сохранение политики доступа для VPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (17).png" alt="Сохранение политики доступа для VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -663,10 +577,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (19).png" alt="Добавление нового сегмента сети" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (19).png" alt="Добавление нового сегмента сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -674,14 +588,14 @@ system configuration save</pre>
               Укажите имя сегмента, SSID, тип защиты и пароль Wi-Fi. На старом скриншоте для 5 ГГц выбрано «Без защиты»; в своей сети задайте защиту и пароль для обоих диапазонов (скриншот оставлен без изменений).
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Включите диапазон 5 ГГц, если роутер его поддерживает. Для одинакового SSID в 2,4 и 5 ГГц задайте одинаковые защиту и пароль, проверьте <strong>«Использовать NAT»</strong>, выберите созданную политику доступа WG и нажмите <strong>«Сохранить»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -689,10 +603,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -701,10 +615,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -726,10 +640,10 @@ system configuration save</pre>
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="00001.webp" alt="Раздел Кабель Ethernet в панели управления роутером" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="00001.webp" alt="Раздел Кабель Ethernet в панели управления роутером" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="00002.webp" alt="Отключение IPv6 в настройках подключения" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="00002.webp" alt="Отключение IPv6 в настройках подключения" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -741,13 +655,13 @@ system configuration save</pre>
               Откройте <strong>«Приоритеты подключений»</strong> и в <strong>«Политике по умолчанию»</strong> поднимите интерфейс Amnezia выше основного подключения к провайдеру — тогда по умолчанию весь трафик пойдёт через VPN.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="00003.webp" alt="Приоритет подключения Amnezia выше провайдера в Политике по умолчанию" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="00003.webp" alt="Приоритет подключения Amnezia выше провайдера в Политике по умолчанию" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               На вкладке <strong>«Применение политик»</strong> убедитесь, что нужные устройства и сегменты сети закреплены за <strong>«Политикой по умолчанию»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="00004.webp" alt="Проверка устройств и сегментов во вкладке Применение политик" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="00004.webp" alt="Проверка устройств и сегментов во вкладке Применение политик" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <div class="font-bold text-sm pt-1">Добавляем маршруты DNS для исключений</div>
@@ -755,34 +669,34 @@ system configuration save</pre>
               Перейдите в раздел <strong>«Маршрутизация»</strong> и откройте вкладку <strong>«Маршруты DNS»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="00005.webp" alt="Вкладка Маршруты DNS в разделе Маршрутизация" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="00005.webp" alt="Вкладка Маршруты DNS в разделе Маршрутизация" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               В блоке <strong>«Списки доменных имён»</strong> нажмите <strong>«Добавить»</strong>, введите название (например, «Российские сайты 1»), вставьте первый скопированный из генератора список (или содержимое скачанного текстового файла) и нажмите <strong>«Сохранить»</strong>.
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="00006.webp" alt="Добавление списка доменных имён в Маршрутах DNS" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="00006.webp" alt="Добавление списка доменных имён в Маршрутах DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="00007.webp" alt="Заполнение и сохранение списка доменов" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="00007.webp" alt="Заполнение и сохранение списка доменов" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Далее в блоке <strong>«Правила маршрутизации»</strong> нажмите <strong>«Добавить»</strong>, выберите созданный список доменов, а в поле <strong>«Интерфейс»</strong> укажите подключение к провайдеру (не Amnezia) — тогда сайты из списка будут открываться напрямую.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="00008.webp" alt="Выбор списка доменов и интерфейса провайдера в правиле маршрутизации" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="00008.webp" alt="Выбор списка доменов и интерфейса провайдера в правиле маршрутизации" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               <strong>Интерфейс для исключений — подключение провайдера.</strong> Для каждого списка требуется отдельный маршрут DNS через провайдера. Включите <strong>«Добавлять автоматически»</strong>, сохраните правило и проверьте, что оно активно.
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="00009.webp" alt="Опция Добавлять автоматически в правиле маршрутизации DNS" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="00009.webp" alt="Опция Добавлять автоматически в правиле маршрутизации DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="000010.webp" alt="Включённое правило маршрутизации DNS в списке" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="000010.webp" alt="Включённое правило маршрутизации DNS в списке" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -797,19 +711,19 @@ system configuration save</pre>
               В разделе <strong>«Приоритеты подключений»</strong> нажмите <strong>«Добавить политику»</strong>, задайте название «Только провайдер» и нажмите <strong>«Сохранить»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="000011.webp" alt="Создание политики Только провайдер" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="000011.webp" alt="Создание политики Только провайдер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Откройте созданную политику, оставьте галочку только напротив подключения к провайдеру (например, Ethernet) и снова нажмите <strong>«Сохранить»</strong>.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="000012.webp" alt="Выбор только подключения провайдера в политике" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="000012.webp" alt="Выбор только подключения провайдера в политике" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Перейдите на вкладку <strong>«Применение политик»</strong>, найдите нужное устройство и назначьте ему политику <strong>«Только провайдер»</strong> — после этого весь его трафик (включая торренты и остальные программы) пойдёт напрямую через провайдера.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <div class="font-bold text-sm pt-1">Проверка DNS на устройствах и на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="text-keen-500 hover:underline">2IP</a></div>
@@ -1362,8 +1276,25 @@ system configuration save</pre>
       setTimeout(() => el.remove(), 2600);
     }
 
-    function copyText(text, msg) {
-      navigator.clipboard?.writeText(text).then(() => showToast(msg || "Скопировано!"));
+    function pulseCopyButton(btn) {
+      if (!btn || btn.dataset.copyPulsing === "1") return;
+      btn.dataset.copyPulsing = "1";
+      const labelEl = btn.querySelector("span") || btn;
+      const originalText = labelEl.textContent;
+      labelEl.textContent = "✓ Скопировано!";
+      setTimeout(() => {
+        labelEl.textContent = originalText;
+        delete btn.dataset.copyPulsing;
+      }, 1800);
+    }
+
+    function copyText(text, msg, btn) {
+      navigator.clipboard?.writeText(text).then(() => {
+        pulseCopyButton(btn);
+        showToast(msg || "Скопировано!");
+      }).catch(() => {
+        showToast("Не удалось скопировать автоматически — выделите текст вручную");
+      });
     }
 
     document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -1424,18 +1355,37 @@ system configuration save</pre>
       }
     }
 
-    awgConfFileInput?.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
+    function readConfFile(file) {
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (awgConfTextarea) {
-          awgConfTextarea.value = String(reader.result || "");
-          updateAwgCommand();
-          showToast(`Загружен ${file.name}`);
+      try {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (awgConfTextarea) {
+            awgConfTextarea.value = String(reader.result || "");
+            updateAwgCommand();
+            showToast(`Загружен ${file.name}`);
+          }
+        };
+        reader.onerror = () => {
+          if (awgParsedStatus) {
+            awgParsedStatus.textContent = "Ошибка чтения файла. Проверьте, что это текстовый файл .conf.";
+            awgParsedStatus.className = "text-[11px] text-red-500 font-medium";
+          }
+          showToast("Ошибка при чтении файла .conf");
+        };
+        reader.readAsText(file);
+      } catch (_) {
+        if (awgParsedStatus) {
+          awgParsedStatus.textContent = "Не удалось открыть файл .conf.";
+          awgParsedStatus.className = "text-[11px] text-red-500 font-medium";
         }
-      };
-      reader.readAsText(file);
+        showToast("Ошибка при открытии файла .conf");
+      }
+    }
+
+    awgConfFileInput?.addEventListener("change", (e) => {
+      readConfFile(e.target.files?.[0]);
+      e.target.value = "";
     });
 
     awgConfAggregator?.addEventListener("dragover", (e) => {
@@ -1450,23 +1400,13 @@ system configuration save</pre>
     awgConfAggregator?.addEventListener("drop", (e) => {
       e.preventDefault();
       awgConfAggregator.classList.remove("border-keen-500");
-      const file = e.dataTransfer?.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (awgConfTextarea) {
-          awgConfTextarea.value = String(reader.result || "");
-          updateAwgCommand();
-          showToast(`Загружен ${file.name}`);
-        }
-      };
-      reader.readAsText(file);
+      readConfFile(e.dataTransfer?.files?.[0]);
     });
 
     awgConfTextarea?.addEventListener("input", updateAwgCommand);
     awgInterfaceName?.addEventListener("input", updateAwgCommand);
     copyAwgGeneratedBtn?.addEventListener("click", () => {
-      copyText(awgGeneratedCommand?.textContent || "", "Команда CLI скопирована!");
+      copyText(awgGeneratedCommand?.textContent || "", "Команда CLI скопирована!", copyAwgGeneratedBtn);
     });
     updateAwgCommand();
 
@@ -1651,12 +1591,14 @@ system configuration save</pre>
 
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
+        copyBtn.setAttribute("aria-label", `Копировать содержимое файла ${fileName}`);
         copyBtn.className = "px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs font-semibold transition-colors";
         copyBtn.textContent = "Копировать";
-        copyBtn.addEventListener("click", () => copyText(content, `Скопирован ${fileName} (${part.length})`));
+        copyBtn.addEventListener("click", () => copyText(content, `Скопирован ${fileName} (${part.length})`, copyBtn));
 
         const dlBtn = document.createElement("button");
         dlBtn.type = "button";
+        dlBtn.setAttribute("aria-label", `Скачать файл ${fileName}`);
         dlBtn.className = "px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-keen-500 hover:text-white text-xs font-semibold transition-colors";
         dlBtn.textContent = "Скачать";
         dlBtn.addEventListener("click", () => triggerDownload(fileName, content));
@@ -1688,7 +1630,10 @@ system configuration save</pre>
 
       errorsListContainer.innerHTML = "";
       if (filtered.length === 0) {
-        errorsListContainer.innerHTML = `<div class="col-span-full p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ничего не найдено по запросу «${errorSearchInput.value}». Попробуйте ввести «пир», «203», «IPv6» или «DNS».</div>`;
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "col-span-full p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400";
+        emptyBox.textContent = `Ничего не найдено по запросу «${errorSearchInput.value}». Попробуйте ввести «пир», «203», «IPv6» или «DNS».`;
+        errorsListContainer.appendChild(emptyBox);
         return;
       }
 
