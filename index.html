@@ -1,174 +1,411 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KeenRoute — Настройка AmneziaWG и маршрутизации на Keenetic</title>
+  <title>KeenRoute — Раздельное туннелирование AmneziaWG для KeeneticOS</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: "class",
+      darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
           colors: {
             keen: {
-              400: "#38bdf8",
-              500: "#0ea5e9",
-              600: "#0284c7"
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              900: '#0c4a6e',
             }
           }
         }
       }
-    };
+    }
   </script>
   <style>
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    .glass-panel { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up {
-      animation: fadeUp 0.22s ease-out;
-    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
   </style>
 </head>
-<body class="bg-slate-100 dark:bg-[#060A13] text-slate-900 dark:text-slate-100 antialiased selection:bg-keen-500/30 selection:text-keen-200">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-keen-500 selection:text-white">
 
-  <!-- Toast уведомления -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Лайтбокс для просмотра скриншотов -->
-  <div id="image-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
-    <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 transition-colors" aria-label="Закрыть">
-      <i data-lucide="x" class="w-5 h-5"></i>
-    </button>
-    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" class="max-h-[82vh] max-w-[95vw] object-contain rounded-xl shadow-2xl border border-slate-800" />
-    <p id="lightbox-caption" onclick="event.stopPropagation()" class="mt-3 text-xs sm:text-sm text-slate-300 text-center max-w-3xl"></p>
+  <div id="image-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center cursor-zoom-out">
+    <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center gap-3 cursor-default">
+      <button type="button" onclick="closeLightbox()" aria-label="Закрыть изображение" class="self-end px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 flex items-center gap-1.5">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Закрыть</span>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full object-contain rounded-xl border border-slate-700 bg-slate-950 shadow-2xl" />
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 text-center"></p>
+    </div>
   </div>
 
-  <!-- Навигация -->
-  <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#060A13]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B1120]/85 glass-panel">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2.5 font-bold text-base sm:text-lg tracking-tight shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-keen-500 flex items-center justify-center text-white shadow-sm shadow-keen-500/30">
-          <i data-lucide="route" class="w-4 h-4"></i>
-        </span>
-        <span>KeenRoute</span>
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-keen-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-keen-500/25 group-hover:scale-105 transition-transform">
+          <i data-lucide="route" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight">Keen<span class="text-keen-500">Route</span></span>
+            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 border border-keen-500/30 font-semibold">AWG 3.1</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">KeeneticOS & Netcraze Routing Toolkit</p>
+        </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#step-vps" class="hover:text-keen-500 transition-colors">1. Сервер</a>
-        <a href="#step-amnezia" class="hover:text-keen-500 transition-colors">2. AmneziaVPN</a>
-        <a href="#step-router" class="hover:text-keen-500 transition-colors">3. Роутер</a>
-        <a href="#generator" class="hover:text-keen-500 transition-colors">4. Генератор</a>
-        <a href="#errors" class="hover:text-keen-500 transition-colors">5. Ошибки</a>
-        <a href="#support-author" class="text-amber-500 hover:underline font-semibold transition-colors">Поддержать</a>
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/60 dark:border-slate-800">
+        <a href="#step-server" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">1</span>
+          Покупка сервера
+        </a>
+        <a href="#step-amnezia" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">2</span>
+          Настройки Amnezia
+        </a>
+        <a href="#step-router" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">3</span>
+          Настройки роутера
+        </a>
+        <a href="#generator" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">4</span>
+          Генератор маршрутов
+        </a>
+        <a href="#errors" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-keen-500 transition-all flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-keen-500/15 text-keen-500 font-mono text-[11px] font-bold flex items-center justify-center">5</span>
+          Ошибки и решения
+        </a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="theme-toggle" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:border-keen-500 border border-slate-200 dark:border-slate-700 transition-colors" aria-label="Переключить тему">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+      <div class="flex items-center gap-2">
+        <a href="#support-author" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition-all shrink-0">
+          <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+          <span>Поддержать автора</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Переключить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-keen-500 border border-slate-200 dark:border-slate-700/80 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 transition-colors" aria-label="Меню">
+        <button id="mobile-menu-btn" type="button" aria-label="Меню" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060A13] px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="#step-vps" class="mobile-nav-link block py-1.5 hover:text-keen-500">1. Аренда VPS-сервера</a>
-      <a href="#step-amnezia" class="mobile-nav-link block py-1.5 hover:text-keen-500">2. Скачивание AmneziaVPN</a>
-      <a href="#step-router" class="mobile-nav-link block py-1.5 hover:text-keen-500">3. Настройки роутера</a>
-      <a href="#generator" class="mobile-nav-link block py-1.5 hover:text-keen-500">4. Генератор списков доменов</a>
-      <a href="#errors" class="mobile-nav-link block py-1.5 hover:text-keen-500">5. Ошибки и решения</a>
-      <a href="#support-author" class="mobile-nav-link block py-1.5 text-amber-500 font-semibold">Поддержать автора</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] px-4 py-3 space-y-1">
+      <a href="#step-server" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">1. Покупка сервера</a>
+      <a href="#step-amnezia" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">2. Настройки Amnezia</a>
+      <a href="#step-router" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">3. Настройки роутера</a>
+      <a href="#generator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">4. Генератор маршрутов KeenRoute</a>
+      <a href="#errors" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">5. Ошибки и решения</a>
+      <a href="#support-author" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-500 hover:bg-amber-500/10">Поддержать автора</a>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
-
-    <!-- ДИСКЛЕЙМЕР ВВЕРХУ САЙТА -->
-    <section id="disclaimer" aria-label="Дисклеймер" class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/40 text-xs sm:text-sm text-slate-800 dark:text-slate-200 flex items-start gap-3 shadow-sm">
-      <i data-lucide="info" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
-      <div class="space-y-1 leading-relaxed">
-        <div class="font-bold text-amber-700 dark:text-amber-400">Дисклеймер</div>
-        <p>
-          Материал носит исключительно информационный и образовательный характер. Пользователь самостоятельно несёт ответственность за соблюдение законодательства своей страны, правил используемых сервисов и иных применимых требований. Все действия выполняются на собственный риск. Revelix не несёт ответственности за последствия использования информации из данного материала.
-        </p>
-      </div>
-    </section>
-
-    <!-- ЭТАП 1: АРЕНДА VPS-СЕРВЕРА -->
-    <section id="step-vps" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
-            <i data-lucide="server" class="w-4 h-4"></i>
-            Этап 01 • Подготовка сервера
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold mt-1">1. Аренда VPS-сервера</h1>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Выберите зарубежный VPS с Ubuntu 22.04 / 24.04 и доступом по root / SSH.
+  <section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-gradient-to-b from-keen-500/5 via-transparent to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <!-- ДИСКЛЕЙМЕР ВВЕРХУ САЙТА -->
+      <div id="disclaimer" class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-start gap-3 shadow-sm">
+        <i data-lucide="info" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+        <div class="space-y-1 leading-relaxed">
+          <div class="font-bold text-amber-700 dark:text-amber-400">Дисклеймер</div>
+          <p>
+            Материал носит исключительно информационный и образовательный характер. Пользователь самостоятельно несёт ответственность за соблюдение законодательства своей страны, правил используемых сервисов и иных применимых требований. Все действия выполняются на собственный риск. Revelix не несёт ответственности за последствия использования информации из данного материала.
           </p>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div class="font-bold text-sm sm:text-base flex items-center justify-between">
-              <span>IWIHost</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-keen-500/15 text-keen-600 dark:text-keen-400">VPS / VDS</span>
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-keen-500/10 border border-keen-500/25 text-keen-600 dark:text-keen-400 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-keen-500 animate-pulse"></span>
+            Пошаговое руководство • 3 простых этапа + Генератор списков до 300 доменов
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Настройка <span class="text-transparent bg-clip-text bg-gradient-to-r from-keen-400 to-blue-500">AmneziaWG</span> на роутерах Keenetic
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            Полный цикл развёртывания защищённого туннеля и раздельного туннелирования трафика: от аренды зарубежного VPS и экспорта конфигурации в AmneziaVPN до настройки роутера Keenetic и защиты от утечек DNS/IPv6.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3 shrink-0">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="text-keen-500 font-mono font-bold text-xl">3 этапа</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Сервер → Amnezia → Роутер</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="text-emerald-500 font-mono font-bold text-xl">до 300</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Доменов на один файл KeeneticOS</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm col-span-2 sm:col-span-1 lg:col-span-2">
+            <div class="flex items-center gap-2 text-amber-500 font-semibold text-sm">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+              Zero-Backend Privacy
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Зарубежные локации и быстрый старт сервера с Ubuntu для установки AmneziaVPN.
-            </p>
-            <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-keen-500 hover:underline">
-              Перейти на IWIHost <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Все списки и параметры обрабатываются локально в вашем браузере</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="#step-server" class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-keen-500 transition-all flex items-center gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">1</div>
+          <div class="min-w-0">
+            <div class="font-bold text-base group-hover:text-keen-500 transition-colors">1. Покупка сервера</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">KVM VPS Ubuntu 22.04/24.04 • AdminVPS • IWIHost • CloudVPS</div>
+          </div>
+        </a>
+
+        <a href="#step-amnezia" class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-keen-500 transition-all flex items-center gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">2</div>
+          <div class="min-w-0">
+            <div class="font-bold text-base group-hover:text-keen-500 transition-colors">2. Настройки Amnezia</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Windows • macOS • KeeneticOS 5.хх</div>
+          </div>
+        </a>
+
+        <a href="#step-router" class="group p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-keen-500 transition-all flex items-center gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">3</div>
+          <div class="min-w-0">
+            <div class="font-bold text-base group-hover:text-keen-500 transition-colors">3. Настройки роутера</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Настройка подключения в Keenetic • Списки до 300 строк и проверка</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+    <!-- ЭТАП 1: ПОКУПКА СЕРВЕРА -->
+    <section id="step-server" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
+            <i data-lucide="server" class="w-4 h-4"></i>
+            Этап 01 • Подготовка инфраструктуры
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">1. Покупка сервера</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Аренда зарубежного виртуального сервера (KVM VPS) и получение данных для подключения по SSH.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-keen-500/10 via-blue-500/5 to-transparent border border-keen-500/30 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                    <i data-lucide="percent" class="w-3.5 h-3.5"></i> Выгодный старт • Скидка 60%
+                  </div>
+                  <div class="bg-white rounded-lg px-2.5 py-1.5 border border-slate-200 h-9 flex items-center">
+                    <img src="logo (1).svg" alt="AdminVPS" class="max-h-full w-auto object-contain" />
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold">Регистрация на AdminVPS</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Выберите тариф виртуального сервера с виртуализацией <strong>KVM</strong> в любой зарубежной локации (Нидерланды, Германия, Финляндия и др.) и примените промокод при заказе:
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-[#080D19] border border-emerald-500/40 shadow-sm">
+                  <div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Промокод на скидку 60%</div>
+                    <div class="font-mono font-extrabold text-lg text-emerald-600 dark:text-emerald-400 tracking-wider">OFF60</div>
+                  </div>
+                  <button type="button" onclick="copyText('OFF60', 'Промокод OFF60 скопирован в буфер обмена!')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    Копировать
+                  </button>
+                </div>
+
+                <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-keen-500 hover:bg-keen-600 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-keen-500/20 transition-all">
+                  Перейти к аренде KVM VPS на AdminVPS <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-500/10 via-keen-500/5 to-transparent border border-slate-300/80 dark:border-slate-700/80 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-keen-500/15 text-keen-600 dark:text-keen-400 text-xs font-bold">
+                    <i data-lucide="server" class="w-3.5 h-3.5"></i> Альтернативный провайдер • VPS
+                  </div>
+                  <div class="bg-slate-900 rounded-lg px-2.5 py-1.5 border border-slate-700 h-9 flex items-center justify-center shrink-0">
+                    <img src="IWH (2).svg" alt="IWIHost" class="max-h-full w-auto object-contain" />
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold">Регистрация на IWIHost</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Альтернативный хостинг-провайдер виртуальных серверов по реферальной ссылке. Выберите сервер с виртуализацией <strong>KVM</strong> и чистой ОС <strong>Ubuntu 22.04 / 24.04</strong>.
+                </p>
+              </div>
+
+              <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-keen-500 dark:bg-slate-800 dark:hover:bg-keen-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                Перейти к аренде на IWIHost <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-transparent border border-blue-500/25 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">
+                    <i data-lucide="cloud" class="w-3.5 h-3.5"></i> Ещё один провайдер • VPS
+                  </div>
+                  <div class="bg-white rounded-lg px-2.5 py-1 border border-slate-200 h-9 flex items-center gap-2 shrink-0">
+                    <img src="vps_server.svg" alt="VPS сервер CloudVPS" class="h-7 w-auto object-contain" />
+                    <span class="font-mono text-xs font-bold text-blue-600">CloudVPS</span>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold">Регистрация на CloudVPS</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Дополнительный вариант аренды виртуального сервера по партнёрской ссылке. Выбирайте <strong>KVM</strong> и чистую ОС <strong>Ubuntu 22.04 / 24.04</strong>.
+                </p>
+              </div>
+
+              <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                Перейти к аренде на CloudVPS <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
 
-          <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div class="font-bold text-sm sm:text-base flex items-center justify-between">
-              <span>CloudVPS</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-keen-500/15 text-keen-600 dark:text-keen-400">VPS / VDS</span>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2">
+              <div class="flex items-center gap-2 font-bold text-sm text-keen-500">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                1.1. Минимальные характеристики
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pt-1">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-keen-500"></span>Виртуализация: строго <strong>KVM</strong></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-keen-500"></span>ОС: <strong>Ubuntu 22.04</strong> или <strong>Ubuntu 24.04</strong></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-keen-500"></span>Ресурсы: от <strong>1 vCPU</strong> и <strong>1 ГБ RAM</strong></li>
+              </ul>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Подходящий вариант виртуального сервера для развёртывания собственного туннеля AmneziaWG.
-            </p>
-            <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-keen-500 hover:underline">
-              Перейти на CloudVPS <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2">
+              <div class="flex items-center gap-2 font-bold text-sm text-emerald-500">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+                1.2. Данные после активации
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                После оплаты и создания сервера в личном кабинете (и в письме на почте) вы получите 3 обязательных параметра для следующего шага:
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-xs">
+                <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">IP-адрес сервера</span>
+                <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Логин: root</span>
+                <span class="px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Пароль</span>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+              <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <strong>Важно:</strong> При заказе сервера не устанавливайте никакие сторонние панели управления (Vesta, Hestia, ISPmanager) — нужна чистая система <strong>Ubuntu 22.04 / 24.04</strong>, на которую клиент AmneziaVPN автоматически развернёт Docker-контейнер с AmneziaWG.
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ЭТАП 2: СКАЧИВАНИЕ AMNEZIAVPN -->
+    <!-- ЭТАП 2: НАСТРОЙКИ AMNEZIA -->
     <section id="step-amnezia" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 text-keen-500 font-semibold text-sm uppercase tracking-wider">
             <i data-lucide="shield" class="w-4 h-4"></i>
-            Этап 02 • Клиент и экспорт конфигурации
+            Этап 02 • Развёртывание протокола и генерация ключа
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">2. Скачивание AmneziaVPN</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">2. Настройки Amnezia</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Установите клиент AmneziaVPN для настройки сервера и выгрузки конфигурации <code class="font-mono text-keen-500">.conf</code>.
+            Инструкции по установке и настройке Amnezia / AmneziaWG на настольных системах и экспорту конфигурации <code class="font-mono text-keen-500">.conf</code>.
           </p>
         </div>
+
+        <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-keen-500/10 hover:bg-keen-500/20 text-keen-600 dark:text-keen-400 border border-keen-500/25 text-xs font-semibold flex items-center gap-1.5 transition-colors self-start sm:self-auto">
+          Официальная инструкция Amnezia Docs <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
       </div>
 
-      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="https://amnezia.org/ru/downloads" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-keen-500 hover:bg-keen-600 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors">
-            Официальная страница загрузок AmneziaVPN <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
-          <a href="https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.11.4" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:border-keen-500 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors">
-            AmneziaWG Legacy (1.0) на GitHub <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">1</span>
+                <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
+                  <img src="logo-text-colorfull@2x.png" alt="Amnezia" class="max-h-full w-auto object-contain" />
+                </div>
+              </div>
+              <div class="font-bold text-sm">🪟 Windows — Установка Amnezia</div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Инструкция по установке приложения AmneziaVPN на Windows и настройке протокола AmneziaWG.
+              </p>
+            </div>
+            <a href="https://docs.amnezia.org/ru/documentation/instructions/installing-app-on-windows" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-keen-500 hover:underline inline-flex items-center gap-1">
+              Открыть инструкцию для Windows <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">2</span>
+                <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
+                  <img src="logo-text-colorfull@2x.png" alt="Amnezia" class="max-h-full w-auto object-contain" />
+                </div>
+              </div>
+              <div class="font-bold text-sm">🍎 macOS — Установка Amnezia</div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Инструкция по установке клиента AmneziaVPN на macOS и подготовке подключения AmneziaWG.
+              </p>
+            </div>
+            <a href="https://docs.amnezia.org/ru/documentation/instructions/installing-app-on-macos" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-keen-500 hover:underline inline-flex items-center gap-1">
+              Открыть инструкцию для macOS <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">3</span>
+                <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
+                  <img src="logo-text-colorfull@2x.png" alt="Amnezia" class="max-h-full w-auto object-contain" />
+                </div>
+              </div>
+              <div class="font-bold text-sm">Подключение роутера Keenetic для OS 5.хх</div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Для KeeneticOS 5.хх используем AmneziaWG Legacy (1.0). Ставим старую версию приложения 4.8.11.4 <a href="https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.11.4" target="_blank" rel="noopener noreferrer" class="font-bold text-keen-500 hover:underline inline-flex items-center gap-1">AmneziaWG Legacy (1.0) <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -572,7 +809,7 @@ system configuration save</pre>
               Перейдите на вкладку <strong>«Применение политик»</strong>, найдите нужное устройство и назначьте ему политику <strong>«Только провайдер»</strong> — после этого весь его трафик (включая торренты и остальные программы) пойдёт напрямую через провайдера.
             </p>
             <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-              <img src="000013.webp" data-fallback-src="000013 .webp" alt="Назначение политики Только провайдер нужному устройству" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              <img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
             </div>
 
             <div class="font-bold text-sm pt-1">Проверка DNS на устройствах и на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="text-keen-500 hover:underline">2IP</a></div>
@@ -791,9 +1028,9 @@ system configuration save</pre>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
       <div>KeenRoute • Инструкция и генератор списков AmneziaWG для KeeneticOS</div>
       <div class="flex items-center gap-4">
+        <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer" class="hover:text-keen-500">AdminVPS</a>
         <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="hover:text-keen-500">IWIHost</a>
         <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="hover:text-keen-500">CloudVPS</a>
-        <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="hover:text-keen-500">2IP</a>
         <a href="https://www.donationalerts.com/r/de8989" target="_blank" rel="noopener noreferrer" class="text-amber-500 font-semibold hover:underline">Поддержать автора</a>
       </div>
     </div>
