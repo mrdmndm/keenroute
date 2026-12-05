@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,6 +20,21 @@
   <meta name="twitter:title" content="Настройка AmneziaWG на Keenetic: Полное руководство" />
   <meta name="twitter:description" content="3 этапа настройки, раздельное туннелирование и локальный генератор списков до 300 строк." />
   <meta name="twitter:image" content="https://mrdmndm.github.io/keenroute/og-preview.webp.jpg" />
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("keenroute_theme");
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (_) {
+        document.documentElement.classList.remove("dark");
+      }
+    })();
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -168,10 +183,13 @@
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
+            <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-base">AdminVPS</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">Рекомендуемый</span>
+              </div>
+              <div class="h-16 w-full rounded-lg bg-white border border-slate-200 px-3 py-2 flex items-center justify-center overflow-hidden">
+                <img src="logo (1).svg" alt="Логотип AdminVPS" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="max-h-full w-auto object-contain cursor-zoom-in" />
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Удобный выбор зарубежных локаций и быстрое развёртывание Ubuntu для VPS под VPN.
@@ -187,10 +205,13 @@
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
+            <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-base">IWIHost</span>
                 <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 text-[11px] font-mono font-semibold">Альтернатива</span>
+              </div>
+              <div class="h-16 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-center overflow-hidden">
+                <img src="logo.svg" data-fallback-src="IWH (2).svg" alt="Логотип IWIHost" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="max-h-full w-auto object-contain cursor-zoom-in" />
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Подходит для аренды недорогого VPS под личный туннель AmneziaWG.
@@ -203,10 +224,13 @@
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
+            <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-base">CloudVPS</span>
                 <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 text-[11px] font-mono font-semibold">Альтернатива</span>
+              </div>
+              <div class="h-16 w-full rounded-lg bg-white border border-slate-200 px-3 py-2 flex items-center justify-center overflow-hidden">
+                <img src="vps_server.svg" alt="Иллюстрация облачного VPS сервера для CloudVPS" width="140" height="48" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="max-h-full w-auto object-contain cursor-zoom-in" />
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Ещё один вариант зарубежного VPS для самостоятельной установки сервера Amnezia.
@@ -1224,6 +1248,7 @@ system configuration save</pre>
     const AUTO_UPDATE_PREF_KEY = "keenroute_autoupdate_enabled";
     const AUTO_UPDATE_TARGET_KEY = "keenroute_autoupdate_target";
     const LAST_AUTO_UPDATE_KEY = "keenroute_last_autoupdate_ts";
+    const THEME_STORAGE_KEY = "keenroute_theme";
 
     function openLightbox(src, alt) {
       const modal = document.getElementById("image-lightbox");
@@ -1298,7 +1323,10 @@ system configuration save</pre>
     }
 
     document.getElementById("theme-toggle").addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
+      const isDarkNow = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDarkNow ? "dark" : "light");
+      } catch (_) {}
       lucide.createIcons();
     });
 
