@@ -558,7 +558,45 @@ system configuration save</pre>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Подставьте в шаблон для AmneziaWG 1.0 точное имя интерфейса вместо <code class="font-mono text-keen-500">{name}</code> и значения <code class="font-mono text-keen-500">Jc</code>, <code class="font-mono text-keen-500">Jmin</code>, <code class="font-mono text-keen-500">Jmax</code>, <code class="font-mono text-keen-500">S1</code>, <code class="font-mono text-keen-500">S2</code>, <code class="font-mono text-keen-500">H1</code>, <code class="font-mono text-keen-500">H2</code>, <code class="font-mono text-keen-500">H3</code>, <code class="font-mono text-keen-500">H4</code> (без фигурных скобок):
             </p>
-            <pre class="p-3 rounded-lg bg-slate-950 text-slate-200 font-mono text-[11px] overflow-x-auto leading-relaxed">interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}</pre>
+
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+              <code id="awgTemplateLine" class="font-mono text-[11px] text-slate-200 break-all leading-relaxed">interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}</code>
+              <button type="button" onclick="copyText(document.getElementById('awgTemplateLine').textContent, 'Шаблон команды скопирован!')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-keen-500 text-white text-[11px] font-semibold shrink-0 transition-colors">
+                Копировать
+              </button>
+            </div>
+
+            <!-- Агрегатор .conf в строку CLI -->
+            <div id="awgConfAggregator" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-keen-500/35 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-keen-600 dark:text-keen-400">Агрегатор .conf → команда CLI</span>
+                <label class="px-2.5 py-1 rounded-lg bg-keen-500 hover:bg-keen-600 text-white text-[11px] font-semibold cursor-pointer transition-colors">
+                  Выбрать .conf
+                  <input id="awgConfFileInput" type="file" accept=".conf,text/plain" class="hidden" />
+                </label>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="awgInterfaceName" class="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">Интерфейс:</label>
+                <input id="awgInterfaceName" type="text" value="Wireguard0" placeholder="Wireguard0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-keen-500" />
+              </div>
+
+              <textarea id="awgConfTextarea" rows="4" placeholder="Перетащите файл .conf сюда или вставьте содержимое файла .conf (Jc, Jmin, Jmax, S1, S2, H1–H4)..." class="w-full p-2.5 rounded-lg bg-slate-50 dark:bg-[#080D19] border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:outline-none focus:border-keen-500"></textarea>
+
+              <div id="awgParsedStatus" class="text-[11px] text-slate-500 dark:text-slate-400">
+                Ожидается файл .conf или вставленный текст конфигурации.
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-mono uppercase text-slate-400">Готовая строка</span>
+                  <button type="button" id="copyAwgGeneratedBtn" class="px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-semibold transition-colors">
+                    Копировать строку
+                  </button>
+                </div>
+                <code id="awgGeneratedCommand" class="block font-mono text-[11px] text-emerald-400 break-all leading-relaxed">interface Wireguard0 wireguard asc ...</code>
+              </div>
+            </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Вставьте готовую команду <code class="font-mono text-keen-500">interface Wireguard…</code> в командную строку роутера и проверьте ответ системы.
@@ -592,7 +630,7 @@ system configuration save</pre>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Создайте политику доступа и добавьте в неё созданное подключение WireGuard. Списки РУ направьте напрямую через провайдера (<code class="font-mono text-emerald-500">ISP</code>), а остальной трафик оставьте через AmneziaWG. <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/#%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8-2-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-vpn-%D0%B2%D1%81%D1%91-%D0%BA%D1%80%D0%BE%D0%BC%D0%B5-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85-%D1%81%D0%B0%D0%B9%D1%82%D0%BE%D0%B2-ru-%D1%80%D1%84-%D0%B8-su" target="_blank" rel="noopener noreferrer" class="font-bold text-keen-500 hover:underline">Инструкция</a>
+              Создайте политику доступа и добавьте в неё созданное подключение WireGuard.
             </p>
             <div class="grid grid-cols-1 gap-2">
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
@@ -1169,6 +1207,99 @@ system configuration save</pre>
     document.querySelectorAll(".mobile-nav-link").forEach(a => {
       a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
     });
+
+    // Агрегатор .conf -> строка CLI
+    const awgConfFileInput = document.getElementById("awgConfFileInput");
+    const awgConfAggregator = document.getElementById("awgConfAggregator");
+    const awgInterfaceName = document.getElementById("awgInterfaceName");
+    const awgConfTextarea = document.getElementById("awgConfTextarea");
+    const awgParsedStatus = document.getElementById("awgParsedStatus");
+    const awgGeneratedCommand = document.getElementById("awgGeneratedCommand");
+    const copyAwgGeneratedBtn = document.getElementById("copyAwgGeneratedBtn");
+
+    function parseAwgConfText(text) {
+      const keys = ["jc", "jmin", "jmax", "s1", "s2", "h1", "h2", "h3", "h4"];
+      const found = {};
+      for (const line of String(text || "").split(/\r?\n/)) {
+        const cleanLine = line.replace(/[#;].*$/, "").trim();
+        const match = cleanLine.match(/^([a-zA-Z0-9]+)\s*=\s*(.+)$/);
+        if (!match) continue;
+        const key = match[1].toLowerCase();
+        const val = match[2].trim();
+        if (keys.includes(key) && val !== "") {
+          found[key] = val;
+        }
+      }
+      return found;
+    }
+
+    function updateAwgCommand() {
+      if (!awgGeneratedCommand || !awgParsedStatus) return;
+      const iface = (awgInterfaceName?.value || "").trim() || "Wireguard0";
+      const parsed = parseAwgConfText(awgConfTextarea?.value || "");
+      const keys = ["jc", "jmin", "jmax", "s1", "s2", "h1", "h2", "h3", "h4"];
+      const missing = keys.filter(k => !parsed[k]);
+
+      const cmd = `interface ${iface} wireguard asc ${parsed.jc || "{jc}"} ${parsed.jmin || "{jmin}"} ${parsed.jmax || "{jmax}"} ${parsed.s1 || "{s1}"} ${parsed.s2 || "{s2}"} ${parsed.h1 || "{h1}"} ${parsed.h2 || "{h2}"} ${parsed.h3 || "{h3}"} ${parsed.h4 || "{h4}"}`;
+      awgGeneratedCommand.textContent = cmd;
+
+      if (!(awgConfTextarea?.value || "").trim()) {
+        awgParsedStatus.textContent = "Ожидается файл .conf или вставленный текст конфигурации.";
+        awgParsedStatus.className = "text-[11px] text-slate-500 dark:text-slate-400";
+      } else if (missing.length === 0) {
+        awgParsedStatus.textContent = `Найдены все 9 параметров (${keys.map(k => k.toUpperCase()).join(", ")}) для интерфейса ${iface}.`;
+        awgParsedStatus.className = "text-[11px] text-emerald-600 dark:text-emerald-400 font-medium";
+      } else {
+        awgParsedStatus.textContent = `Не найдены параметры: ${missing.map(k => k.toUpperCase()).join(", ")}.`;
+        awgParsedStatus.className = "text-[11px] text-amber-500 font-medium";
+      }
+    }
+
+    awgConfFileInput?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (awgConfTextarea) {
+          awgConfTextarea.value = String(reader.result || "");
+          updateAwgCommand();
+          showToast(`Загружен ${file.name}`);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    awgConfAggregator?.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      awgConfAggregator.classList.add("border-keen-500");
+    });
+
+    awgConfAggregator?.addEventListener("dragleave", () => {
+      awgConfAggregator.classList.remove("border-keen-500");
+    });
+
+    awgConfAggregator?.addEventListener("drop", (e) => {
+      e.preventDefault();
+      awgConfAggregator.classList.remove("border-keen-500");
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (awgConfTextarea) {
+          awgConfTextarea.value = String(reader.result || "");
+          updateAwgCommand();
+          showToast(`Загружен ${file.name}`);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    awgConfTextarea?.addEventListener("input", updateAwgCommand);
+    awgInterfaceName?.addEventListener("input", updateAwgCommand);
+    copyAwgGeneratedBtn?.addEventListener("click", () => {
+      copyText(awgGeneratedCommand?.textContent || "", "Команда CLI скопирована!");
+    });
+    updateAwgCommand();
 
     const domainInput = document.getElementById("domainInput");
     const chunkLimitInput = document.getElementById("chunkLimit");
