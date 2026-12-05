@@ -653,7 +653,7 @@ system configuration save</pre>
                 <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
               <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (19 ).png" alt="Добавление нового сегмента сети" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (19).png" alt="Добавление нового сегмента сети" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
             </div>
 
@@ -1181,6 +1181,22 @@ system configuration save</pre>
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
+    });
+
+    // Страховка загрузки всех картинок со скобками/пробелами
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", function onImgError() {
+        const rawSrc = this.getAttribute("src") || "";
+        if (!this.dataset.retriedSpace && rawSrc.includes(" ")) {
+          this.dataset.retriedSpace = "1";
+          this.src = encodeURI(rawSrc);
+          return;
+        }
+        if (!this.dataset.retriedNoSpace && rawSrc.includes(" )")) {
+          this.dataset.retriedNoSpace = "1";
+          this.src = rawSrc.replace(/\s+\)/g, ")");
+        }
+      });
     });
 
     function showToast(message) {
