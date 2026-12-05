@@ -180,7 +180,7 @@
           <div class="w-11 h-11 rounded-xl bg-keen-500/15 text-keen-500 font-mono font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-keen-500 group-hover:text-white transition-colors">3</div>
           <div class="min-w-0">
             <div class="font-bold text-base group-hover:text-keen-500 transition-colors">3. Настройки роутера</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">РУ напрямую, остальное через AWG • Лимит 300 строк и проверка</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Настройка подключения в Keenetic • Списки до 300 строк и проверка</div>
           </div>
         </a>
       </div>
@@ -493,9 +493,172 @@
               <span class="w-7 h-7 rounded-full bg-keen-500 text-white text-xs font-mono font-bold flex items-center justify-center">3.2</span>
               <i data-lucide="git-branch" class="w-4 h-4 text-emerald-500"></i>
             </div>
-            <h3 class="font-bold text-base">РУ напрямую, остальное — через AWG</h3>
+            <h3 class="font-bold text-base">Настройка подключения в Keenetic</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Создайте политику <strong>VPN</strong>. В политике <strong>VPN</strong> основной выход задайте через туннель <strong>AmneziaWG</strong> (чтобы весь остальной трафик шёл через Амнезию), а домены из списков РУ направьте напрямую через интерфейс провайдера (<code class="font-mono text-emerald-500">ISP</code>). <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/#%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8-2-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-vpn-%D0%B2%D1%81%D1%91-%D0%BA%D1%80%D0%BE%D0%BC%D0%B5-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85-%D1%81%D0%B0%D0%B9%D1%82%D0%BE%D0%B2-ru-%D1%80%D1%84-%D0%B8-su" target="_blank" rel="noopener noreferrer" class="font-bold text-keen-500 hover:underline">Инструкция</a>
+              Откройте веб-интерфейс роутера Keenetic. Для описанной настройки AmneziaWG 1.0 убедитесь, что установлена прошивка KeeneticOS 5.хх или новее и активен компонент «WireGuard VPN». Совместимость с AmneziaWG 1.5/2.0 проверяйте отдельно.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Импортируйте сохранённый файл <code class="font-mono text-keen-500">.conf</code> в разделе подключений WireGuard и активируйте опцию <strong>«Использовать для выхода в интернет»</strong>.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <div class="font-bold text-sm pt-1">Задаём параметры AmneziaWG 1.0</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Перейдите в командную строку (CLI) роутера Keenetic.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Для настройки в CLI применяются команды:
+            </p>
+            <pre class="p-3 rounded-lg bg-slate-950 text-slate-200 font-mono text-[11px] overflow-x-auto leading-relaxed">show interface
+interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}
+system configuration save</pre>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Выполните <code class="font-mono text-keen-500">show interface</code>, найдите в выводе интерфейс WireGuard (например, <code class="font-mono text-keen-500">Wireguard0</code> — удобно через <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[11px] font-mono">Ctrl+F</kbd>) и зафиксируйте его точное имя.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (7).png" alt="Команда show interface в CLI роутера" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Откройте экспортированный из AmneziaVPN файл <code class="font-mono text-keen-500">.conf</code> и возьмите из него значения параметров.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Подставьте в шаблон для AmneziaWG 1.0 точное имя интерфейса вместо <code class="font-mono text-keen-500">{name}</code> и значения <code class="font-mono text-keen-500">Jc</code>, <code class="font-mono text-keen-500">Jmin</code>, <code class="font-mono text-keen-500">Jmax</code>, <code class="font-mono text-keen-500">S1</code>, <code class="font-mono text-keen-500">S2</code>, <code class="font-mono text-keen-500">H1</code>, <code class="font-mono text-keen-500">H2</code>, <code class="font-mono text-keen-500">H3</code>, <code class="font-mono text-keen-500">H4</code> (без фигурных скобок):
+            </p>
+            <pre class="p-3 rounded-lg bg-slate-950 text-slate-200 font-mono text-[11px] overflow-x-auto leading-relaxed">interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}</pre>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Вставьте готовую команду <code class="font-mono text-keen-500">interface Wireguard…</code> в командную строку роутера и проверьте ответ системы.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Зафиксируйте изменения в энергонезависимой памяти командой <code class="font-mono text-keen-500">system configuration save</code> — без сохранения после перезагрузки роутера настройки сбросятся.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Включите подключение WireGuard в веб-интерфейсе роутера.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (14).png" alt="Активное состояние подключения WireGuard" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Создайте политику доступа и добавьте в неё созданное подключение WireGuard. Списки РУ направьте напрямую через провайдера (<code class="font-mono text-emerald-500">ISP</code>), а остальной трафик оставьте через AmneziaWG. <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/#%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8-2-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-vpn-%D0%B2%D1%81%D1%91-%D0%BA%D1%80%D0%BE%D0%BC%D0%B5-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85-%D1%81%D0%B0%D0%B9%D1%82%D0%BE%D0%B2-ru-%D1%80%D1%84-%D0%B8-su" target="_blank" rel="noopener noreferrer" class="font-bold text-keen-500 hover:underline">Инструкция</a>
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (15).png" alt="Создание политики доступа в Keenetic" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (17).png" alt="Сохранение политики доступа для VPN" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <div class="font-bold text-sm pt-1">Создаём отдельный сегмент и сеть Wi-Fi для VPN</div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Перейдите в <strong>«Мои сети и Wi-Fi» → «Домашняя сеть»</strong> и добавьте новый сегмент.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (19 ).png" alt="Добавление нового сегмента сети" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Укажите имя сегмента, SSID, тип защиты и пароль Wi-Fi. На старом скриншоте для 5 ГГц выбрано «Без защиты»; в своей сети задайте защиту и пароль для обоих диапазонов (скриншот оставлен без изменений).
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Включите диапазон 5 ГГц, если роутер его поддерживает. Для одинакового SSID в 2,4 и 5 ГГц задайте одинаковые защиту и пароль, проверьте <strong>«Использовать NAT»</strong>, выберите созданную политику доступа WG и нажмите <strong>«Сохранить»</strong>.
+            </p>
+            <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+              <img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              При работе в Mesh-системе включите бесшовный роуминг и задайте свои ID домена мобильности и ключ — у всех узлов одного домена роуминга они должны совпадать. Затем сохраните настройки.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Если клиент оставался индивидуально привязан к прежней политике, удалите его регистрацию и отключите автоматическую регистрацию, как на скриншотах — иначе устройство подключится к VPN Wi-Fi, но продолжит работать по старой политике доступа.
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+              <div class="aspect-[16/9] w-full rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+                <img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Подключите устройство к сети Wi-Fi для VPN и проверьте внешний IP на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="text-keen-500 font-semibold hover:underline">2ip.ru</a> — должен отображаться IP вашего VPS (на исходном скриншоте показан прежний сервер Aeza, у вас будут адрес и хостер вашего VPS).
             </p>
           </div>
 
