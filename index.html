@@ -69,6 +69,7 @@
       border-radius: 4px;
     }
     details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .pane-chevron { transform: rotate(180deg); }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -191,7 +192,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">Рекомендуемый</span>
               </div>
               <div class="h-16 w-full rounded-lg bg-white border border-slate-200 px-3 py-2 flex items-center justify-center overflow-hidden">
-                <img src="logo (1).svg" alt="Логотип AdminVPS" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="max-h-full w-auto object-contain cursor-zoom-in" />
+                <img src="logo (1).svg" alt="Логотип AdminVPS" width="180" height="44" decoding="async" onclick="openLightboxFromImg(this)" class="max-h-full w-auto object-contain cursor-zoom-in" />
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Удобный выбор зарубежных локаций и быстрое развёртывание Ubuntu 24.04 для VPS под VPN.
@@ -214,7 +215,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-keen-500/15 text-keen-600 dark:text-keen-400 text-[11px] font-mono font-semibold">Альтернатива</span>
               </div>
               <div class="h-16 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-center overflow-hidden">
-                <img src="logo.svg" data-fallback-src="IWH (2).svg" alt="Логотип IWIHost" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="max-h-full w-auto object-contain cursor-zoom-in" />
+                <img src="logo.svg" data-fallback-src="IWH (2).svg" alt="Логотип IWIHost" width="180" height="44" decoding="async" onclick="openLightboxFromImg(this)" class="max-h-full w-auto object-contain cursor-zoom-in" />
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Подходит для аренды недорогого VPS на Ubuntu 24.04 под личный туннель AmneziaWG.
@@ -234,7 +235,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-mono font-semibold">Альтернатива</span>
               </div>
               <div class="h-16 w-full rounded-lg bg-white border border-slate-200 px-3 py-2 flex items-center justify-center overflow-hidden">
-                <img src="vps_server.svg" alt="Иллюстрация облачного VPS сервера для CloudVPS" width="140" height="48" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="max-h-full w-auto object-contain cursor-zoom-in" />
+                <img src="vps_server.svg" alt="Иллюстрация облачного VPS сервера для CloudVPS" width="140" height="48" decoding="async" onclick="openLightboxFromImg(this)" class="max-h-full w-auto object-contain cursor-zoom-in" />
               </div>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Ещё один вариант зарубежного VPS на Ubuntu 24.04 для самостоятельной установки сервера Amnezia.
@@ -303,7 +304,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">1</span>
                 <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
-                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" class="max-h-full w-auto object-contain" />
+                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" decoding="async" class="max-h-full w-auto object-contain" />
                 </div>
               </div>
               <div class="font-bold text-sm">🪟 Windows — Установка Amnezia</div>
@@ -326,7 +327,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">2</span>
                 <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
-                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" class="max-h-full w-auto object-contain" />
+                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" decoding="async" class="max-h-full w-auto object-contain" />
                 </div>
               </div>
               <div class="font-bold text-sm">🍎 macOS — Установка Amnezia</div>
@@ -344,7 +345,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="w-6 h-6 rounded-full bg-keen-500 text-white text-xs flex items-center justify-center font-mono shrink-0">3</span>
                 <div class="bg-white rounded-lg px-2 py-1 border border-slate-200 h-7 flex items-center">
-                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" class="max-h-full w-auto object-contain" />
+                  <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" decoding="async" class="max-h-full w-auto object-contain" />
                 </div>
               </div>
               <div class="font-bold text-sm">Подключение роутера Keenetic для OS 5.хх</div>
@@ -404,7 +405,7 @@
           </button>
         </div>
 
-        <!-- РАСКРЫВАЮЩИЕСЯ РАЗДЕЛЫ 3.1, 3.2, 3.3 В ВИДЕ КРУПНЫХ КНОПОК-ПАНЕЛЕЙ (ПО УМОЛЧАНИЮ СВЕРНУТЫ) -->
+        <!-- РАСКРЫВАЮЩИЕСЯ РАЗДЕЛЫ 3.1, 3.2, 3.3 -->
         <div class="space-y-4">
           <!-- 3.1 -->
           <details id="router-pane-3.1" data-router-pane="3.1" class="w-full rounded-2xl bg-slate-50 dark:bg-[#080D19] border-2 border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm">
@@ -414,7 +415,7 @@
                 <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Устанавливаем Amnezia VPN</span>
               </div>
               <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-                <span>Нажмите для разворота</span>
+                <span class="pane-toggle-label">Нажмите для разворота</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
               </span>
             </summary>
@@ -426,7 +427,7 @@
                     Нажимаем кнопку <strong>«+»</strong>.
                   </p>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
 
@@ -435,7 +436,7 @@
                     Далее выбираем <strong>Self-hosted VPN</strong>.
                   </p>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="01.png" alt="Выбор Self-hosted VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="01.png" alt="Выбор Self-hosted VPN" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -446,13 +447,13 @@
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="1.png" alt="Ввод данных сервера в AmneziaVPN" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="2.png" alt="Выбор типа установки и протокола AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="2.png" alt="Выбор типа установки и протокола AmneziaWG" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="3.png" alt="Запуск установки AmneziaWG на сервер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="3.png" alt="Запуск установки AmneziaWG на сервер" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -463,10 +464,10 @@
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="4.png" alt="Процесс установки контейнера AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="4.png" alt="Процесс установки контейнера AmneziaWG" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="5.png" alt="Готовый сервер AmneziaWG в приложении" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="5.png" alt="Готовый сервер AmneziaWG в приложении" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -477,10 +478,10 @@
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="6.png" alt="Меню экспорта конфигурации в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="6.png" alt="Меню экспорта конфигурации в AmneziaVPN" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="7.png" alt="Сохранение файла конфигурации .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="7.png" alt="Сохранение файла конфигурации .conf" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -504,7 +505,7 @@
                 <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Настройка подключения в Keenetic</span>
               </div>
               <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-                <span>Нажмите для разворота</span>
+                <span class="pane-toggle-label">Нажмите для разворота</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
               </span>
             </summary>
@@ -516,10 +517,10 @@
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -530,13 +531,13 @@
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -552,7 +553,7 @@ system configuration save</pre>
               </div>
 
               <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                <img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                <img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
               </div>
 
               <div class="space-y-3">
@@ -561,10 +562,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (7).png" alt="Команда show interface в CLI роутера" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (7).png" alt="Команда show interface в CLI роутера" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -615,7 +616,7 @@ system configuration save</pre>
                   </div>
 
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -626,10 +627,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -639,7 +640,7 @@ system configuration save</pre>
                   Зафиксируйте изменения в энергонезависимой памяти командой <code class="font-mono text-keen-500">system configuration save</code> — без сохранения после перезагрузки роутера настройки сбросятся.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -649,10 +650,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (14).png" alt="Активное состояние подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (14).png" alt="Активное состояние подключения WireGuard" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -663,13 +664,13 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (15).png" alt="Создание политики доступа в Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (15).png" alt="Создание политики доступа в Keenetic" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (17).png" alt="Сохранение политики доступа для VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (17).png" alt="Сохранение политики доступа для VPN" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -682,10 +683,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (19).png" alt="Добавление нового сегмента сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (19).png" alt="Добавление нового сегмента сети" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -695,7 +696,7 @@ system configuration save</pre>
                   Укажите имя сегмента, SSID, тип защиты и пароль Wi-Fi. На старом скриншоте для 5 ГГц выбрано «Без защиты»; в своей сети задайте защиту и пароль для обоих диапазонов (скриншот оставлен без изменений).
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -704,7 +705,7 @@ system configuration save</pre>
                   Включите диапазон 5 ГГц, если роутер его поддерживает. Для одинакового SSID в 2,4 и 5 ГГц задайте одинаковые защиту и пароль, проверьте <strong>«Использовать NAT»</strong>, выберите созданную политику доступа WG и нажмите <strong>«Сохранить»</strong>.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -714,24 +715,24 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
 
               <div class="space-y-3">
                 <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-                  Если клиент оставался индивидуально привязан к прежней политике, удалите его регистрацию и отключите автоматическую регистрацию, как на скринншотах — иначе устройство подключится к VPN Wi-Fi, но продолжит работать по старой политике доступа.
+                  Если клиент оставался индивидуально привязан к прежней политике, удалите его регистрацию и отключите автоматическую регистрацию, как на скриншотах — иначе устройство подключится к VPN Wi-Fi, но продолжит работать по старой политике доступа.
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -750,7 +751,7 @@ system configuration save</pre>
                 <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Настраиваем маршрутизацию на роутере Keenetic</span>
               </div>
               <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-                <span>Нажмите для разворота</span>
+                <span class="pane-toggle-label">Нажмите для разворота</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
               </span>
             </summary>
@@ -762,10 +763,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="00001.webp" alt="Раздел Кабель Ethernet в панели управления роутером" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="00001.webp" alt="Раздел Кабель Ethernet в панели управления роутером" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="00002.webp" alt="Отключение IPv6 в настройках подключения" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="00002.webp" alt="Отключение IPv6 в настройках подключения" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
                 <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
@@ -779,7 +780,7 @@ system configuration save</pre>
                   Откройте <strong>«Приоритеты подключений»</strong> и в <strong>«Политике по умолчанию»</strong> поднимите интерфейс Amnezia выше основного подключения к провайдеру — тогда по умолчанию весь трафик пойдёт через VPN.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="00003.webp" alt="Приоритет подключения Amnezia выше провайдера в Политике по умолчанию" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="00003.webp" alt="Приоритет подключения Amnezia выше провайдера в Политике по умолчанию" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -788,7 +789,7 @@ system configuration save</pre>
                   На вкладке <strong>«Применение политик»</strong> убедитесь, что нужные устройства и сегменты сети закреплены за <strong>«Политикой по умолчанию»</strong>.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="00004.webp" alt="Проверка устройств и сегментов во вкладке Применение политик" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="00004.webp" alt="Проверка устройств и сегментов во вкладке Применение политик" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -798,7 +799,7 @@ system configuration save</pre>
                   Перейдите в раздел <strong>«Маршрутизация»</strong> и откройте вкладку <strong>«Маршруты DNS»</strong>.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="00005.webp" alt="Вкладка Маршруты DNS в разделе Маршрутизация" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="00005.webp" alt="Вкладка Маршруты DNS в разделе Маршрутизация" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -808,10 +809,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="00006.webp" alt="Добавление списка доменных имён в Маршрутах DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="00006.webp" alt="Добавление списка доменных имён в Маршрутах DNS" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="00007.webp" alt="Заполнение и сохранение списка доменов" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="00007.webp" alt="Заполнение и сохранение списка доменов" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -821,7 +822,7 @@ system configuration save</pre>
                   Далее в блоке <strong>«Правила маршрутизации»</strong> нажмите <strong>«Добавить»</strong>, выберите созданный список доменов, а в поле <strong>«Интерфейс»</strong> укажите подключение к провайдеру (не Amnezia) — тогда сайты из списка будут открываться напрямую.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="00008.webp" alt="Выбор списка доменов и интерфейса провайдера в правиле маршрутизации" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="00008.webp" alt="Выбор списка доменов и интерфейса провайдера в правиле маршрутизации" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -831,10 +832,10 @@ system configuration save</pre>
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="00009.webp" alt="Опция Добавлять автоматически в правиле маршрутизации DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="00009.webp" alt="Опция Добавлять автоматически в правиле маршрутизации DNS" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                   <div class="aspect-[16/9] w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src="000010.webp" alt="Включённое правило маршрутизации DNS в списке" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                    <img src="000010.webp" alt="Включённое правило маршрутизации DNS в списке" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                   </div>
                 </div>
               </div>
@@ -846,7 +847,7 @@ system configuration save</pre>
                   Если нужно пустить через провайдера весь трафик отдельного устройства (например, домашнего мини-ПК для торрентов, которому VPN не нужен), вынесите его в отдельную политику. В разделе <strong>«Приоритеты подключений»</strong> нажмите <strong>«Добавить политику»</strong>, задайте название «Только провайдер» и нажмите <strong>«Сохранить»</strong>.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="000011.webp" alt="Создание политики Только провайдер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="000011.webp" alt="Создание политики Только провайдер" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -855,7 +856,7 @@ system configuration save</pre>
                   Откройте созданную политику, оставьте галочку только напротив подключения к провайдеру (например, Ethernet) и снова нажмите <strong>«Сохранить»</strong>.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="000012.webp" alt="Выбор только подключения провайдера в политике" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="000012.webp" alt="Выбор только подключения провайдера в политике" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -864,7 +865,7 @@ system configuration save</pre>
                   Перейдите на вкладку <strong>«Применение политик»</strong>, найдите нужное устройство и назначьте ему политику <strong>«Только провайдер»</strong> — после этого весь его трафик (включая торренты и остальные программы) пойдёт напрямую через провайдера.
                 </p>
                 <div class="aspect-[16/9] max-w-3xl w-full rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden">
-                  <img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
+                  <img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" width="800" height="450" decoding="async" onclick="openLightboxFromImg(this)" class="w-full h-full object-contain cursor-zoom-in hover:scale-[1.02] transition-transform" />
                 </div>
               </div>
 
@@ -1028,14 +1029,14 @@ system configuration save</pre>
         </div>
       </div>
 
-      <details id="errors-pane" class="w-full rounded-2xl bg-slate-50 dark:bg-[#080D19] border-2 border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm">
+      <details id="errors-pane" data-accordion-pane="5" class="w-full rounded-2xl bg-slate-50 dark:bg-[#080D19] border-2 border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm">
         <summary class="cursor-pointer list-none p-5 sm:px-7 bg-keen-500/10 hover:bg-keen-500/20 border-b border-keen-500/20 flex items-center justify-between gap-4 select-none transition-colors">
           <div class="flex items-center gap-3.5">
             <span class="px-3.5 py-1.5 rounded-xl bg-keen-500 text-white text-base sm:text-lg font-mono font-extrabold shrink-0 shadow-sm shadow-keen-500/25">5</span>
             <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Ошибки и решения</span>
           </div>
           <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-            <span>Нажмите для разворота</span>
+            <span class="pane-toggle-label">Нажмите для разворота</span>
             <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
           </span>
         </summary>
@@ -1387,12 +1388,48 @@ system configuration save</pre>
     const LAST_AUTO_UPDATE_KEY = "keenroute_last_autoupdate_ts";
     const THEME_STORAGE_KEY = "keenroute_theme";
 
-    function syncToggleAllRouterLabel() {
+    function buildCandidateUrls(rawUrl, fallbackRaw) {
+      const candidates = [];
+      const addUnique = (u) => {
+        if (u && !candidates.includes(u)) candidates.push(u);
+      };
+      if (rawUrl) {
+        addUnique(encodeURI(rawUrl));
+        addUnique(rawUrl);
+        if (rawUrl.includes(" )")) {
+          const fixedParen = rawUrl.replace(/\s+\)/g, ")");
+          addUnique(encodeURI(fixedParen));
+          addUnique(fixedParen);
+        }
+      }
+      if (fallbackRaw) {
+        addUnique(encodeURI(fallbackRaw));
+        addUnique(fallbackRaw);
+        if (fallbackRaw.includes(" )")) {
+          const fixedFallbackParen = fallbackRaw.replace(/\s+\)/g, ")");
+          addUnique(encodeURI(fixedFallbackParen));
+          addUnique(fixedFallbackParen);
+        }
+      }
+      return candidates;
+    }
+
+    function syncAccordionDetails() {
       const btn = document.getElementById("toggleAllRouterDetailsBtn");
-      const panes = Array.from(document.querySelectorAll("details[data-router-pane]"));
-      if (!btn || panes.length === 0) return;
-      const allOpen = panes.every((d) => d.open);
-      btn.textContent = allOpen ? "Свернуть все" : "Развернуть все";
+      const routerPanes = Array.from(document.querySelectorAll("details[data-router-pane]"));
+      const allAccordions = Array.from(document.querySelectorAll("details[data-router-pane], details[data-accordion-pane]"));
+
+      allAccordions.forEach((d) => {
+        const labelEl = d.querySelector("summary .pane-toggle-label");
+        if (labelEl) {
+          labelEl.textContent = d.open ? "Свернуть" : "Нажмите для разворота";
+        }
+      });
+
+      if (btn && routerPanes.length > 0) {
+        const allOpen = routerPanes.every((d) => d.open);
+        btn.textContent = allOpen ? "Свернуть все" : "Развернуть все";
+      }
     }
 
     document.querySelectorAll("[data-open-pane]").forEach((btn) => {
@@ -1401,7 +1438,7 @@ system configuration save</pre>
         const target = document.querySelector(`details[data-router-pane="${paneId}"]`);
         if (!target) return;
         target.open = true;
-        syncToggleAllRouterLabel();
+        syncAccordionDetails();
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
@@ -1410,27 +1447,48 @@ system configuration save</pre>
       const panes = Array.from(document.querySelectorAll("details[data-router-pane]"));
       const shouldOpen = panes.some((d) => !d.open);
       panes.forEach((d) => { d.open = shouldOpen; });
-      syncToggleAllRouterLabel();
+      syncAccordionDetails();
     });
 
-    document.querySelectorAll("details[data-router-pane]").forEach((d) => {
-      d.addEventListener("toggle", syncToggleAllRouterLabel);
+    document.querySelectorAll("details[data-router-pane], details[data-accordion-pane]").forEach((d) => {
+      d.addEventListener("toggle", syncAccordionDetails);
     });
 
-    function openLightbox(src, alt) {
+    function openLightbox(src, alt, fallbackSrc = "") {
       const modal = document.getElementById("image-lightbox");
       const img = document.getElementById("lightbox-img");
       const caption = document.getElementById("lightbox-caption");
-      img.src = src;
+      const candidates = buildCandidateUrls(src, fallbackSrc);
+      let idx = 0;
+
+      img.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.onerror = null;
+        }
+      };
+
+      img.src = candidates[0] || src || "";
       img.alt = alt || "";
       caption.textContent = alt || "";
       modal.classList.remove("hidden");
       lucide.createIcons();
     }
 
+    function openLightboxFromImg(imgEl) {
+      if (!imgEl) return;
+      const rawAttr = imgEl.getAttribute("src") || "";
+      const activeSrc = imgEl.currentSrc || rawAttr;
+      const fallbackAttr = imgEl.dataset.fallbackSrc || "";
+      openLightbox(activeSrc !== rawAttr ? activeSrc : rawAttr, imgEl.alt || "", fallbackAttr);
+    }
+
     function closeLightbox() {
       const modal = document.getElementById("image-lightbox");
       const img = document.getElementById("lightbox-img");
+      img.onerror = null;
       modal.classList.add("hidden");
       img.src = "";
     }
@@ -1440,23 +1498,23 @@ system configuration save</pre>
     });
 
     document.querySelectorAll("img").forEach((img) => {
+      const rawSrc = img.getAttribute("src") || "";
+      const fallbackSrc = img.dataset.fallbackSrc || "";
+      const candidates = buildCandidateUrls(rawSrc, fallbackSrc);
+      let step = 0;
+
       img.addEventListener("error", function onImgError() {
-        if (!this.dataset.retriedFallback && this.dataset.fallbackSrc) {
-          this.dataset.retriedFallback = "1";
-          this.src = encodeURI(this.dataset.fallbackSrc);
-          return;
-        }
-        const rawSrc = this.getAttribute("src") || "";
-        if (!this.dataset.retriedSpace && rawSrc.includes(" ")) {
-          this.dataset.retriedSpace = "1";
-          this.src = encodeURI(rawSrc);
-          return;
-        }
-        if (!this.dataset.retriedNoSpace && rawSrc.includes(" )")) {
-          this.dataset.retriedNoSpace = "1";
-          this.src = rawSrc.replace(/\s+\)/g, ")");
+        step += 1;
+        if (step < candidates.length) {
+          this.src = candidates[step];
+        } else {
+          this.removeEventListener("error", onImgError);
         }
       });
+
+      if (candidates.length > 0 && rawSrc && !rawSrc.includes("%")) {
+        img.src = candidates[0];
+      }
     });
 
     function showToast(message) {
@@ -1810,6 +1868,12 @@ system configuration save</pre>
       });
     }
 
+    let domainInputDebounceTimer = null;
+    function scheduleRenderChunks() {
+      clearTimeout(domainInputDebounceTimer);
+      domainInputDebounceTimer = setTimeout(renderChunks, 120);
+    }
+
     const errorSearchInput = document.getElementById("errorSearchInput");
     const errorsListContainer = document.getElementById("errorsListContainer");
     let activeErrorCategory = "all";
@@ -1976,14 +2040,14 @@ system configuration save</pre>
       showToast("Скачивание файлов запущено");
     });
 
-    domainInput.addEventListener("input", renderChunks);
+    domainInput.addEventListener("input", scheduleRenderChunks);
     chunkLimitInput.addEventListener("change", renderChunks);
     exportFormatSelect.addEventListener("change", renderChunks);
 
     domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
     renderChunks();
     renderErrors();
-    syncToggleAllRouterLabel();
+    syncAccordionDetails();
     lucide.createIcons();
 
     const lastAutoUpdateTs = parseInt(localStorage.getItem(LAST_AUTO_UPDATE_KEY) || "0", 10);
