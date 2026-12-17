@@ -69,6 +69,7 @@
       border-radius: 4px;
     }
     details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .pane-chevron { transform: rotate(180deg); }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -420,7 +421,7 @@
                 <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Устанавливаем Amnezia VPN</span>
               </div>
               <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-                <span>Нажмите для разворота</span>
+                <span class="pane-toggle-label">Нажмите для разворота</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
               </span>
             </summary>
@@ -516,7 +517,7 @@
                 <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Настройка подключения в Keenetic</span>
               </div>
               <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-                <span>Нажмите для разворота</span>
+                <span class="pane-toggle-label">Нажмите для разворота</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
               </span>
             </summary>
@@ -762,7 +763,7 @@ system configuration save</pre>
                 <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Настраиваем маршрутизацию на роутере Keenetic</span>
               </div>
               <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-                <span>Нажмите для разворота</span>
+                <span class="pane-toggle-label">Нажмите для разворота</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
               </span>
             </summary>
@@ -1072,7 +1073,7 @@ system configuration save</pre>
             <span class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-slate-100">Ошибки и решения</span>
           </div>
           <span class="px-4 py-2 rounded-xl bg-keen-500 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 shadow-xs">
-            <span>Нажмите для разворота</span>
+            <span class="pane-toggle-label">Нажмите для разворота</span>
             <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron transition-transform duration-200"></i>
           </span>
         </summary>
@@ -1284,29 +1285,67 @@ system configuration save</pre>
     ];
 
     const FALLBACK_VPN_DOMAINS = [
-      "youtube.com", "youtu.be", "googlevideo.com", "ytimg.com", "ggpht.com",
-      "instagram.com", "cdninstagram.com", "facebook.com", "fbcdn.net",
-      "x.com", "twitter.com", "twimg.com", "discord.com", "discordapp.com",
-      "telegram.org", "t.me", "telegram.me", "openai.com", "chatgpt.com", "oaistatic.com",
-      "claude.ai", "anthropic.com", "notion.so", "figma.com", "github.com",
-      "reddit.com", "redd.it", "twitch.tv", "spotify.com", "scdn.co", "ntc.party"
+      // Видео и стриминг
+      "youtube.com", "youtu.be", "googlevideo.com", "ytimg.com", "ggpht.com", "youtube-nocookie.com", "youtubekids.com",
+      "twitch.tv", "ttvnw.net", "jtvnw.net", "twitchcdn.net",
+      "netflix.com", "nflxvideo.net", "nflximg.net", "nflxso.net", "nflxext.com",
+      "disneyplus.com", "bamgrid.com", "hbo.com", "hbomax.com", "max.com",
+      "spotify.com", "scdn.co", "spotifycdn.com", "soundcloud.com", "sndcdn.com",
+      "vimeo.com", "vimeocdn.com", "dailymotion.com", "crunchyroll.com",
+      // Соцсети и мессенджеры
+      "instagram.com", "cdninstagram.com", "ig.me", "threads.net",
+      "facebook.com", "fbcdn.net", "fbsbx.com", "fb.com", "fb.me", "messenger.com", "meta.com",
+      "x.com", "twitter.com", "twimg.com", "t.co", "pscp.tv", "periscope.tv",
+      "discord.com", "discordapp.com", "discordapp.net", "discord.gg", "discord.media", "discordcdn.com",
+      "telegram.org", "t.me", "telegram.me", "telegra.ph", "telesco.pe",
+      "whatsapp.com", "whatsapp.net", "wa.me", "signal.org", "viber.com",
+      "linkedin.com", "licdn.com", "pinterest.com", "pinimg.com", "snapchat.com", "tiktok.com", "tiktokcdn.com", "tiktokv.com",
+      "reddit.com", "redd.it", "redditmedia.com", "redditstatic.com", "tumblr.com", "medium.com", "substack.com",
+      // ИИ и нейросети
+      "openai.com", "chatgpt.com", "oaistatic.com", "oaiusercontent.com", "sora.com", "auth0.com",
+      "claude.ai", "anthropic.com", "perplexity.ai", "mistral.ai", "cohere.com",
+      "midjourney.com", "mj.run", "leonardo.ai", "civitai.com", "huggingface.co", "hf.co",
+      "replicate.com", "runwayml.com", "elevenlabs.io", "suno.com", "udio.com", "lumalabs.ai",
+      "gemini.google.com", "aistudio.google.com", "generativelanguage.googleapis.com", "labs.google", "deepmind.com",
+      "copilot.microsoft.com", "poe.com", "character.ai", "grok.com", "x.ai", "cursor.com", "cursor.sh", "windsurf.ai",
+      // Разработка, облака, инструменты
+      "github.com", "githubusercontent.com", "githubassets.com", "github.io", "gist.github.com", "ghcr.io",
+      "gitlab.com", "bitbucket.org", "stackoverflow.com", "stackexchange.com", "npmjs.com", "npmjs.org",
+      "pypi.org", "docker.com", "docker.io", "hub.docker.com", "vercel.com", "vercel.app", "netlify.com", "netlify.app",
+      "cloudflare.com", "cloudflareclient.com", "workers.dev", "pages.dev", "digitalocean.com", "linode.com", "vultr.com", "hetzner.com",
+      "notion.so", "notion.site", "figma.com", "miro.com", "canva.com", "trello.com", "atlassian.com", "atlassian.net", "jira.com",
+      "slack.com", "slack-edge.com", "zoom.us", "linear.app", "obsidian.md", "airtable.com", "dropbox.com", "dropboxusercontent.com",
+      "adobe.com", "adobestock.com", "creativecloud.com", "behance.net", "dribbble.com",
+      "mega.nz", "mega.io", "mediafire.com", "wetransfer.com", "proton.me", "protonmail.com", "tuta.com",
+      // Игры и магазины
+      "steampowered.com", "steamcommunity.com", "steamstatic.com", "steamcontent.com",
+      "epicgames.com", "unrealengine.com", "ea.com", "origin.com", "ubisoft.com", "ubi.com",
+      "blizzard.com", "battle.net", "riotgames.com", "leagueoflegends.com", "valorant.com",
+      "playstation.com", "playstation.net", "xbox.com", "xboxlive.com", "nintendo.com", "gog.com", "itch.io", "roblox.com",
+      // Справочные, новости, трекеры, прочее
+      "ntc.party", "rutracker.org", "nnmclub.to", "rutor.info", "flibusta.is", "libgen.is", "z-library.sk",
+      "bbc.com", "bbc.co.uk", "dw.com", "reuters.com", "bloomberg.com", "economist.com", "nytimes.com", "theguardian.com",
+      "wikipedia.org", "wikimedia.org", "archive.org", "web.archive.org", "duckduckgo.com", "startpage.com",
+      "patreon.com", "buymeacoffee.com", "kickstarter.com", "gofundme.com", "wise.com", "paypal.com", "stripe.com"
     ];
 
-    const RU_SOURCES = [
-      "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
-      "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru",
-      "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/antifilter-community.txt",
-      "https://raw.githubusercontent.com/rekryt/iplist/master/lists/ru.txt",
-      "public/data/routes.json"
-    ];
-
-    const VPN_SOURCES = [
-      "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/ru-blocked-community.txt",
-      "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ads-all",
-      "https://raw.githubusercontent.com/rekryt/iplist/master/lists/foreign.txt",
-      "https://community.antifilter.download/list/community.lst",
-      "public/data/routes.json"
-    ];
+    // Настраиваемые лимиты доменов для каждого источника (чтобы не получать сотни файлов по 300 строк)
+    const DOMAIN_SOURCES = {
+      ru: [
+        { url: "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt", limit: 3000 },
+        { url: "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru", limit: 2000 },
+        { url: "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/antifilter-community.txt", limit: 3000 },
+        { url: "https://raw.githubusercontent.com/rekryt/iplist/master/lists/ru.txt", limit: 2000 },
+        { url: "public/data/routes.json", limit: 3000 }
+      ],
+      vpn: [
+        { url: "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/ru-blocked-community.txt", limit: 2000 },
+        { url: "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ads-all", limit: 1000 },
+        { url: "https://raw.githubusercontent.com/rekryt/iplist/master/lists/foreign.txt", limit: 2000 },
+        { url: "https://community.antifilter.download/list/community.lst", limit: 2000 },
+        { url: "public/data/routes.json", limit: 2000 }
+      ]
+    };
 
     const AMNEZIA_DOCS_URL = "https://docs.amnezia.org/ru/documentation";
 
@@ -1486,9 +1525,19 @@ system configuration save</pre>
     const LAST_AUTO_UPDATE_KEY = "keenroute_last_autoupdate_ts";
     const THEME_STORAGE_KEY = "keenroute_theme";
 
+    function syncPaneToggleLabels() {
+      document.querySelectorAll("details").forEach((d) => {
+        const label = d.querySelector(":scope > summary .pane-toggle-label");
+        if (label) {
+          label.textContent = d.open ? "Свернуть" : "Нажмите для разворота";
+        }
+      });
+    }
+
     function syncToggleAllRouterLabel() {
       const btn = document.getElementById("toggleAllRouterDetailsBtn");
       const panes = Array.from(document.querySelectorAll("details[data-router-pane]"));
+      syncPaneToggleLabels();
       if (!btn || panes.length === 0) return;
       const allOpen = panes.every((d) => d.open);
       btn.textContent = allOpen ? "Свернуть все" : "Развернуть все";
@@ -1512,7 +1561,7 @@ system configuration save</pre>
       syncToggleAllRouterLabel();
     });
 
-    document.querySelectorAll("details[data-router-pane]").forEach((d) => {
+    document.querySelectorAll("details").forEach((d) => {
       d.addEventListener("toggle", syncToggleAllRouterLabel);
     });
 
@@ -1745,6 +1794,17 @@ system configuration save</pre>
     }
 
     const MANDATORY_DOMAINS_SET = new Set(MANDATORY_DOMAINS.map(cleanSingleDomain).filter(Boolean));
+    const RU_EXCLUDED_SET = new Set([
+      ...COMPACT_RU_DOMAINS,
+      ...EXTENDED_RU_DOMAINS,
+      ...MANDATORY_DOMAINS
+    ].map(cleanSingleDomain).filter(Boolean));
+
+    function isRuDomain(d) {
+      if (!d) return false;
+      if (RU_EXCLUDED_SET.has(d)) return true;
+      return d.endsWith(".ru") || d.endsWith(".su") || d.endsWith(".xn--p1ai");
+    }
 
     function normalizeDomains(rawText, mode = currentListMode) {
       const seen = new Set();
@@ -1753,7 +1813,7 @@ system configuration save</pre>
         .map(cleanSingleDomain)
         .filter(d => {
           if (!d || seen.has(d)) return false;
-          if (mode === "vpn" && MANDATORY_DOMAINS_SET.has(d)) return false;
+          if (mode === "vpn" && isRuDomain(d)) return false;
           seen.add(d);
           return true;
         });
@@ -1778,7 +1838,7 @@ system configuration save</pre>
             ? parsed?.vpn_tunnel?.domains_sample
             : parsed?.ru_direct?.domains_sample;
           if (Array.isArray(arr)) {
-            return arr.map(cleanSingleDomain).filter(d => d && (mode !== "vpn" || !MANDATORY_DOMAINS_SET.has(d)));
+            return arr.map(cleanSingleDomain).filter(d => d && (mode !== "vpn" || !isRuDomain(d)));
           }
         } catch (_) {
           return [];
@@ -1788,13 +1848,15 @@ system configuration save</pre>
         .split(/\r?\n/)
         .map(line => line.split(/\s+/)[0])
         .map(cleanSingleDomain)
-        .filter(d => d && (mode !== "vpn" || !MANDATORY_DOMAINS_SET.has(d)));
+        .filter(d => d && (mode !== "vpn" || !isRuDomain(d)));
     }
 
     async function fetchExternalDomains(mode) {
-      const sources = mode === "vpn" ? VPN_SOURCES : RU_SOURCES;
+      const sources = DOMAIN_SOURCES[mode === "vpn" ? "vpn" : "ru"] || [];
       const fallback = mode === "vpn" ? FALLBACK_VPN_DOMAINS : EXTENDED_RU_DOMAINS;
-      for (const url of sources) {
+      for (const item of sources) {
+        const url = item.url;
+        const limit = item.limit || 3000;
         try {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 8000);
@@ -1802,7 +1864,7 @@ system configuration save</pre>
           clearTimeout(timer);
           if (!res.ok) continue;
           const body = await res.text();
-          const parsed = parseRemoteDomains(body, mode);
+          const parsed = parseRemoteDomains(body, mode).slice(0, limit);
           if (parsed.length > 0) {
             return { domains: parsed, source: url };
           }
