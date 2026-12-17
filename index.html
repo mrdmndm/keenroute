@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://iplist.opencck.org;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://community.antifilter.download;" />
   <title>KeenRoute — Инструкция и генератор списков AmneziaWG для KeeneticOS</title>
   <meta name="description" content="Пошаговое руководство по настройке AmneziaWG на роутерах Keenetic. Генератор списков доменов, раздельное туннелирование и защита от утечек DNS." />
   <link rel="canonical" href="https://mrdmndm.github.io/keenroute/" />
@@ -934,20 +934,37 @@ system configuration save</pre>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold mt-1">4. Генератор списков доменов KeenRoute</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Встроенные списки доменных имён в KeeneticOS не обновляются автоматически из внешних источников и вмещают до 300 строк на список. Генератор загружает домены из открытых проектов, очищает их от дублей и автоматически разбивает на файлы по 300 строк.
-          </p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
-            Источники:
-            <a href="https://github.com/hxehex/russia-mobile-internet-whitelist" target="_blank" rel="noopener noreferrer" class="text-keen-500 hover:underline">hxehex/russia-mobile-internet-whitelist</a>,
-            <a href="https://github.com/v2fly/domain-list-community" target="_blank" rel="noopener noreferrer" class="text-keen-500 hover:underline">v2fly/domain-list-community</a>,
-            <a href="https://github.com/rekryt/iplist" target="_blank" rel="noopener noreferrer" class="text-keen-500 hover:underline">rekryt/iplist</a>,
-            <a href="https://github.com/runetfreedom/russia-v2ray-rules-dat" target="_blank" rel="noopener noreferrer" class="text-keen-500 hover:underline">runetfreedom/russia-v2ray-rules-dat</a>.
-            РУ (Direct): hxehex + v2fly (category-ru) + runetfreedom (ru-available-only-inside). VPN: rekryt/iplist + v2fly (сервисы) + runetfreedom (ru-blocked, первые 2000).
+            Встроенные списки доменных имён в KeeneticOS не обновляются автоматически из внешних источников и вмещают до 300 строк на список. Генератор очищает домены, подтягивает актуальные маршруты из источников и автоматически разбивает списки на файлы по 300 строк.
           </p>
         </div>
       </div>
 
       <div class="bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <!-- Источники маршрутов -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-keen-500">
+            Источники маршрутов для генерации списков
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <a href="https://github.com/hxehex/russia-mobile-internet-whitelist" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 hover:border-keen-500 transition-colors flex items-center justify-between gap-2 font-mono truncate">
+              <span class="truncate">hxehex/russia-mobile-internet-whitelist</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-500 shrink-0"></i>
+            </a>
+            <a href="https://github.com/v2fly/domain-list-community" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 hover:border-keen-500 transition-colors flex items-center justify-between gap-2 font-mono truncate">
+              <span class="truncate">v2fly/domain-list-community</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-500 shrink-0"></i>
+            </a>
+            <a href="https://github.com/rekryt/iplist" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 hover:border-keen-500 transition-colors flex items-center justify-between gap-2 font-mono truncate">
+              <span class="truncate">rekryt/iplist</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-500 shrink-0"></i>
+            </a>
+            <a href="https://github.com/runetfreedom/russia-v2ray-rules-dat" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 hover:border-keen-500 transition-colors flex items-center justify-between gap-2 font-mono truncate">
+              <span class="truncate">runetfreedom/russia-v2ray-rules-dat</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-keen-500 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#080D19] border border-slate-200/80 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Пресеты и режимы:</span>
@@ -1210,7 +1227,7 @@ system configuration save</pre>
       "mcn.ru", "mangotele.com", "timeweb.ru"
     ];
 
-    // Домены, которые добавляются в генерацию в обязательном порядке
+    // Домены, которые добавляются ТОЛЬКО в список РФ (Direct) и исключаются из списка VPN
     const MANDATORY_DOMAINS = [
       "azbukainterneta.ru",
       "rostelecom.ru",
@@ -1275,44 +1292,21 @@ system configuration save</pre>
       "reddit.com", "redd.it", "twitch.tv", "spotify.com", "scdn.co", "ntc.party"
     ];
 
-    // Источники доменов для раздела 4 (только четыре проекта)
-    const RAW_GH = "https://raw.githubusercontent.com/";
-    const V2FLY_DATA = RAW_GH + "v2fly/domain-list-community/master/data/";
-    const IPLIST_API = "https://iplist.opencck.org/?format=text&data=domains&site=";
+    const RU_SOURCES = [
+      "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
+      "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru",
+      "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/antifilter-community.txt",
+      "https://raw.githubusercontent.com/rekryt/iplist/master/lists/ru.txt",
+      "public/data/routes.json"
+    ];
 
-    const DOMAIN_SOURCES = {
-      ru: [
-        {
-          short: "hxehex", kind: "list",
-          urls: [RAW_GH + "hxehex/russia-mobile-internet-whitelist/main/whitelist.txt"]
-        },
-        {
-          short: "v2fly", kind: "v2fly",
-          entries: ["category-ru"]
-        },
-        {
-          short: "runetfreedom", kind: "list", limit: 3000,
-          urls: [RAW_GH + "runetfreedom/russia-v2ray-rules-dat/release/ru-available-only-inside.txt"]
-        }
-      ],
-      vpn: [
-        {
-          short: "iplist", kind: "iplist",
-          sites: ["youtube.com", "instagram.com", "facebook.com", "x.com", "discord.com", "telegram.org",
-                  "openai.com", "claude.ai", "notion.so", "figma.com", "github.com", "reddit.com",
-                  "twitch.tv", "spotify.com"]
-        },
-        {
-          short: "v2fly", kind: "v2fly",
-          entries: ["youtube", "meta", "twitter", "telegram", "discord", "openai", "anthropic", "github",
-                    "reddit", "twitch", "spotify", "netflix", "notion", "figma", "linkedin", "tiktok", "signal"]
-        },
-        {
-          short: "runetfreedom", kind: "list", limit: 2000,
-          urls: [RAW_GH + "runetfreedom/russia-v2ray-rules-dat/release/ru-blocked.txt"]
-        }
-      ]
-    };
+    const VPN_SOURCES = [
+      "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/ru-blocked-community.txt",
+      "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ads-all",
+      "https://raw.githubusercontent.com/rekryt/iplist/master/lists/foreign.txt",
+      "https://community.antifilter.download/list/community.lst",
+      "public/data/routes.json"
+    ];
 
     const AMNEZIA_DOCS_URL = "https://docs.amnezia.org/ru/documentation";
 
@@ -1725,6 +1719,7 @@ system configuration save</pre>
     const autoUpdateTargetSelect = document.getElementById("autoUpdateTarget");
     const autoUpdateToggle = document.getElementById("autoUpdateToggle");
 
+    let currentListMode = "ru";
     let prefixManuallyEdited = false;
     filePrefixInput.addEventListener("input", () => {
       prefixManuallyEdited = true;
@@ -1749,119 +1744,76 @@ system configuration save</pre>
       return d;
     }
 
-    function normalizeDomains(rawText) {
+    const MANDATORY_DOMAINS_SET = new Set(MANDATORY_DOMAINS.map(cleanSingleDomain).filter(Boolean));
+
+    function normalizeDomains(rawText, mode = currentListMode) {
       const seen = new Set();
       const result = rawText
         .split(/\r?\n/)
         .map(cleanSingleDomain)
         .filter(d => {
           if (!d || seen.has(d)) return false;
+          if (mode === "vpn" && MANDATORY_DOMAINS_SET.has(d)) return false;
           seen.add(d);
           return true;
         });
-      MANDATORY_DOMAINS.forEach(raw => {
-        const d = cleanSingleDomain(raw);
-        if (d && !seen.has(d)) {
-          seen.add(d);
-          result.push(d);
-        }
-      });
+      if (mode !== "vpn") {
+        MANDATORY_DOMAINS_SET.forEach(d => {
+          if (!seen.has(d)) {
+            seen.add(d);
+            result.push(d);
+          }
+        });
+      }
       return result;
     }
 
-    async function fetchText(url) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      try {
-        const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return await res.text();
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    function parseDomainLines(lines) {
-      const seen = new Set();
-      const out = [];
-      lines.forEach(line => {
-        const d = cleanSingleDomain(String(line).trim().split(/\s+/)[0]);
-        if (d && !seen.has(d)) {
-          seen.add(d);
-          out.push(d);
-        }
-      });
-      return out;
-    }
-
-    // v2fly/domain-list-community: файлы data/<name>, строки вида domain:/full:/include:, атрибуты @...
-    async function fetchV2flyLines(entries) {
-      const seen = new Set();
-      const out = [];
-      let queue = entries.slice();
-      let fetched = 0;
-      for (let depth = 0; depth < 3 && queue.length && fetched < 80; depth++) {
-        const batch = Array.from(new Set(queue)).filter(n => n && !seen.has(n)).slice(0, 80 - fetched);
-        batch.forEach(n => seen.add(n));
-        fetched += batch.length;
-        queue = [];
-        const texts = await Promise.all(batch.map(n => fetchText(V2FLY_DATA + n).catch(() => "")));
-        texts.forEach(txt => {
-          txt.split(/\r?\n/).forEach(raw => {
-            const line = raw.replace(/#.*$/, "").trim();
-            if (!line || /(^|\s)@ads\b/.test(line)) return;
-            if (line.startsWith("include:")) {
-              queue.push(line.slice(8).split(/[\s@]/)[0]);
-              return;
-            }
-            if (/^(regexp:|keyword:)/.test(line)) return;
-            out.push(line.split(/\s+/)[0]);
-          });
-        });
-      }
-      return out;
-    }
-
-    async function collectSource(src) {
-      let lines = [];
-      if (src.kind === "v2fly") {
-        lines = await fetchV2flyLines(src.entries);
-      } else if (src.kind === "iplist") {
-        const parts = await Promise.all(
-          src.sites.map(s => fetchText(IPLIST_API + encodeURIComponent(s)).catch(() => ""))
-        );
-        lines = parts.join("\n").split(/\r?\n/);
-      } else {
-        for (const url of src.urls) {
-          try {
-            lines = (await fetchText(url)).split(/\r?\n/);
-            if (lines.length) break;
-          } catch (_) {
-            // пробуем следующий адрес
+    function parseRemoteDomains(text, mode) {
+      const trimmed = text.trim();
+      if (!trimmed) return [];
+      if (trimmed.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const arr = mode === "vpn"
+            ? parsed?.vpn_tunnel?.domains_sample
+            : parsed?.ru_direct?.domains_sample;
+          if (Array.isArray(arr)) {
+            return arr.map(cleanSingleDomain).filter(d => d && (mode !== "vpn" || !MANDATORY_DOMAINS_SET.has(d)));
           }
+        } catch (_) {
+          return [];
         }
       }
-      const list = parseDomainLines(lines);
-      return src.limit ? list.slice(0, src.limit) : list;
+      return trimmed
+        .split(/\r?\n/)
+        .map(line => line.split(/\s+/)[0])
+        .map(cleanSingleDomain)
+        .filter(d => d && (mode !== "vpn" || !MANDATORY_DOMAINS_SET.has(d)));
     }
 
     async function fetchExternalDomains(mode) {
-      const sources = mode === "vpn" ? DOMAIN_SOURCES.vpn : DOMAIN_SOURCES.ru;
+      const sources = mode === "vpn" ? VPN_SOURCES : RU_SOURCES;
       const fallback = mode === "vpn" ? FALLBACK_VPN_DOMAINS : EXTENDED_RU_DOMAINS;
-      const results = await Promise.all(sources.map(src => collectSource(src).catch(() => [])));
-      const merged = new Set();
-      const report = [];
-      results.forEach((list, i) => {
-        list.forEach(d => merged.add(d));
-        report.push(`${sources[i].short}: ${list.length ? list.length : "нет данных"}`);
-      });
-      if (merged.size === 0) {
-        return {
-          domains: fallback,
-          source: mode === "vpn" ? "источники недоступны, встроенный список VPN" : "источники недоступны, встроенный список РФ"
-        };
+      for (const url of sources) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const body = await res.text();
+          const parsed = parseRemoteDomains(body, mode);
+          if (parsed.length > 0) {
+            return { domains: parsed, source: url };
+          }
+        } catch (_) {
+          // пробуем следующий источник или локальный список
+        }
       }
-      return { domains: Array.from(merged), source: report.join(", ") };
+      return {
+        domains: fallback,
+        source: mode === "vpn" ? "встроенный список VPN" : "встроенный список РФ"
+      };
     }
 
     async function runAutoUpdate(mode = "ru", silent = false) {
@@ -1870,9 +1822,10 @@ system configuration save</pre>
       activeBtn.disabled = true;
       activeBtn.textContent = "Обновление...";
       try {
-        const current = normalizeDomains(domainInput.value);
+        currentListMode = mode;
+        const current = normalizeDomains(domainInput.value, mode);
         const { domains: remote, source } = await fetchExternalDomains(mode);
-        const merged = Array.from(new Set([...remote, ...current]));
+        const merged = normalizeDomains([...remote, ...current].join("\n"), mode);
         domainInput.value = merged.join("\n");
         setDefaultPrefixIfUntouched(mode === "vpn" ? "vpn_domains" : "ru_domains");
         localStorage.setItem(LAST_AUTO_UPDATE_KEY, String(Date.now()));
@@ -1913,7 +1866,7 @@ system configuration save</pre>
       const limit = getLimit();
       chunkLimitInput.value = limit;
 
-      const domains = normalizeDomains(domainInput.value);
+      const domains = normalizeDomains(domainInput.value, currentListMode);
       const format = exportFormatSelect.value;
       const prefix = (filePrefixInput.value.trim() || "ru_domains").replace(/[^a-zA-Z0-9_-]/g, "_");
 
@@ -2086,7 +2039,8 @@ system configuration save</pre>
     });
 
     document.getElementById("loadExtendedPresetBtn").addEventListener("click", () => {
-      const cleaned = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n"));
+      currentListMode = "ru";
+      const cleaned = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n"), "ru");
       domainInput.value = cleaned.join("\n");
       setDefaultPrefixIfUntouched("ru_domains");
       lastSyncInfo.textContent = `Загружен расширенный пресет РФ: ${cleaned.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
@@ -2095,7 +2049,8 @@ system configuration save</pre>
     });
 
     document.getElementById("loadCompactPresetBtn").addEventListener("click", () => {
-      const cleaned = normalizeDomains(COMPACT_RU_DOMAINS.join("\n"));
+      currentListMode = "ru";
+      const cleaned = normalizeDomains(COMPACT_RU_DOMAINS.join("\n"), "ru");
       domainInput.value = cleaned.join("\n");
       setDefaultPrefixIfUntouched("ru_domains");
       lastSyncInfo.textContent = `Загружен базовый пресет РФ: ${cleaned.length} доменов`;
@@ -2103,7 +2058,8 @@ system configuration save</pre>
     });
 
     document.getElementById("loadVpnPresetBtn").addEventListener("click", () => {
-      const cleaned = normalizeDomains(FALLBACK_VPN_DOMAINS.join("\n"));
+      currentListMode = "vpn";
+      const cleaned = normalizeDomains(FALLBACK_VPN_DOMAINS.join("\n"), "vpn");
       domainInput.value = cleaned.join("\n");
       setDefaultPrefixIfUntouched("vpn_domains");
       lastSyncInfo.textContent = `Загружен базовый список доменов VPN: ${cleaned.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
@@ -2112,8 +2068,9 @@ system configuration save</pre>
     });
 
     document.getElementById("updateListsBtn").addEventListener("click", () => {
-      const current = normalizeDomains(domainInput.value);
-      const merged = Array.from(new Set([...EXTENDED_RU_DOMAINS, ...current]));
+      const current = normalizeDomains(domainInput.value, currentListMode);
+      const base = currentListMode === "vpn" ? FALLBACK_VPN_DOMAINS : EXTENDED_RU_DOMAINS;
+      const merged = normalizeDomains([...base, ...current].join("\n"), currentListMode);
       domainInput.value = merged.join("\n");
       lastSyncInfo.textContent = `Списки обновлены: ${merged.length} доменов (${new Date().toLocaleTimeString("ru-RU")})`;
       renderChunks();
@@ -2121,14 +2078,14 @@ system configuration save</pre>
     });
 
     document.getElementById("dedupeBtn").addEventListener("click", () => {
-      domainInput.value = normalizeDomains(domainInput.value).join("\n");
+      domainInput.value = normalizeDomains(domainInput.value, currentListMode).join("\n");
       renderChunks();
       showToast("Дубликаты удалены");
     });
 
     document.getElementById("downloadAllBtn").addEventListener("click", () => {
       const limit = getLimit();
-      const domains = normalizeDomains(domainInput.value);
+      const domains = normalizeDomains(domainInput.value, currentListMode);
       const format = exportFormatSelect.value;
       const prefix = (filePrefixInput.value.trim() || "ru_domains").replace(/[^a-zA-Z0-9_-]/g, "_");
       for (let i = 0; i < domains.length; i += limit) {
@@ -2143,7 +2100,7 @@ system configuration save</pre>
     chunkLimitInput.addEventListener("change", renderChunks);
     exportFormatSelect.addEventListener("change", renderChunks);
 
-    domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n")).join("\n");
+    domainInput.value = normalizeDomains(EXTENDED_RU_DOMAINS.join("\n"), "ru").join("\n");
     renderChunks();
     renderErrors();
     syncToggleAllRouterLabel();
