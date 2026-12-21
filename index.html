@@ -554,7 +554,7 @@
       gap: 8px;
       text-align: center;
       text-decoration: none;
-      color: var(--text-main);
+      color: #eaf3ff; /* светлый текст, т.к. фон всегда тёмный в обеих темах */
       transition: all 0.2s ease;
     }
     .quick-action-card:hover {
@@ -1037,6 +1037,46 @@
     @media (max-width: 640px) {
       .pane-toggle-label { display: none; }
     }
+
+    /* ============================================================
+       FIX: контраст текста кнопок в светлой теме
+       ============================================================ */
+    /* .quick-action-card всегда имеет тёмный фон (в обеих темах),
+       поэтому текст должен быть светлым — иначе в светлой теме он невидим */
+    .quick-action-card {
+      color: #eaf3ff;
+    }
+    /* Hover-состояния кнопок в светлой теме: делаем акцент темнее,
+       чтобы текст был чётко видим на светлом фоне */
+    html:not(.dark) .btn-soft:hover {
+      color: #0369a1; /* sky-700 — контрастный на светлом фоне */
+    }
+    html:not(.dark) .tag-btn:hover {
+      color: #c2410c; /* orange-700 — контрастный на светлом фоне */
+    }
+    html:not(.dark) .icon-btn:hover {
+      color: #0369a1; /* sky-700 */
+    }
+    /* Ссылки внутри текста в светлой теме тоже делаем темнее */
+    html:not(.dark) .inline-link,
+    html:not(.dark) .list-body a {
+      color: #0369a1;
+    }
+    /* Бейджи/чипы с текстом на светлом фоне */
+    html:not(.dark) .status-chip,
+    html:not(.dark) .pane-toggle {
+      color: #0369a1;
+    }
+    html:not(.dark) .chunk-title,
+    html:not(.dark) .aggregator-title {
+      color: #0369a1;
+    }
+    html:not(.dark) .section-eyebrow {
+      color: #0369a1;
+    }
+    html:not(.dark) .icode {
+      color: #0369a1;
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -1060,7 +1100,7 @@
 
   <div class="app-shell">
 
-    <!-- ЛЕВОЕ МЕНЮ (ВСЕ РАЗДЕЛЫ В ДЕВОМ МЕНЮ / DAILY-ADS SIDEBAR) -->
+    <!-- ЛЕВОЕ МЕНЮ -->
     <aside id="sidebar" class="sidebar" aria-label="Боковое меню разделов">
       <a href="#top" class="sidebar-brand">
         <span class="brand-icon">
@@ -1163,7 +1203,7 @@
         </div>
       </header>
 
-      <!-- МОБИЛЬНОЕ МЕНЮ (дублирует навигацию левого меню для узких экранов) -->
+      <!-- МОБИЛЬНОЕ МЕНЮ -->
       <div id="mobile-menu" class="hidden lg:hidden border-b border-sky-500/15 bg-[#061625] px-4 py-2"></div>
 
       <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
@@ -1428,7 +1468,7 @@
               <span class="muted-text">Базовый шлюз политики — туннель AmneziaWG, исключение — списки РУ</span>
             </div>
 
-            <!-- ПАНЕЛЬ БЫСТРОГО ПЕРЕХОДА (в стиле Quick Actions из Daily-Ads) -->
+            <!-- ПАНЕЛЬ БЫСТРОГО ПЕРЕХОДА -->
             <div class="space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Быстрые действия</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -2253,57 +2293,132 @@ system configuration save</pre>
       "avito.ru", "gosuslugi.ru", "nalog.gov.ru", "2ip.ru", "rutube.ru", "kinopoisk.ru"
     ];
 
+    /* ============================================================
+       РАСШИРЕННЫЙ СПИСОК ДОМЕНОВ ДЛЯ VPN-СЕГМЕНТА
+       ============================================================ */
     const VPN_DOMAINS = [
-      "google.com", "youtube.com", "youtu.be", "googlevideo.com", "googleapis.com", "gstatic.com",
-      "gmail.com", "googleusercontent.com", "ggpht.com", "google.co",
-      "instagram.com", "cdninstagram.com", "facebook.com", "fbcdn.net", "fb.com", "messenger.com",
-      "whatsapp.com", "whatsapp.net", "wa.me",
-      "twitter.com", "x.com", "twimg.com", "t.co",
-      "telegram.org", "t.me", "telegram.me", "tdesktop.com", "telesco.pe",
-      "discord.com", "discord.gg", "discordapp.com", "discordapp.net", "discord.media",
-      "linkedin.com", "licdn.com",
-      "reddit.com", "redd.it", "redditmedia.com", "redditstatic.com",
-      "medium.com", "soundcloud.com", "spotify.com", "spotifycdn.com", "scdn.co",
-      "netflix.com", "nflxvideo.net", "nflximg.net", "nflxso.net",
-      "twitch.tv", "twitchcdn.net", "jtvnw.net", "ttvnw.net",
-      "github.com", "githubusercontent.com", "githubassets.com", "github.io",
-      "gitlab.com", "bitbucket.org",
-      "cloudflare.com", "cloudflare-dns.com", "workers.dev", "pages.dev",
-      "vercel.com", "vercel.app", "netlify.com", "netlify.app",
-      "openai.com", "chatgpt.com", "anthropic.com", "claude.ai",
-      "duckduckgo.com", "proton.me", "protonmail.com", "protonvpn.com",
-      "wikipedia.org", "wikimedia.org", "wiktionary.org",
-      "amazon.com", "amazonaws.com", "awsstatic.com", "cloudfront.net",
-      "azure.com", "microsoft.com", "live.com", "office.com", "outlook.com",
-      "apple.com", "icloud.com", "mzstatic.com", "apple-dns.net",
-      "archive.org", "web.archive.org",
-      "notion.so", "figma.com", "canva.com", "slack.com", "zoom.us",
-      "dropbox.com", "mega.nz", "nextcloud.com", "owncloud.com",
-      "torproject.org", "torproject.net",
-      "docker.com", "hub.docker.com", "docker.io",
-      "npmjs.com", "pypi.org", "crates.io", "golang.org", "rust-lang.org",
-      "stackoverflow.com", "stackexchange.com", "serverfault.com", "superuser.com",
-      "hackernews.ycombinator.com", "news.ycombinator.com", "ycombinator.com",
-      "bbc.com", "bbc.co.uk", "cnn.com", "nytimes.com", "theguardian.com", "reuters.com",
-      "bloomberg.com", "wsj.com", "ft.com", "economist.com",
-      "patreon.com", "buymeacoffee.com", "ko-fi.com",
-      "speedtest.net", "fast.com", "ipleak.net", "dnsleaktest.com", "browserleaks.com"
+      // Google / YouTube
+      "google.com","www.google.com","youtube.com","m.youtube.com","youtu.be","googlevideo.com",
+      "ytimg.com","ggpht.com","googleapis.com","gstatic.com","googleusercontent.com","gmail.com",
+      "google.co","google.ru","google.de","google.fr","google.it","google.es","google.nl",
+      "youtubei.googleapis.com","youtube-nocookie.com","yt3.ggpht.com","i.ytimg.com",
+      "s.ytimg.com","redirector.googlevideo.com","rr1---sn.googlevideo.com","googlesyndication.com",
+      "googleadservices.com","doubleclick.net","gstatic.cn","google-analytics.com","googletagmanager.com",
+      // Telegram
+      "telegram.org","t.me","telegram.me","tdesktop.com","telesco.pe","telegram-cdn.org",
+      "cdn-telegram.org","core.telegram.org","web.telegram.org","api.telegram.org","telegram.org",
+      // Discord
+      "discord.com","discord.gg","discordapp.com","discordapp.net","discord.media",
+      "discordstatus.com","discordpartygames.com","discord-activities.com",
+      // Meta (Instagram / Facebook / WhatsApp)
+      "instagram.com","cdninstagram.com","facebook.com","fbcdn.net","fb.com","messenger.com",
+      "whatsapp.com","whatsapp.net","wa.me","m.me","fb.me","facebook.net","fbsbx.com",
+      "instagramstatic-a.akamaihd.net","scontent.xx.fbcdn.net","video.xx.fbcdn.net","threads.net",
+      "instagram.com","fb.gg","oculus.com","meta.com",
+      // Twitter / X
+      "twitter.com","x.com","twimg.com","t.co","abs.twimg.com","pbs.twimg.com","video.twimg.com",
+      "api.twitter.com","mobile.twitter.com","twitter.co","twitpic.com","x.ai",
+      // OpenAI / AI-сервисы
+      "openai.com","chatgpt.com","anthropic.com","claude.ai","perplexity.ai","poe.com",
+      "midjourney.com","character.ai","huggingface.co","replicate.com","together.xyz","gemini.google.com",
+      "aistudio.google.com","copilot.microsoft.com","deepmind.com",
+      // Стриминг / медиа
+      "netflix.com","nflxvideo.net","nflximg.net","nflxso.net","netflix.net",
+      "spotify.com","spotifycdn.com","scdn.co","spotify.link","spoti.fi",
+      "twitch.tv","twitchcdn.net","jtvnw.net","ttvnw.net","clips.twitch.tv",
+      "disneyplus.com","disney-plus.net","dssott.com","hulu.com","hbomax.com","max.com",
+      "primevideo.com","amazonvideo.com","aiv-cdn.net","aiv-delivery.net","vhx.tv","vimeo.com",
+      "soundcloud.com","deezer.com","tidal.com","dailymotion.com",
+      // GitHub / разработка
+      "github.com","githubusercontent.com","githubassets.com","github.io","gitlab.com",
+      "bitbucket.org","raw.githubusercontent.com","gist.github.com","api.github.com",
+      "codeload.github.com","objects.githubusercontent.com","github.dev","github.blog",
+      "git-scm.com","sourceforge.net",
+      // Cloudflare / инфраструктура / хостинги
+      "cloudflare.com","cloudflare-dns.com","workers.dev","pages.dev","vercel.com",
+      "vercel.app","netlify.com","netlify.app","heroku.com","herokuapp.com","digitalocean.com",
+      "linode.com","vultr.com","fly.io","render.com","railway.app","deno.dev","bun.sh",
+      // Amazon / Azure / Apple / Microsoft
+      "amazon.com","amazonaws.com","awsstatic.com","cloudfront.net","azure.com",
+      "microsoft.com","live.com","office.com","outlook.com","apple.com","icloud.com",
+      "mzstatic.com","apple-dns.net","akamaihd.net","akamaized.net","office365.com",
+      // Proton / приватность / VPN-сервисы
+      "proton.me","protonmail.com","protonvpn.com","duckduckgo.com","signal.org",
+      "whonix.org","torproject.org","torproject.net","windscribe.com","mullvad.net",
+      "nordvpn.com","expressvpn.com","surfshark.com","privacytools.io","privacyguides.org",
+      // Wikipedia / Wikimedia
+      "wikipedia.org","wikimedia.org","wiktionary.org","wikinews.org","wikisource.org",
+      "wikibooks.org","wikiquote.org","wikiversity.org","wikivoyage.org","mediawiki.org",
+      // Архивы
+      "archive.org","web.archive.org","archive.ph","archive.is","archive.today",
+      // Инструменты / SaaS
+      "notion.so","figma.com","canva.com","slack.com","zoom.us","dropbox.com","mega.nz",
+      "nextcloud.com","owncloud.com","trello.com","asana.com","monday.com","airtable.com",
+      "miro.com","loom.com","calendly.com","typeform.com","zapier.com","make.com",
+      // Docker / пакетные реестры
+      "docker.com","hub.docker.com","docker.io","npmjs.com","pypi.org","crates.io",
+      "golang.org","rust-lang.org","rubygems.org","packagist.org","nuget.org","repo.anaconda.com",
+      "apt.llvm.org","brew.sh",
+      // StackOverflow / Q&A
+      "stackoverflow.com","stackexchange.com","serverfault.com","superuser.com",
+      "askubuntu.com","mathoverflow.net","stackapps.com",
+      // Новости / медиа
+      "bbc.com","bbc.co.uk","cnn.com","nytimes.com","theguardian.com","reuters.com",
+      "bloomberg.com","wsj.com","ft.com","economist.com","washingtonpost.com","apnews.com",
+      "aljazeera.com","dw.com","france24.com","nhk.or.jp","timesofindia.indiatimes.com",
+      // Патреон / донаты
+      "patreon.com","buymeacoffee.com","ko-fi.com","liberapay.com","opencollective.com",
+      "substack.com","medium.com","ghost.org",
+      // Тесты / сетевые утилиты
+      "speedtest.net","fast.com","ipleak.net","dnsleaktest.com","browserleaks.com",
+      "whatismyipaddress.com","ipinfo.io","ifconfig.me","ip.sb","dnschecker.org",
+      // Хранилища / файлы
+      "dropboxusercontent.com","box.com","pcloud.com","icedrive.net","yandex.com","yandex.net",
+      // Игровые платформы
+      "steampowered.com","steamstatic.com","steamcommunity.com","epicgames.com","ea.com",
+      "origin.com","ubisoft.com","battle.net","blizzard.com","riotgames.com","playstation.com",
+      "xbox.com","nintendo.com",
+      // Мессенджеры
+      "viber.com","line.me","signal.me","signal.org","skype.com","wire.com","element.io","matrix.org",
+      // Поиск / альтернативы
+      "startpage.com","searx.be","qwant.com","brave.com","search.brave.com",
+      // AI/LLM чаты
+      "mistral.ai","cohere.com","groq.com","together.ai","fireworks.ai","ollama.com"
     ];
 
+    /* ============================================================
+       ИСТОЧНИКИ ДЛЯ АВТООБНОВЛЕНИЯ
+       ============================================================ */
     const DOMAIN_SOURCES = {
       ru: {
-        limit: 3000,
+        limit: 5000,
         urls: [
+          // iplist (russia) — текстовый список доменов
+          "https://russia.iplist.opencck.org/?format=text&data=domains",
+          // runetfreedom — заблокированные в РФ (текстовый список с префиксом domain:)
+          "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/ru-blocked.txt",
+          // antifilter community
           "https://community.antifilter.download/list/domains.lst",
+          // hxehex whitelist
           "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
+          // v2fly category-ru
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru"
         ]
       },
       vpn: {
-        limit: 2000,
+        limit: 5000,
         urls: [
+          // runetfreedom — заблокированные домены (текстовый)
+          "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/ru-blocked.txt",
+          // v2fly категории сервисов
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/telegram",
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/discord",
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/twitter",
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/meta",
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/openai",
+          // antifilter community (дополнительно)
           "https://community.antifilter.download/list/community.lst"
         ]
       }
@@ -2673,6 +2788,9 @@ system configuration save</pre>
 
     let currentChunks = [];
 
+    /* ============================================================
+       ОЧИСТКА ДОМЕНОВ — ИСПРАВЛЕН REGEX (поддержка punycode / .рф)
+       ============================================================ */
     function getCleanedDomains() {
       const input = document.getElementById("domainInput");
       const raw = (input.value || "").split(/\r?\n/);
@@ -2685,7 +2803,8 @@ system configuration save</pre>
         d = d.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
         d = d.replace(/[\s,;]+$/g, "");
         if (!d) return;
-        if (!/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(d)) return;
+        // Исправленный regex: допускает punycode (дефисы и цифры в TLD, например xn--p1ai)
+        if (!/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/i.test(d)) return;
         if (seen.has(d)) return;
         seen.add(d);
         result.push(d);
@@ -2767,16 +2886,23 @@ system configuration save</pre>
       });
     }
 
+    /* ============================================================
+       ИЗВЛЕЧЕНИЕ ДОМЕНОВ ИЗ ТЕКСТА (обработка domain:/full:, игнор keyword:/regexp:/include:)
+       ============================================================ */
     function extractDomains(text, limit) {
       const out = new Set();
       const lines = String(text || "").split(/\r?\n/);
-      const re = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+)$/i;
+      const re = /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+)$/i;
 
       for (let line of lines) {
         line = line.trim();
         if (!line || line.startsWith("#") || line.startsWith("//") || line.startsWith("!")) continue;
 
-        line = line.replace(/^(domain|full|keyword|regexp|include):/i, "");
+        // Пропускаем include:, keyword:, regexp: — они не являются доменами
+        if (/^(include|keyword|regexp|regex):/i.test(line)) continue;
+
+        // Убираем префиксы domain: и full:
+        line = line.replace(/^(domain|full):/i, "");
 
         const tokens = line.split(/[\s,;]+/);
         for (const token of tokens) {
