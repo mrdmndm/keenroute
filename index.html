@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://community.antifilter.download;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://community.antifilter.download https://iplist.opencck.org https://russia.iplist.opencck.org;" />
   <title>KeenRoute — Инструкция и генератор списков AmneziaWG для KeeneticOS</title>
   <meta name="description" content="Пошаговое руководство по настройке AmneziaWG на роутерах Keenetic. Генератор списков доменов, раздельное туннелирование и защита от утечек DNS." />
   <link rel="canonical" href="https://mrdmndm.github.io/keenroute/" />
@@ -554,7 +554,7 @@
       gap: 8px;
       text-align: center;
       text-decoration: none;
-      color: #eaf3ff; /* светлый текст, т.к. фон всегда тёмный в обеих темах */
+      color: #eaf3ff;
       transition: all 0.2s ease;
     }
     .quick-action-card:hover {
@@ -1041,28 +1041,22 @@
     /* ============================================================
        FIX: контраст текста кнопок в светлой теме
        ============================================================ */
-    /* .quick-action-card всегда имеет тёмный фон (в обеих темах),
-       поэтому текст должен быть светлым — иначе в светлой теме он невидим */
     .quick-action-card {
       color: #eaf3ff;
     }
-    /* Hover-состояния кнопок в светлой теме: делаем акцент темнее,
-       чтобы текст был чётко видим на светлом фоне */
     html:not(.dark) .btn-soft:hover {
-      color: #0369a1; /* sky-700 — контрастный на светлом фоне */
+      color: #0369a1;
     }
     html:not(.dark) .tag-btn:hover {
-      color: #c2410c; /* orange-700 — контрастный на светлом фоне */
+      color: #c2410c;
     }
     html:not(.dark) .icon-btn:hover {
-      color: #0369a1; /* sky-700 */
+      color: #0369a1;
     }
-    /* Ссылки внутри текста в светлой теме тоже делаем темнее */
     html:not(.dark) .inline-link,
     html:not(.dark) .list-body a {
       color: #0369a1;
     }
-    /* Бейджи/чипы с текстом на светлом фоне */
     html:not(.dark) .status-chip,
     html:not(.dark) .pane-toggle {
       color: #0369a1;
@@ -2306,7 +2300,7 @@ system configuration save</pre>
       "googleadservices.com","doubleclick.net","gstatic.cn","google-analytics.com","googletagmanager.com",
       // Telegram
       "telegram.org","t.me","telegram.me","tdesktop.com","telesco.pe","telegram-cdn.org",
-      "cdn-telegram.org","core.telegram.org","web.telegram.org","api.telegram.org","telegram.org",
+      "cdn-telegram.org","core.telegram.org","web.telegram.org","api.telegram.org",
       // Discord
       "discord.com","discord.gg","discordapp.com","discordapp.net","discord.media",
       "discordstatus.com","discordpartygames.com","discord-activities.com",
@@ -2314,7 +2308,7 @@ system configuration save</pre>
       "instagram.com","cdninstagram.com","facebook.com","fbcdn.net","fb.com","messenger.com",
       "whatsapp.com","whatsapp.net","wa.me","m.me","fb.me","facebook.net","fbsbx.com",
       "instagramstatic-a.akamaihd.net","scontent.xx.fbcdn.net","video.xx.fbcdn.net","threads.net",
-      "instagram.com","fb.gg","oculus.com","meta.com",
+      "fb.gg","oculus.com","meta.com",
       // Twitter / X
       "twitter.com","x.com","twimg.com","t.co","abs.twimg.com","pbs.twimg.com","video.twimg.com",
       "api.twitter.com","mobile.twitter.com","twitter.co","twitpic.com","x.ai",
@@ -2373,13 +2367,13 @@ system configuration save</pre>
       "speedtest.net","fast.com","ipleak.net","dnsleaktest.com","browserleaks.com",
       "whatismyipaddress.com","ipinfo.io","ifconfig.me","ip.sb","dnschecker.org",
       // Хранилища / файлы
-      "dropboxusercontent.com","box.com","pcloud.com","icedrive.net","yandex.com","yandex.net",
+      "dropboxusercontent.com","box.com","pcloud.com","icedrive.net",
       // Игровые платформы
       "steampowered.com","steamstatic.com","steamcommunity.com","epicgames.com","ea.com",
       "origin.com","ubisoft.com","battle.net","blizzard.com","riotgames.com","playstation.com",
       "xbox.com","nintendo.com",
       // Мессенджеры
-      "viber.com","line.me","signal.me","signal.org","skype.com","wire.com","element.io","matrix.org",
+      "viber.com","line.me","signal.me","skype.com","wire.com","element.io","matrix.org",
       // Поиск / альтернативы
       "startpage.com","searx.be","qwant.com","brave.com","search.brave.com",
       // AI/LLM чаты
@@ -2387,39 +2381,41 @@ system configuration save</pre>
     ];
 
     /* ============================================================
-       ИСТОЧНИКИ ДЛЯ АВТООБНОВЛЕНИЯ
+       ИСТОЧНИКИ ДЛЯ АВТООБНОВЛЕНИЯ — ПРАВИЛЬНОЕ РАЗДЕЛЕНИЕ
+
+       RU (direct / ISP) = БЕЛЫЕ списки (доступные в РФ → идут напрямую)
+       VPN (AmneziaWG) = ЗАБЛОКИРОВАННЫЕ в РФ + зарубежные сервисы
        ============================================================ */
     const DOMAIN_SOURCES = {
       ru: {
         limit: 5000,
         urls: [
-          // iplist (russia) — текстовый список доменов
-          "https://russia.iplist.opencck.org/?format=text&data=domains",
-          // runetfreedom — заблокированные в РФ (текстовый список с префиксом domain:)
-          "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/ru-blocked.txt",
-          // antifilter community
-          "https://community.antifilter.download/list/domains.lst",
-          // hxehex whitelist
+          // hxehex whitelist — белые списки РФ (доступные в РФ → идут напрямую через ISP)
           "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
-          // v2fly category-ru
-          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru"
+          // v2fly category-ru — российские домены
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru",
+          // iplist russia — домены, разрешённые в РФ (белый список)
+          "https://russia.iplist.opencck.org/?format=text&data=domains"
         ]
       },
       vpn: {
         limit: 5000,
         urls: [
-          // runetfreedom — заблокированные домены (текстовый)
+          // runetfreedom — домены, заблокированные в РФ (нужен VPN)
           "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/ru-blocked.txt",
-          // v2fly категории сервисов
+          // antifilter — заблокированные в РФ
+          "https://community.antifilter.download/list/domains.lst",
+          "https://community.antifilter.download/list/community.lst",
+          // iplist — заблокированные домены
+          "https://iplist.opencck.org/?format=text&data=domains",
+          // v2fly категории зарубежных сервисов
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/telegram",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/discord",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/twitter",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/meta",
-          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/openai",
-          // antifilter community (дополнительно)
-          "https://community.antifilter.download/list/community.lst"
+          "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/openai"
         ]
       }
     };
