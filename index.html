@@ -63,7 +63,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -644,6 +644,39 @@
     html:not(.dark) .section-eyebrow { color: #0369a1; }
     html:not(.dark) .icode { color: #0369a1; }
   </style>
+<style id="redesign">
+/* Оформление: два маршрута — бирюзовый (напрямую) и оранжевый (VPN) */
+:root{--bg-page:#0e1621;--bg-card:#162231;--bg-card-2:#1b293a;--bg-input:#0b121b;--border-subtle:#27384c;--border-strong:#3fc9b0;--text-main:#f1f5f9;--text-muted:#a3b4c6;--direct:#3fc9b0;--vpn:#ff7a3d}
+html:not(.dark){--bg-page:#f2f5f8;--bg-card:#fff;--bg-card-2:#f7f9fb;--bg-input:#fff;--border-subtle:#d7dfe8;--border-strong:#0f8a76;--text-main:#132033;--text-muted:#4a5d74;--direct:#0f8a76;--vpn:#d9541a}
+body,.input,.textarea,.select,.btn{font-family:'Golos Text','IBM Plex Sans',system-ui,sans-serif}
+.hero-title,.section-title,.pane-title,.brand-name{font-family:Unbounded,'Golos Text',sans-serif;letter-spacing:-.01em}
+.hero-title{font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.25;font-weight:600}
+.section-title{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:600}
+.pane-title{font-size:clamp(.95rem,1.5vw,1.15rem);font-weight:500}
+.body-text,.section-sub,.list-body{font-size:14.5px}
+body::before,html:not(.dark) body::before{background:var(--bg-page)}
+main{max-width:72rem}
+.hero-panel,html:not(.dark) .hero-panel{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;box-shadow:none;padding:40px 32px 48px}
+.hero-panel::after{content:"";position:absolute;left:32px;right:32px;bottom:20px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--direct) 0 38%,transparent 38% 40%,var(--vpn) 40%)}
+.text-orange-grad{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+.dash-card,html:not(.dark) .dash-card{background:var(--bg-card);box-shadow:none;backdrop-filter:none;border-radius:16px}
+.tile,.chunk-card,.error-card,.pane,.quick-action-card,.source-link,html:not(.dark) .tile,html:not(.dark) .pane{background:var(--bg-card-2);border-color:var(--border-subtle);border-radius:12px}
+.tile:hover,.error-card:hover,.quick-action-card:hover{transform:none;box-shadow:none;border-color:var(--border-strong)}
+.quick-action-card,html:not(.dark) .quick-action-card{color:var(--text-main)}
+html:not(.dark) .quick-action-card .text-orange-200{color:var(--vpn)}
+.tile-featured,html:not(.dark) .tile-featured{background:var(--bg-card-2);border:2px solid var(--vpn);box-shadow:none}
+.section-eyebrow,html:not(.dark) .section-eyebrow{background:none;border:0;padding:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--direct)}
+.pane-summary,.pane-summary:hover{background:transparent;border-bottom-color:var(--border-subtle)}
+.pane-summary:hover .pane-title{color:var(--direct)}
+.pane-num,.step-num{background:var(--vpn);box-shadow:none}
+.btn-orange,.btn-blue{background:var(--vpn);box-shadow:none;color:#1a0d06}
+.btn-blue{background:var(--direct);color:#06201b}
+html:not(.dark) .btn-orange,html:not(.dark) .btn-blue{color:#fff}
+.tag-green{color:var(--direct)}.tag-blue{color:var(--vpn);background:rgba(255,122,61,.14)}
+.sidebar{background:#0a111a}
+:focus-visible{outline:2px solid var(--direct);outline-offset:2px}
+@media(max-width:640px){.hero-panel{padding:24px 18px 40px}.hero-panel::after{left:18px;right:18px}}
+</style>
 </head>
 <body class="antialiased">
 
@@ -2127,5 +2160,105 @@ system configuration save</pre>
       });
     });
   </script>
+<script>
+/* KeenRoute: раздельные списки РУ / VPN. Подключать ПОСЛЕ основного скрипта. */
+(function () {
+  const V2 = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/";
+  const SRC = {
+    ru: [V2 + "category-ru",
+      "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
+      "https://russia.iplist.opencck.org/?format=text&data=domains"],
+    vpn: ["google", "youtube", "telegram", "discord", "twitter", "meta", "openai"].map(n => V2 + n)
+  };
+  const NAME = { ru: "РУ", vpn: "VPN" };
+  const buf = { ru: "", vpn: "" };
+  let tab = "ru";
+  const $ = id => document.getElementById(id);
+  const isUa = d => /\.(ua|xn--j1amh)$/.test(d);
+  const inSet = (d, set) => d.split(".").some((_, i, p) => i < p.length - 1 && set.has(p.slice(i).join(".")));
+  // убирает поддомены, если в списке уже есть родительский домен
+  const collapse = list => {
+    const set = new Set(list);
+    return list.filter(d => !inSet(d.slice(d.indexOf(".") + 1), set));
+  };
+  const ruSet = () => new Set([...EXTENDED_RU_DOMAINS, ...buf.ru.split("\n")].filter(Boolean));
+
+  const baseClean = getCleanedDomains;
+  getCleanedDomains = function () {
+    let list = baseClean().filter(d => !isUa(d));
+    if (tab === "vpn") { const ru = ruSet(); list = list.filter(d => !inSet(d, ru)); }
+    return collapse(list);
+  };
+
+  // v2fly: раскрывает include:, пропускает рекламу, keyword и regexp
+  async function load(url, seen) {
+    if (seen.has(url)) return [];
+    seen.add(url);
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    let text;
+    try {
+      const r = await fetch(url, { signal: ctl.signal, cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      text = await r.text();
+    } finally { clearTimeout(timer); }
+    const plain = [], nested = [];
+    text.split(/\r?\n/).forEach(line => {
+      line = line.replace(/#.*$/, "").trim();
+      if (!line || /@ads\b/.test(line)) return;
+      const inc = line.match(/^include:(\S+)/);
+      if (inc) nested.push(load(V2 + inc[1], seen));
+      else plain.push(line);
+    });
+    const sub = await Promise.allSettled(nested);
+    return extractDomains(plain.join("\n"), 50000)
+      .concat(...sub.map(s => s.status === "fulfilled" ? s.value : []));
+  }
+
+  function show(kind) {
+    buf[tab] = $("domainInput").value;
+    tab = kind;
+    $("domainInput").value = buf[tab];
+    $("filePrefix").value = tab + "_domains";
+    ["ru", "vpn"].forEach(k => $("tab-" + k).className = "btn btn-sm " + (k === tab ? "btn-orange" : "btn-soft"));
+    renderChunks();
+  }
+
+  loadFromSources = async function (kind) {
+    show(kind);
+    showToast("Загрузка: " + NAME[kind]);
+    const seen = new Set();
+    const res = await Promise.allSettled(SRC[kind].map(u => load(u, seen)));
+    let list = [].concat(...res.map(r => r.status === "fulfilled" ? r.value : []));
+    if (!list.length) return showToast("Источники недоступны: " + NAME[kind], "error");
+    const failed = res.filter(r => r.status === "rejected").length;
+    if (kind === "ru") list = EXTENDED_RU_DOMAINS.concat(list);
+    list = [...new Set(list)].filter(d => !isUa(d));
+    if (kind === "vpn") { const ru = ruSet(); list = list.filter(d => !inSet(d, ru)); }
+    const max = parseInt($(kind === "ru" ? "limitRu" : "limitVpn").value, 10);
+    list = collapse(list);
+    if (max > 0) list = list.slice(0, max);   // лимит теперь на весь список
+    buf[kind] = list.join("\n");
+    if (tab === kind) { $("domainInput").value = buf[kind]; renderChunks(); }
+    lastSync[kind] = Date.now();
+    try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(lastSync)); } catch (_) {}
+    $("lastSyncInfo").textContent = NAME[kind] + ": " + list.length + " доменов" +
+      (failed ? ", не загрузилось источников: " + failed : "");
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const bar = document.createElement("div");
+    bar.className = "flex gap-2";
+    bar.innerHTML = '<button type="button" id="tab-ru">Список РУ (напрямую)</button><button type="button" id="tab-vpn">Список VPN</button>';
+    $("domainInput").before(bar);
+    $("tab-ru").onclick = () => show("ru");
+    $("tab-vpn").onclick = () => show("vpn");
+    // пресет сначала открывает свою вкладку, затем заполняет её
+    [["loadExtendedPresetBtn", "ru"], ["loadCompactPresetBtn", "ru"], ["loadVpnPresetBtn", "vpn"]]
+      .forEach(([id, k]) => $(id).addEventListener("click", () => show(k), true));
+    show("ru");
+  });
+})();
+</script>
 </body>
 </html>
