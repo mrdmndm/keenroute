@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://community.antifilter.download https://iplist.opencck.org https://russia.iplist.opencck.org;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://community.antifilter.download https://iplist.opencck.org https://russia.iplist.opencck.org https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com;" />
   <title>KeenRoute — Инструкция и генератор списков AmneziaWG для KeeneticOS</title>
   <meta name="description" content="Пошаговое руководство по настройке AmneziaWG на роутерах Keenetic. Генератор списков доменов, раздельное туннелирование и защита от утечек DNS." />
   <link rel="canonical" href="https://mrdmndm.github.io/keenroute/" />
@@ -143,7 +143,7 @@
       min-height: 100vh;
     }
 
-    /* ============ LEFT SIDEBAR (Daily-Ads style) ============ */
+    /* ============ LEFT SIDEBAR ============ */
     .sidebar {
       position: fixed;
       top: 0;
@@ -268,88 +268,46 @@
       line-height: 1.45;
     }
 
-    /* Mobile sidebar drawer */
     @media (max-width: 1023px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
-      .sidebar.open {
-        transform: translateX(0);
-      }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
       .sidebar-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 45;
+        position: fixed; inset: 0; z-index: 45;
         background: rgba(2, 10, 20, 0.72);
         backdrop-filter: blur(4px);
-        opacity: 0;
-        pointer-events: none;
+        opacity: 0; pointer-events: none;
         transition: opacity 0.2s ease;
       }
-      .sidebar-overlay.open {
-        opacity: 1;
-        pointer-events: auto;
-      }
+      .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
     }
     @media (min-width: 1024px) {
-      .main-wrap {
-        padding-left: 264px;
-      }
+      .main-wrap { padding-left: 264px; }
       .sidebar-overlay { display: none; }
     }
 
     /* ============ MAIN AREA ============ */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 35;
-      height: 70px;
+      position: sticky; top: 0; z-index: 35; height: 70px;
       background: rgba(5, 19, 34, 0.82);
       -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
-    html:not(.dark) .topbar {
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .topbar-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .topbar-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    html:not(.dark) .topbar { background: rgba(255, 255, 255, 0.85); }
+    .topbar-title { font-size: 14px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+    .topbar-sub { font-size: 12px; color: var(--text-muted); }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s ease; flex-shrink: 0;
     }
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--accent-cyan);
-      box-shadow: 0 0 16px var(--glow-cyan);
-    }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--accent-cyan); box-shadow: 0 0 16px var(--glow-cyan); }
     .icon-sun { display: none; }
     .icon-moon { display: block; }
     html.dark .icon-sun { display: block; }
@@ -357,64 +315,29 @@
 
     /* ============ BUTTONS ============ */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      line-height: 1;
-      border-radius: 10px;
-      padding: 11px 18px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-      text-decoration: none;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 13px; line-height: 1;
+      border-radius: 10px; padding: 11px 18px;
+      transition: all 0.2s ease; cursor: pointer;
+      border: 1px solid transparent; text-decoration: none; white-space: nowrap;
     }
     .btn-orange {
       background: linear-gradient(135deg, #ff6b2b 0%, #ff8242 100%);
       color: #ffffff;
       box-shadow: 0 8px 24px -8px rgba(255, 107, 43, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
-    .btn-orange:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px -8px rgba(255, 107, 43, 0.85);
-    }
+    .btn-orange:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 12px 28px -8px rgba(255, 107, 43, 0.85); }
     .btn-blue {
       background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
       color: #ffffff;
       box-shadow: 0 8px 22px -8px rgba(56, 189, 248, 0.65);
     }
-    .btn-blue:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-    .btn-soft {
-      background: var(--bg-card);
-      border-color: var(--border-subtle);
-      color: var(--text-main);
-    }
-    .btn-soft:hover {
-      border-color: var(--border-strong);
-      color: var(--accent-cyan);
-      background: var(--bg-card-2);
-    }
-    .btn-dark {
-      background: #0c2238;
-      border-color: rgba(148, 163, 184, 0.2);
-      color: #e2f1ff;
-    }
-    .btn-dark:hover {
-      border-color: #38bdf8;
-      color: #ffffff;
-    }
-    .btn-sm {
-      padding: 8px 13px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
+    .btn-blue:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-soft { background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-main); }
+    .btn-soft:hover { border-color: var(--border-strong); color: var(--accent-cyan); background: var(--bg-card-2); }
+    .btn-dark { background: #0c2238; border-color: rgba(148, 163, 184, 0.2); color: #e2f1ff; }
+    .btn-dark:hover { border-color: #38bdf8; color: #ffffff; }
+    .btn-sm { padding: 8px 13px; font-size: 12px; border-radius: 9px; }
 
     /* ============ CARDS & TILES ============ */
     .dash-card {
@@ -425,10 +348,7 @@
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
     }
-    html:not(.dark) .dash-card {
-      background: #ffffff;
-      box-shadow: 0 14px 36px -24px rgba(10, 30, 70, 0.22);
-    }
+    html:not(.dark) .dash-card { background: #ffffff; box-shadow: 0 14px 36px -24px rgba(10, 30, 70, 0.22); }
 
     .tile {
       background: rgba(9, 29, 50, 0.86);
@@ -436,9 +356,7 @@
       border-radius: 14px;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    html:not(.dark) .tile {
-      background: var(--bg-card-2);
-    }
+    html:not(.dark) .tile { background: var(--bg-card-2); }
     .tile:hover {
       transform: translateY(-2px);
       border-color: rgba(56, 189, 248, 0.42);
@@ -449,69 +367,43 @@
       border-color: rgba(255, 107, 43, 0.48);
       box-shadow: 0 0 0 1px rgba(255, 107, 43, 0.15), 0 18px 44px -24px rgba(255, 107, 43, 0.45);
     }
-    html:not(.dark) .tile-featured {
-      background: linear-gradient(160deg, rgba(255, 107, 43, 0.12) 0%, #ffffff 55%);
-    }
+    html:not(.dark) .tile-featured { background: linear-gradient(160deg, rgba(255, 107, 43, 0.12) 0%, #ffffff 55%); }
 
     /* ============ TYPOGRAPHY ============ */
     .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.25);
       color: #7dd3fc;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
     }
     .section-title {
       font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text-main);
-      margin-top: 10px;
+      font-weight: 700; letter-spacing: -0.015em;
+      color: var(--text-main); margin-top: 10px;
     }
-    .section-sub {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
+    .section-sub { font-size: 13.5px; line-height: 1.65; color: var(--text-muted); margin-top: 6px; }
     .section-sub strong, .body-text strong { color: var(--text-main); font-weight: 600; }
     .body-text { font-size: 13.5px; line-height: 1.7; color: var(--text-muted); }
     .muted-text { font-size: 12px; color: var(--text-muted); }
-    .icode {
-      font-family: 'IBM Plex Mono', monospace;
-      color: #38bdf8;
-      font-size: 0.9em;
-      word-break: break-word;
-    }
+    .icode { font-family: 'IBM Plex Mono', monospace; color: #38bdf8; font-size: 0.9em; word-break: break-word; }
     .font-mono { font-family: 'IBM Plex Mono', monospace; }
 
     .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      font-family: 'IBM Plex Mono', monospace;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 3px 8px;
+      border-radius: 7px; font-size: 11px; font-weight: 600;
+      font-family: 'IBM Plex Mono', monospace; white-space: nowrap;
     }
     .pill-green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
     .pill-orange { background: rgba(255, 107, 43, 0.18); color: #ff8e57; }
     .pill-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
     .pill-sky { background: rgba(14, 165, 233, 0.16); color: #38bdf8; }
 
-    /* ============ HERO / WELCOME PANEL ============ */
+    /* ============ HERO ============ */
     .hero-panel {
-      position: relative;
-      overflow: hidden;
-      border-radius: 22px;
+      position: relative; overflow: hidden; border-radius: 22px;
       background:
         radial-gradient(600px 260px at 88% 0%, rgba(56, 189, 248, 0.20), transparent 65%),
         radial-gradient(460px 260px at 12% 100%, rgba(255, 107, 43, 0.14), transparent 70%),
@@ -528,34 +420,22 @@
     }
     .hero-title {
       font-size: clamp(1.75rem, 4vw, 2.75rem);
-      line-height: 1.12;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      line-height: 1.12; font-weight: 700; letter-spacing: -0.02em;
       color: var(--text-main);
     }
     .text-orange-grad {
       background: linear-gradient(90deg, #ff6b2b 0%, #ff9a62 55%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
     }
 
-    /* Quick action box like Daily-Ads "Quick Actions" */
     .quick-action-card {
       background: rgba(8, 28, 48, 0.85);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-      text-decoration: none;
-      color: #eaf3ff;
-      transition: all 0.2s ease;
+      border-radius: 14px; padding: 16px 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; text-align: center; text-decoration: none;
+      color: #eaf3ff; transition: all 0.2s ease;
     }
     .quick-action-card:hover {
       border-color: rgba(255, 107, 43, 0.45);
@@ -563,157 +443,68 @@
       transform: translateY(-2px);
     }
     .quick-action-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12); color: #38bdf8;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    /* ============ LOGOS & SCREENSHOTS ============ */
     .logo-box {
-      height: 58px;
-      border-radius: 12px;
-      background: #ffffff;
+      height: 58px; border-radius: 12px; background: #ffffff;
       border: 1px solid rgba(10, 25, 47, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px 12px; overflow: hidden;
     }
-    .logo-box-dark {
-      background: #051322;
-      border-color: rgba(56, 189, 248, 0.16);
-    }
-    .logo-box img, .logo-box-dark img {
-      max-height: 100%;
-      width: auto;
-      object-fit: contain;
-      cursor: zoom-in;
-    }
+    .logo-box-dark { background: #051322; border-color: rgba(56, 189, 248, 0.16); }
+    .logo-box img, .logo-box-dark img { max-height: 100%; width: auto; object-fit: contain; cursor: zoom-in; }
 
     .shot {
-      aspect-ratio: 16 / 9;
-      background: #030d18;
+      aspect-ratio: 16 / 9; background: #030d18;
       border: 1px solid rgba(56, 189, 248, 0.16);
-      border-radius: 12px;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 12px; padding: 6px;
+      display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
-    .shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      cursor: zoom-in;
-      transition: transform 0.25s ease;
-      border-radius: 8px;
-    }
+    .shot img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform 0.25s ease; border-radius: 8px; }
     .shot:hover img { transform: scale(1.02); }
 
-    /* ============ CODE & AGGREGATOR ============ */
     .code-block {
-      background: #030d18;
-      color: #bfe3ff;
+      background: #030d18; color: #bfe3ff;
       border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 12px;
-      padding: 14px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      line-height: 1.7;
-      overflow-x: auto;
+      border-radius: 12px; padding: 14px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+      line-height: 1.7; overflow-x: auto;
     }
-    .code-box {
-      background: #030d18;
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .code-box-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      color: #6e8dad;
-    }
-    .generated-cmd {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: #2dd4bf;
-      word-break: break-all;
-      line-height: 1.7;
-    }
-    .kbd {
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: #7dd3fc;
-    }
+    .code-box { background: #030d18; border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 12px; padding: 12px; }
+    .code-box-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6e8dad; }
+    .generated-cmd { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2dd4bf; word-break: break-all; line-height: 1.7; }
+    .kbd { padding: 2px 6px; border-radius: 6px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7dd3fc; }
 
-    /* ============ PANES (DETAILS) ============ */
     details > summary::-webkit-details-marker { display: none; }
     summary { list-style: none; }
-    .pane {
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(8, 27, 47, 0.85);
-    }
-    html:not(.dark) .pane {
-      background: var(--bg-card-2);
-    }
+    .pane { border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; background: rgba(8, 27, 47, 0.85); }
+    html:not(.dark) .pane { background: var(--bg-card-2); }
     .pane-summary {
-      cursor: pointer;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      cursor: pointer; padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0.02) 70%);
       border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-      transition: background 0.2s ease;
-      user-select: none;
+      transition: background 0.2s ease; user-select: none;
     }
-    .pane-summary:hover {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(255, 107, 43, 0.06) 100%);
-    }
+    .pane-summary:hover { background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(255, 107, 43, 0.06) 100%); }
     .pane-num {
-      padding: 5px 12px;
-      border-radius: 9px;
+      padding: 5px 12px; border-radius: 9px;
       background: linear-gradient(135deg, #ff6b2b 0%, #ff8242 100%);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-weight: 700;
-      font-size: 15px;
-      box-shadow: 0 0 18px rgba(255, 107, 43, 0.45);
-      flex-shrink: 0;
+      color: #ffffff; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 15px;
+      box-shadow: 0 0 18px rgba(255, 107, 43, 0.45); flex-shrink: 0;
     }
-    .pane-title {
-      font-weight: 700;
-      font-size: clamp(1rem, 1.8vw, 1.35rem);
-      color: var(--text-main);
-    }
+    .pane-title { font-weight: 700; font-size: clamp(1rem, 1.8vw, 1.35rem); color: var(--text-main); }
     .pane-toggle {
-      padding: 7px 14px;
-      border-radius: 9px;
+      padding: 7px 14px; border-radius: 9px;
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #7dd3fc;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      white-space: nowrap;
+      color: #7dd3fc; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      flex-shrink: 0; white-space: nowrap;
     }
     .pane-chevron { transition: transform 0.2s ease; }
     details[open] > summary .pane-chevron { transform: rotate(180deg); }
@@ -721,310 +512,111 @@
     .pane-body { padding: 20px 22px 24px; }
     .pane-body > * + * { margin-top: 1.4rem; }
 
-    /* ============ NOTICES & STATUS ============ */
     .status-strip {
       border-radius: 14px;
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(255, 107, 43, 0.08));
       border: 1px solid rgba(56, 189, 248, 0.22);
     }
-    .tag-green {
-      padding: 5px 10px;
-      border-radius: 9px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      font-family: 'IBM Plex Mono', monospace;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .tag-blue {
-      padding: 5px 10px;
-      border-radius: 9px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      font-family: 'IBM Plex Mono', monospace;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .note {
-      background: rgba(255, 107, 43, 0.10);
-      border: 1px solid rgba(255, 107, 43, 0.30);
-      border-radius: 14px;
-    }
+    .tag-green { padding: 5px 10px; border-radius: 9px; background: rgba(16, 185, 129, 0.16); color: #34d399; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 12px; }
+    .tag-blue { padding: 5px 10px; border-radius: 9px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 12px; }
+    .note { background: rgba(255, 107, 43, 0.10); border: 1px solid rgba(255, 107, 43, 0.30); border-radius: 14px; }
     .note strong { color: var(--text-main); }
 
     .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 26px; height: 26px; border-radius: 8px;
       background: linear-gradient(135deg, #ff6b2b, #ff8f4f);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px -4px rgba(255, 107, 43, 0.65);
-      flex-shrink: 0;
+      color: #ffffff; font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px -4px rgba(255, 107, 43, 0.65); flex-shrink: 0;
     }
 
     .status-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
+      display: inline-flex; align-items: center; padding: 5px 12px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.30);
-      color: #7dd3fc;
-      font-size: 12px;
-      font-weight: 600;
+      color: #7dd3fc; font-size: 12px; font-weight: 600;
     }
 
-    /* ============ FORMS ============ */
     .input, .textarea, .select {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      color: var(--text-main);
-      padding: 9px 12px;
-      font-size: 12px;
+      border-radius: 10px; color: var(--text-main);
+      padding: 9px 12px; font-size: 12px;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .input:focus, .textarea:focus, .select:focus {
-      outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
-    }
+    .input:focus, .textarea:focus, .select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
     .textarea { padding: 13px 15px; line-height: 1.65; }
     .input-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .ctrl-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      user-select: none;
-    }
+    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+    .check-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; user-select: none; }
     input[type="checkbox"] { accent-color: #ff6b2b; }
 
     .aggregator { border-color: rgba(56, 189, 248, 0.35); }
     .aggregator-title { font-size: 12px; font-weight: 700; color: #7dd3fc; }
 
-    /* ============ GENERATOR SOURCES / CHUNKS ============ */
     .source-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 11px;
       background: rgba(6, 22, 40, 0.85);
       border: 1px solid var(--border-subtle);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: all 0.18s ease;
-      overflow: hidden;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      color: var(--text-muted); text-decoration: none;
+      transition: all 0.18s ease; overflow: hidden;
     }
     html:not(.dark) .source-link { background: #ffffff; }
-    .source-link:hover {
-      border-color: #38bdf8;
-      color: var(--text-main);
-      box-shadow: 0 0 16px var(--glow-cyan);
-    }
+    .source-link:hover { border-color: #38bdf8; color: var(--text-main); box-shadow: 0 0 16px var(--glow-cyan); }
     .source-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .chunk-card {
       background: rgba(7, 24, 43, 0.88);
       border: 1px solid var(--border-subtle);
-      border-radius: 15px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: 15px; padding: 15px;
+      display: flex; flex-direction: column; gap: 10px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     html:not(.dark) .chunk-card { background: var(--bg-card-2); }
-    .chunk-card:hover {
-      border-color: rgba(56, 189, 248, 0.42);
-      box-shadow: 0 14px 34px -22px var(--glow-cyan);
-    }
+    .chunk-card:hover { border-color: rgba(56, 189, 248, 0.42); box-shadow: 0 14px 34px -22px var(--glow-cyan); }
     .chunk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .chunk-title { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #7dd3fc; word-break: break-all; }
     .chunk-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 107, 43, 0.18); color: #ff9a62; flex-shrink: 0; }
-    .chunk-text {
-      width: 100%;
-      background: #030d18;
-      color: #bfe3ff;
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      line-height: 1.6;
-      resize: vertical;
-    }
+    .chunk-text { width: 100%; background: #030d18; color: #bfe3ff; border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 10px; padding: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; resize: vertical; }
     .chunk-text:focus { outline: none; border-color: #38bdf8; }
     .chunk-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* ============ ERRORS SECTION ============ */
     .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-dim); pointer-events: none; }
     .search-input { padding-left: 38px !important; }
-    .tag-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(8, 28, 48, 0.9);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: all 0.18s ease;
-      cursor: pointer;
-    }
+    .tag-btn { padding: 5px 11px; border-radius: 999px; background: rgba(8, 28, 48, 0.9); border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 500; color: var(--text-muted); transition: all 0.18s ease; cursor: pointer; }
     html:not(.dark) .tag-btn { background: #ffffff; }
-    .tag-btn:hover {
-      background: rgba(255, 107, 43, 0.18);
-      border-color: rgba(255, 107, 43, 0.45);
-      color: #ffb48a;
-    }
-    .error-cat-btn.active {
-      background: linear-gradient(135deg, #ff6b2b, #ff8242) !important;
-      color: #ffffff !important;
-      border-color: transparent !important;
-      box-shadow: 0 6px 18px -6px rgba(255, 107, 43, 0.65);
-    }
-    .error-card {
-      background: rgba(8, 28, 48, 0.86);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 16px;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
+    .tag-btn:hover { background: rgba(255, 107, 43, 0.18); border-color: rgba(255, 107, 43, 0.45); color: #ffb48a; }
+    .error-cat-btn.active { background: linear-gradient(135deg, #ff6b2b, #ff8242) !important; color: #ffffff !important; border-color: transparent !important; box-shadow: 0 6px 18px -6px rgba(255, 107, 43, 0.65); }
+    .error-card { background: rgba(8, 28, 48, 0.86); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
     html:not(.dark) .error-card { background: var(--bg-card-2); }
-    .error-card:hover {
-      border-color: rgba(56, 189, 248, 0.40);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -20px var(--glow-cyan);
-    }
-    .error-cat-badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      font-size: 11px;
-      font-weight: 700;
-      font-family: 'IBM Plex Mono', monospace;
-      margin-bottom: 8px;
-    }
+    .error-card:hover { border-color: rgba(56, 189, 248, 0.40); transform: translateY(-2px); box-shadow: 0 14px 32px -20px var(--glow-cyan); }
+    .error-cat-badge { display: inline-block; padding: 3px 9px; border-radius: 7px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; font-size: 11px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; margin-bottom: 8px; }
     .error-card h3 { font-size: 14.5px; font-weight: 700; color: var(--text-main); margin: 0 0 6px; }
     .error-card p { font-size: 13px; line-height: 1.65; color: var(--text-muted); margin: 0; }
 
-    /* ============ SUPPORT / FOOTER ============ */
-    .support-card {
-      background: linear-gradient(135deg, rgba(255, 107, 43, 0.16) 0%, rgba(56, 189, 248, 0.10) 100%);
-      border-color: rgba(255, 107, 43, 0.42);
-    }
-    .support-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(255, 107, 43, 0.20);
-      color: #ff9a62;
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .support-card { background: linear-gradient(135deg, rgba(255, 107, 43, 0.16) 0%, rgba(56, 189, 248, 0.10) 100%); border-color: rgba(255, 107, 43, 0.42); }
+    .support-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: rgba(255, 107, 43, 0.20); color: #ff9a62; font-size: 11px; font-weight: 700; }
 
-    .list-body {
-      list-style: disc;
-      padding-left: 1.25rem;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      line-height: 1.75;
-    }
+    .list-body { list-style: disc; padding-left: 1.25rem; color: var(--text-muted); font-size: 13.5px; line-height: 1.75; }
     .list-body li + li { margin-top: 6px; }
     .list-body strong { color: var(--text-main); font-weight: 600; }
     .list-body a, .inline-link { color: #38bdf8; font-weight: 600; text-decoration: none; }
     .list-body a:hover, .inline-link:hover { text-decoration: underline; }
 
-    /* ============ LIGHTBOX / TOAST ============ */
     #image-lightbox.hidden { display: none !important; }
-    #image-lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(2, 8, 18, 0.95);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #lightbox-img {
-      max-height: 78vh;
-      width: auto;
-      max-width: 100%;
-      border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: #030d18;
-      object-fit: contain;
-    }
-    #lightbox-img.lightbox-opaque {
-      opacity: 1 !important;
-      filter: none !important;
-      mix-blend-mode: normal !important;
-      background-color: #ffffff;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .toast {
-      pointer-events: auto;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: #081d33;
-      color: #eef6ff;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 22px rgba(56, 189, 248, 0.22);
-      font-size: 13px;
-      font-weight: 500;
-      animation: fadeUp 0.25s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 360px;
-    }
+    #image-lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(2, 8, 18, 0.95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding: 16px; display: flex; align-items: center; justify-content: center; }
+    #lightbox-img { max-height: 78vh; width: auto; max-width: 100%; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.25); background: #030d18; object-fit: contain; }
+    #lightbox-img.lightbox-opaque { opacity: 1 !important; filter: none !important; mix-blend-mode: normal !important; background-color: #ffffff; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .toast { pointer-events: auto; padding: 10px 16px; border-radius: 12px; background: #081d33; color: #eef6ff; border: 1px solid rgba(56, 189, 248, 0.38); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 22px rgba(56, 189, 248, 0.22); font-size: 13px; font-weight: 500; animation: fadeUp 0.25s ease; display: flex; align-items: center; gap: 8px; max-width: 360px; }
     .toast.error { border-color: rgba(255, 107, 43, 0.65); }
 
-    .sidebar-bottom-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(56, 189, 248, 0.12);
-    }
-    .sidebar-bottom-links a {
-      font-size: 11px;
-      color: #89a5c2;
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
+    .sidebar-bottom-links { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(56, 189, 248, 0.12); }
+    .sidebar-bottom-links a { font-size: 11px; color: #89a5c2; text-decoration: none; transition: color 0.18s ease; }
     .sidebar-bottom-links a:hover { color: #38bdf8; }
     .sidebar-bottom-links a.sb-support { color: #ff9a62; font-weight: 600; }
     .sidebar-bottom-links a.sb-support:hover { color: #ffb98f; }
@@ -1038,46 +630,25 @@
       .pane-toggle-label { display: none; }
     }
 
-    /* ============================================================
-       FIX: контраст текста кнопок в светлой теме
-       ============================================================ */
-    .quick-action-card {
-      color: #eaf3ff;
-    }
-    html:not(.dark) .btn-soft:hover {
-      color: #0369a1;
-    }
-    html:not(.dark) .tag-btn:hover {
-      color: #c2410c;
-    }
-    html:not(.dark) .icon-btn:hover {
-      color: #0369a1;
-    }
+    /* FIX: контраст текста кнопок в светлой теме */
+    .quick-action-card { color: #eaf3ff; }
+    html:not(.dark) .btn-soft:hover { color: #0369a1; }
+    html:not(.dark) .tag-btn:hover { color: #c2410c; }
+    html:not(.dark) .icon-btn:hover { color: #0369a1; }
     html:not(.dark) .inline-link,
-    html:not(.dark) .list-body a {
-      color: #0369a1;
-    }
+    html:not(.dark) .list-body a { color: #0369a1; }
     html:not(.dark) .status-chip,
-    html:not(.dark) .pane-toggle {
-      color: #0369a1;
-    }
+    html:not(.dark) .pane-toggle { color: #0369a1; }
     html:not(.dark) .chunk-title,
-    html:not(.dark) .aggregator-title {
-      color: #0369a1;
-    }
-    html:not(.dark) .section-eyebrow {
-      color: #0369a1;
-    }
-    html:not(.dark) .icode {
-      color: #0369a1;
-    }
+    html:not(.dark) .aggregator-title { color: #0369a1; }
+    html:not(.dark) .section-eyebrow { color: #0369a1; }
+    html:not(.dark) .icode { color: #0369a1; }
   </style>
 </head>
 <body class="antialiased">
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ЛАЙТБОКС ДЛЯ УВЕЛИЧЕНИЯ СКРИНШОТОВ -->
   <div id="image-lightbox" class="hidden" onclick="closeLightbox()">
     <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
       <button type="button" onclick="closeLightbox()" aria-label="Закрыть просмотр изображения" class="self-end px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors">
@@ -1089,69 +660,30 @@
     </div>
   </div>
 
-  <!-- ОВЕРЛЕЙ ДЛЯ МОБИЛЬНОГО САЙДБАРА -->
   <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
   <div class="app-shell">
-
-    <!-- ЛЕВОЕ МЕНЮ -->
     <aside id="sidebar" class="sidebar" aria-label="Боковое меню разделов">
       <a href="#top" class="sidebar-brand">
-        <span class="brand-icon">
-          <i data-lucide="route" class="w-4 h-4"></i>
-        </span>
+        <span class="brand-icon"><i data-lucide="route" class="w-4 h-4"></i></span>
         <span class="brand-name">Keen<span>Route</span></span>
       </a>
-
       <nav class="sidebar-scroll">
         <div class="sidebar-section-label">Навигация</div>
-
-        <a href="#top" class="side-link mobile-nav-link active">
-          <i data-lucide="layout-dashboard"></i>
-          <span>Обзор</span>
-        </a>
-
+        <a href="#top" class="side-link mobile-nav-link active"><i data-lucide="layout-dashboard"></i><span>Обзор</span></a>
         <div class="sidebar-section-label">Этапы настройки</div>
-
-        <a href="#step-vps" class="side-link mobile-nav-link">
-          <i data-lucide="server"></i>
-          <span>1. Покупка VPS</span>
-        </a>
-        <a href="#step-amnezia" class="side-link mobile-nav-link">
-          <i data-lucide="shield"></i>
-          <span>2. Настройки Amnezia</span>
-        </a>
-        <a href="#step-router" class="side-link mobile-nav-link">
-          <i data-lucide="router"></i>
-          <span>3. Настройки роутера</span>
-        </a>
-        <a href="#generator" class="side-link mobile-nav-link">
-          <i data-lucide="file-code-2"></i>
-          <span>4. Генератор списков</span>
-        </a>
-        <a href="#errors" class="side-link mobile-nav-link">
-          <i data-lucide="alert-circle"></i>
-          <span>5. Ошибки и решения</span>
-        </a>
-
+        <a href="#step-vps" class="side-link mobile-nav-link"><i data-lucide="server"></i><span>1. Покупка VPS</span></a>
+        <a href="#step-amnezia" class="side-link mobile-nav-link"><i data-lucide="shield"></i><span>2. Настройки Amnezia</span></a>
+        <a href="#step-router" class="side-link mobile-nav-link"><i data-lucide="router"></i><span>3. Настройки роутера</span></a>
+        <a href="#generator" class="side-link mobile-nav-link"><i data-lucide="file-code-2"></i><span>4. Генератор списков</span></a>
+        <a href="#errors" class="side-link mobile-nav-link"><i data-lucide="alert-circle"></i><span>5. Ошибки и решения</span></a>
         <div class="sidebar-section-label">Проект</div>
-
-        <a href="#support-author" class="side-link side-support mobile-nav-link">
-          <i data-lucide="heart"></i>
-          <span>Поддержать автора</span>
-        </a>
+        <a href="#support-author" class="side-link side-support mobile-nav-link"><i data-lucide="heart"></i><span>Поддержать автора</span></a>
       </nav>
-
-      <!-- Нижний блок в стиле Upgrade to Pro из макета -->
       <div class="sidebar-bottom-card">
         <div class="sidebar-bottom-title">Актуальная схема • AmneziaWG + KeeneticOS</div>
-        <p class="sidebar-bottom-sub">
-          Пошаговая инструкция по настройке туннеля и раздельного трафика на роутерах Keenetic.
-        </p>
-        <a href="#step-vps" class="btn btn-orange btn-sm w-full mt-3 mobile-nav-link">
-          <span>Начать настройку</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
+        <p class="sidebar-bottom-sub">Пошаговая инструкция по настройке туннеля и раздельного трафика на роутерах Keenetic.</p>
+        <a href="#step-vps" class="btn btn-orange btn-sm w-full mt-3 mobile-nav-link"><span>Начать настройку</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
         <div class="sidebar-bottom-links">
           <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer">AdminVPS</a>
           <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer">IWIHost</a>
@@ -1161,297 +693,180 @@
       </div>
     </aside>
 
-    <!-- ОСНОВНАЯ ОБЛАСТЬ -->
     <div class="main-wrap">
-
-      <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
       <header class="topbar">
         <div class="flex items-center gap-3 min-w-0">
-          <button id="mobile-menu-btn" type="button" aria-label="Меню" class="icon-btn lg:hidden">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Меню" class="icon-btn lg:hidden"><i data-lucide="menu" class="w-5 h-5"></i></button>
           <div class="min-w-0">
-            <div class="topbar-title truncate">
-              <span>KeenRoute</span>
-              <span class="pill pill-orange hidden sm:inline-flex">AmneziaWG + KeeneticOS</span>
-            </div>
-            <div class="topbar-sub truncate hidden sm:block">
-              Инструкция и генератор списков AmneziaWG для KeeneticOS
-            </div>
+            <div class="topbar-title truncate"><span>KeenRoute</span><span class="pill pill-orange hidden sm:inline-flex">AmneziaWG + KeeneticOS</span></div>
+            <div class="topbar-sub truncate hidden sm:block">Инструкция и генератор списков AmneziaWG для KeeneticOS</div>
           </div>
         </div>
-
         <div class="flex items-center gap-2 shrink-0">
-          <a href="#generator" class="btn btn-soft btn-sm hidden md:inline-flex">
-            <i data-lucide="split" class="w-4 h-4 text-sky-400"></i>
-            <span>Открыть генератор списков</span>
-          </a>
-          <a href="#step-vps" class="btn btn-orange btn-sm hidden sm:inline-flex">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Начать настройку</span>
-          </a>
-          <button id="theme-toggle" type="button" aria-label="Переключить тему" class="icon-btn">
-            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-          </button>
+          <a href="#generator" class="btn btn-soft btn-sm hidden md:inline-flex"><i data-lucide="split" class="w-4 h-4 text-sky-400"></i><span>Открыть генератор списков</span></a>
+          <a href="#step-vps" class="btn btn-orange btn-sm hidden sm:inline-flex"><i data-lucide="plus" class="w-4 h-4"></i><span>Начать настройку</span></a>
+          <button id="theme-toggle" type="button" aria-label="Переключить тему" class="icon-btn"><i data-lucide="sun" class="w-4 h-4 icon-sun"></i><i data-lucide="moon" class="w-4 h-4 icon-moon"></i></button>
         </div>
       </header>
 
-      <!-- МОБИЛЬНОЕ МЕНЮ -->
       <div id="mobile-menu" class="hidden lg:hidden border-b border-sky-500/15 bg-[#061625] px-4 py-2"></div>
 
       <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
 
-        <!-- HERO / WELCOME DASHBOARD PANEL -->
         <section class="hero-panel">
           <div class="max-w-4xl space-y-5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/25">
               <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b2b]"></span>
               Актуальная схема • AmneziaWG + KeeneticOS
             </div>
-
-            <h1 class="hero-title">
-              AmneziaWG на Keenetic: <span class="text-orange-grad">маршрутизация и генератор списков</span>
-            </h1>
-
+            <h1 class="hero-title">AmneziaWG на Keenetic: <span class="text-orange-grad">маршрутизация и генератор списков</span></h1>
             <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-3xl">
               Пошаговая инструкция по настройке туннеля и раздельного трафика на роутерах <strong>Keenetic</strong>: российские ресурсы идут напрямую через провайдера, остальной трафик — через <strong>AmneziaWG</strong>, а списки доменов формируются генератором с учётом лимита 300 строк.
             </p>
-
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#step-vps" class="btn btn-orange">
-                <span>Начать настройку</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </a>
-              <a href="#generator" class="btn btn-soft">
-                <i data-lucide="split" class="w-4 h-4 text-sky-400"></i>
-                <span>Открыть генератор списков</span>
-              </a>
+              <a href="#step-vps" class="btn btn-orange"><span>Начать настройку</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+              <a href="#generator" class="btn btn-soft"><i data-lucide="split" class="w-4 h-4 text-sky-400"></i><span>Открыть генератор списков</span></a>
             </div>
           </div>
         </section>
 
-        <!-- ЭТАП 1: ПОКУПКА VPS -->
         <section id="step-vps" class="scroll-mt-24 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div class="section-eyebrow">Этап 01 • Подготовка сервера</div>
               <h2 class="section-title">1. Покупка VPS</h2>
-              <p class="section-sub">
-                Выберите зарубежный VPS с чистой ОС (<strong>Ubuntu 24.04</strong>) и получите данные для подключения по SSH.
-              </p>
+              <p class="section-sub">Выберите зарубежный VPS с чистой ОС (<strong>Ubuntu 24.04</strong>) и получите данные для подключения по SSH.</p>
             </div>
           </div>
-
           <div class="dash-card p-6 sm:p-8 space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <!-- AdminVPS -->
               <div class="tile tile-featured p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-bold text-base">AdminVPS</span>
                     <span class="pill pill-green">Рекомендуемый</span>
                   </div>
-                  <div class="logo-box">
-                    <img src="logo (1).svg" alt="Логотип AdminVPS" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                  </div>
-                  <p class="body-text">
-                    Удобный выбор зарубежных локаций и быстрое развёртывание Ubuntu 24.04 для VPS под VPN.
-                  </p>
-                  <div class="note p-2.5 text-xs text-slate-200">
-                    Промокод: <code class="font-mono font-bold text-amber-400">OFF60</code> — скидка 60% на первый месяц аренды любого виртуального сервера (KVM VPS) при заказе от 1 месяца.
-                  </div>
+                  <div class="logo-box"><img src="logo (1).svg" alt="Логотип AdminVPS" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                  <p class="body-text">Удобный выбор зарубежных локаций и быстрое развёртывание Ubuntu 24.04 для VPS под VPN.</p>
+                  <div class="note p-2.5 text-xs text-slate-200">Промокод: <code class="font-mono font-bold text-amber-400">OFF60</code> — скидка 60% на первый месяц аренды любого виртуального сервера (KVM VPS) при заказе от 1 месяца.</div>
                 </div>
-                <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm w-full">
-                  <span>Перейти на AdminVPS</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
+                <a href="https://my.adminvps.ru/aff.php?aff=38554" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm w-full"><span>Перейти на AdminVPS</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
               </div>
-
-              <!-- IWIHost -->
               <div class="tile p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-bold text-base">IWIHost</span>
                     <span class="pill pill-blue">Альтернатива</span>
                   </div>
-                  <div class="logo-box logo-box-dark">
-                    <img src="logo.svg" data-fallback-src="IWH (2).svg" alt="Логотип IWIHost" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                  </div>
-                  <p class="body-text">
-                    Подходит для аренды недорогого VPS на Ubuntu 24.04 под личный туннель AmneziaWG.
-                  </p>
+                  <div class="logo-box logo-box-dark"><img src="logo.svg" data-fallback-src="IWH (2).svg" alt="Логотип IWIHost" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                  <p class="body-text">Подходит для аренды недорогого VPS на Ubuntu 24.04 под личный туннель AmneziaWG.</p>
                 </div>
-                <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm w-full">
-                  <span>Перейти на IWIHost</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
+                <a href="https://iwihost.net/?from=3007" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm w-full"><span>Перейти на IWIHost</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
               </div>
-
-              <!-- CloudVPS -->
               <div class="tile p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-bold text-base">CloudVPS</span>
                     <span class="pill pill-sky">Альтернатива</span>
                   </div>
-                  <div class="logo-box">
-                    <img src="vps_server.svg" alt="Иллюстрация облачного VPS сервера для CloudVPS" width="140" height="48" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                  </div>
-                  <p class="body-text">
-                    Ещё один вариант зарубежного VPS на Ubuntu 24.04 для самостоятельной установки сервера Amnezia.
-                  </p>
+                  <div class="logo-box"><img src="vps_server.svg" alt="Иллюстрация облачного VPS сервера для CloudVPS" width="140" height="48" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                  <p class="body-text">Ещё один вариант зарубежного VPS на Ubuntu 24.04 для самостоятельной установки сервера Amnezia.</p>
                 </div>
-                <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm w-full">
-                  <span>Перейти на CloudVPS</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
+                <a href="https://client.cloudvps.by/aff.php?aff=418" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm w-full"><span>Перейти на CloudVPS</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
               </div>
-
-              <!-- LightNode -->
               <div class="tile p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-bold text-base">LightNode</span>
                     <span class="pill pill-blue">Партнёр</span>
                   </div>
-                  <div class="logo-box">
-                    <img src="header-logo.webp" alt="Логотип LightNode" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                  </div>
-                  <p class="body-text">
-                    Оплата зарубежной картой. Редкие локации.
-                  </p>
+                  <div class="logo-box"><img src="header-logo.webp" alt="Логотип LightNode" width="180" height="44" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                  <p class="body-text">Оплата зарубежной картой. Редкие локации.</p>
                 </div>
-                <a href="https://www.lightnode.com/?inviteCode=AKPIT7&amp;promoteWay=LINK" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-dark btn-sm w-full">
-                  <span>Перейти на LightNode</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
+                <a href="https://www.lightnode.com/?inviteCode=AKPIT7&amp;promoteWay=LINK" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-dark btn-sm w-full"><span>Перейти на LightNode</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
               </div>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="tile p-4 space-y-1.5">
                 <div class="text-xs font-mono font-bold text-sky-400">Шаг 1.1 • Выбор локации и ОС</div>
-                <p class="body-text">
-                  Выберите подходящую зарубежную локацию и чистый образ <strong>Ubuntu 24.04</strong> без предустановленных панелей.
-                </p>
+                <p class="body-text">Выберите подходящую зарубежную локацию и чистый образ <strong>Ubuntu 24.04</strong> без предустановленных панелей.</p>
               </div>
-
               <div class="tile p-4 space-y-1.5">
                 <div class="text-xs font-mono font-bold text-sky-400">Шаг 1.2 • Данные для подключения</div>
-                <p class="body-text">
-                  После активации сервера хостер пришлёт данные доступа — сохраните их для следующего шага:
-                </p>
+                <p class="body-text">После активации сервера хостер пришлёт данные доступа — сохраните их для следующего шага:</p>
                 <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
                   <span class="px-2 py-1 rounded-md bg-[#06182b] border border-sky-400/20 text-slate-200">IP-адрес сервера</span>
                   <span class="px-2 py-1 rounded-md bg-[#06182b] border border-sky-400/20 text-slate-200">Логин: root</span>
                   <span class="px-2 py-1 rounded-md bg-[#06182b] border border-sky-400/20 text-slate-200">Пароль</span>
                 </div>
               </div>
-
               <div class="sm:col-span-2 note p-4 flex items-start gap-3">
                 <i data-lucide="shield-check" class="w-5 h-5 text-[#ff8242] shrink-0 mt-0.5"></i>
-                <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  <strong>Важно:</strong> При заказе сервера не устанавливайте никакие сторонние панели управления (Vesta, Hestia, ISPmanager) — нужна чистая система <strong>Ubuntu 24.04</strong>, на которую клиент AmneziaVPN автоматически развернёт Docker-контейнер с AmneziaWG.
-                </div>
+                <div class="text-xs sm:text-sm text-slate-200 leading-relaxed"><strong>Важно:</strong> При заказе сервера не устанавливайте никакие сторонние панели управления (Vesta, Hestia, ISPmanager) — нужна чистая система <strong>Ubuntu 24.04</strong>, на которую клиент AmneziaVPN автоматически развернёт Docker-контейнер с AmneziaWG.</div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ЭТАП 2: НАСТРОЙКИ AMNEZIA -->
         <section id="step-amnezia" class="scroll-mt-24 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div class="section-eyebrow">Этап 02 • Развёртывание протокола и генерация ключа</div>
               <h2 class="section-title">2. Настройки Amnezia</h2>
-              <p class="section-sub">
-                Инструкции по установке и настройке Amnezia / AmneziaWG на настольных системах и экспорту конфигурации <code class="icode">.conf</code>.
-              </p>
+              <p class="section-sub">Инструкции по установке и настройке Amnezia / AmneziaWG на настольных системах и экспорту конфигурации <code class="icode">.conf</code>.</p>
             </div>
-
-            <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm self-start sm:self-auto">
-              Официальная инструкция Amnezia Docs <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm self-start sm:self-auto">Официальная инструкция Amnezia Docs <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
           </div>
-
           <div class="dash-card p-6 sm:p-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div class="tile p-4 flex flex-col justify-between gap-3">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="step-num">1</span>
-                    <div class="logo-box" style="height:28px; padding:4px 8px; border-radius:8px;">
-                      <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" style="cursor:default;" />
-                    </div>
+                    <div class="logo-box" style="height:28px; padding:4px 8px; border-radius:8px;"><img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" style="cursor:default;" /></div>
                   </div>
                   <div class="font-bold text-sm">Windows — Установка Amnezia</div>
-                  <p class="body-text">
-                    Установка клиента AmneziaVPN на Windows и подготовка конфигурации AmneziaWG.
-                  </p>
+                  <p class="body-text">Установка клиента AmneziaVPN на Windows и подготовка конфигурации AmneziaWG.</p>
                 </div>
                 <div class="flex flex-col items-start gap-2">
-                  <a href="https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.11.4" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm">
-                    Рекомендуемая версия <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  </a>
-                  <a href="https://docs.amnezia.org/ru/documentation/instructions/installing-app-on-windows" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold inline-link inline-flex items-center gap-1">
-                    Открыть инструкцию для Windows <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  </a>
+                  <a href="https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.11.4" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm">Рекомендуемая версия <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+                  <a href="https://docs.amnezia.org/ru/documentation/instructions/installing-app-on-windows" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold inline-link inline-flex items-center gap-1">Открыть инструкцию для Windows <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
                 </div>
               </div>
-
               <div class="tile p-4 flex flex-col justify-between gap-3">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="step-num">2</span>
-                    <div class="logo-box" style="height:28px; padding:4px 8px; border-radius:8px;">
-                      <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" style="cursor:default;" />
-                    </div>
+                    <div class="logo-box" style="height:28px; padding:4px 8px; border-radius:8px;"><img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" style="cursor:default;" /></div>
                   </div>
                   <div class="font-bold text-sm">macOS — Установка Amnezia</div>
-                  <p class="body-text">
-                    Инструкция по установке клиента AmneziaVPN на macOS и подготовке подключения AmneziaWG.
-                  </p>
+                  <p class="body-text">Инструкция по установке клиента AmneziaVPN на macOS и подготовке подключения AmneziaWG.</p>
                 </div>
-                <a href="https://docs.amnezia.org/ru/documentation/instructions/installing-app-on-macos" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold inline-link inline-flex items-center gap-1">
-                  Открыть инструкцию для macOS <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
+                <a href="https://docs.amnezia.org/ru/documentation/instructions/installing-app-on-macos" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold inline-link inline-flex items-center gap-1">Открыть инструкцию для macOS <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
               </div>
-
               <div class="tile p-4 flex flex-col justify-between gap-3">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="step-num">3</span>
-                    <div class="logo-box" style="height:28px; padding:4px 8px; border-radius:8px;">
-                      <img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" style="cursor:default;" />
-                    </div>
+                    <div class="logo-box" style="height:28px; padding:4px 8px; border-radius:8px;"><img src="logo-text-colorfull@2x.png" alt="Логотип AmneziaVPN" width="96" height="20" loading="lazy" decoding="async" style="cursor:default;" /></div>
                   </div>
                   <div class="font-bold text-sm">Подключение роутера Keenetic для OS 5.хх</div>
-                  <p class="body-text">
-                    Для KeeneticOS 5.хх используем AmneziaWG Legacy (1.0). Ставим старую версию приложения 4.8.11.4 <a href="https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.11.4" target="_blank" rel="noopener noreferrer" class="font-bold inline-link inline-flex items-center gap-1">AmneziaWG Legacy (1.0) <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>.
-                  </p>
+                  <p class="body-text">Для KeeneticOS 5.хх используем AmneziaWG Legacy (1.0). Ставим старую версию приложения 4.8.11.4 <a href="https://github.com/amnezia-vpn/amnezia-client/releases/tag/4.8.11.4" target="_blank" rel="noopener noreferrer" class="font-bold inline-link inline-flex items-center gap-1">AmneziaWG Legacy (1.0) <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>.</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ЭТАП 3: НАСТРОЙКИ РОУТЕРА -->
         <section id="step-router" class="scroll-mt-24 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div class="section-eyebrow">Этап 03 • РУ напрямую, остальное через AmneziaWG</div>
               <h2 class="section-title">3. Настройки роутера</h2>
-              <p class="section-sub">
-                Схема раздельного туннелирования: <strong>РУ напрямую (через провайдера / ISP)</strong>, <strong>всё остальное — через AmneziaWG</strong>.
-              </p>
+              <p class="section-sub">Схема раздельного туннелирования: <strong>РУ напрямую (через провайдера / ISP)</strong>, <strong>всё остальное — через AmneziaWG</strong>.</p>
             </div>
-
-            <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm self-start sm:self-auto">
-              Документация Amnezia для KeeneticOS <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            <a href="https://docs.amnezia.org/ru/documentation/instructions/keenetic-os-awg/" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm self-start sm:self-auto">Документация Amnezia для KeeneticOS <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
           </div>
-
           <div id="router-section-body" class="dash-card p-6 sm:p-8 space-y-6">
             <div class="status-strip p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3 text-xs sm:text-sm flex-wrap">
@@ -1461,525 +876,259 @@
               </div>
               <span class="muted-text">Базовый шлюз политики — туннель AmneziaWG, исключение — списки РУ</span>
             </div>
-
-            <!-- ПАНЕЛЬ БЫСТРОГО ПЕРЕХОДА -->
             <div class="space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Быстрые действия</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <button type="button" data-open-pane="3.1" class="quick-action-card">
-                  <span class="quick-action-icon"><i data-lucide="plus-square" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold">3.1 Установка Amnezia VPN</span>
-                </button>
-                <button type="button" data-open-pane="3.2" class="quick-action-card">
-                  <span class="quick-action-icon"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold">3.2 Подключение в Keenetic</span>
-                </button>
-                <button type="button" data-open-pane="3.3" class="quick-action-card">
-                  <span class="quick-action-icon"><i data-lucide="git-branch" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold">3.3 Маршрутизация</span>
-                </button>
-                <button type="button" id="toggleAllRouterDetailsBtn" class="quick-action-card" style="border-color: rgba(255,107,43,0.45); background: linear-gradient(135deg, rgba(255,107,43,0.18), rgba(8,28,48,0.9));">
-                  <span class="quick-action-icon" style="background: rgba(255,107,43,0.22); color: #ff8e57;"><i data-lucide="maximize-2" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold text-orange-200">Развернуть все</span>
-                </button>
+                <button type="button" data-open-pane="3.1" class="quick-action-card"><span class="quick-action-icon"><i data-lucide="plus-square" class="w-5 h-5"></i></span><span class="text-xs font-bold">3.1 Установка Amnezia VPN</span></button>
+                <button type="button" data-open-pane="3.2" class="quick-action-card"><span class="quick-action-icon"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i></span><span class="text-xs font-bold">3.2 Подключение в Keenetic</span></button>
+                <button type="button" data-open-pane="3.3" class="quick-action-card"><span class="quick-action-icon"><i data-lucide="git-branch" class="w-5 h-5"></i></span><span class="text-xs font-bold">3.3 Маршрутизация</span></button>
+                <button type="button" id="toggleAllRouterDetailsBtn" class="quick-action-card" style="border-color: rgba(255,107,43,0.45); background: linear-gradient(135deg, rgba(255,107,43,0.18), rgba(8,28,48,0.9));"><span class="quick-action-icon" style="background: rgba(255,107,43,0.22); color: #ff8e57;"><i data-lucide="maximize-2" class="w-5 h-5"></i></span><span class="text-xs font-bold text-orange-200">Развернуть все</span></button>
               </div>
             </div>
 
-            <!-- РАСКРЫВАЮЩИЕСЯ РАЗДЕЛЫ 3.1, 3.2, 3.3 -->
             <div class="space-y-4">
-              <!-- 3.1 -->
               <details id="router-pane-3.1" data-router-pane="3.1" class="pane">
                 <summary class="pane-summary">
-                  <div class="flex items-center gap-3.5">
-                    <span class="pane-num">3.1</span>
-                    <span class="pane-title">Устанавливаем Amnezia VPN</span>
-                  </div>
-                  <span class="pane-toggle">
-                    <span class="pane-toggle-label">Нажмите для разворота</span>
-                    <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i>
-                  </span>
+                  <div class="flex items-center gap-3.5"><span class="pane-num">3.1</span><span class="pane-title">Устанавливаем Amnezia VPN</span></div>
+                  <span class="pane-toggle"><span class="pane-toggle-label">Нажмите для разворота</span><i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i></span>
                 </summary>
-
                 <div class="pane-body">
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="space-y-2">
-                      <p class="body-text">
-                        Нажимаем кнопку <strong>«+»</strong>.
-                      </p>
-                      <div class="shot">
-                        <img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                    </div>
-
-                    <div class="space-y-2">
-                      <p class="body-text">
-                        Далее выбираем <strong>Self-hosted VPN</strong>.
-                      </p>
-                      <div class="shot">
-                        <img src="step1.png" alt="Выбор Self-hosted VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                    </div>
+                    <div class="space-y-2"><p class="body-text">Нажимаем кнопку <strong>«+»</strong>.</p><div class="shot"><img src="0.png" alt="Нажимаем кнопку плюс в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div></div>
+                    <div class="space-y-2"><p class="body-text">Далее выбираем <strong>Self-hosted VPN</strong>.</p><div class="shot"><img src="step1.png" alt="Выбор Self-hosted VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Вводим IP-адрес, логин и пароль сервера из письма хостера. Далее жмём <strong>«Продолжить»</strong>. Тип установки — ручная. Протокол — <strong>AmneziaWG</strong>, порт выбираем до 9999 и нажимаем <strong>«Установить»</strong>.
-                    </p>
+                    <p class="body-text max-w-4xl">Вводим IP-адрес, логин и пароль сервера из письма хостера. Далее жмём <strong>«Продолжить»</strong>. Тип установки — ручная. Протокол — <strong>AmneziaWG</strong>, порт выбираем до 9999 и нажимаем <strong>«Установить»</strong>.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="step2.png" alt="Ввод данных сервера в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="step3.png" alt="Выбор типа установки и протокола AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="step4.png" alt="Выбор порта для AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="step5.png" alt="Запуск установки AmneziaWG на сервер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="step2.png" alt="Ввод данных сервера в AmneziaVPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="step3.png" alt="Выбор типа установки и протокола AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="step4.png" alt="Выбор порта для AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="step5.png" alt="Запуск установки AmneziaWG на сервер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Дожидаемся завершения установки сервера, проверяем подключение и переходим к экспорту конфигурации для роутера.
-                    </p>
+                    <p class="body-text max-w-4xl">Дожидаемся завершения установки сервера, проверяем подключение и переходим к экспорту конфигурации для роутера.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="step6.png" alt="Завершение установки сервера AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="step7.png" alt="Проверка подключения к серверу" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="step6.png" alt="Завершение установки сервера AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="step7.png" alt="Проверка подключения к серверу" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Открываем настройки сервера / <strong>«Поделиться»</strong>, выбираем <strong>Оригинальный формат AmneziaWG</strong> и экспортируем и сохраняем файл конфигурации <code class="icode">.conf</code>.
-                    </p>
+                    <p class="body-text max-w-4xl">Открываем настройки сервера / <strong>«Поделиться»</strong>, выбираем <strong>Оригинальный формат AmneziaWG</strong> и экспортируем и сохраняем файл конфигурации <code class="icode">.conf</code>.</p>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div class="shot">
-                        <img src="step8.png" alt="Меню «Поделиться» в настройках сервера" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="step9.png" alt="Выбор оригинального формата AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="step10.png" alt="Сохранение файла конфигурации .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="step8.png" alt="Меню «Поделиться» в настройках сервера" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="step9.png" alt="Выбор оригинального формата AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="step10.png" alt="Сохранение файла конфигурации .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-2 max-w-4xl body-text">
-                    <p>
-                      Если при подключении к серверу возникает ошибка доступа или IP-адрес сервера недоступен.
-                    </p>
-                    <p>
-                      Решить это можно двумя способами: написать в поддержку хостера (AdminVPS или другого, выбранного Вами) с запросом на смену IP-адреса или удалить сервер в панели хостера, отметив при удалении недоступность по SSH из России, после чего оформить новый сервер там же.
-                    </p>
+                    <p>Если при подключении к серверу возникает ошибка доступа или IP-адрес сервера недоступен.</p>
+                    <p>Решить это можно двумя способами: написать в поддержку хостера (AdminVPS или другого, выбранного Вами) с запросом на смену IP-адреса или удалить сервер в панели хостера, отметив при удалении недоступность по SSH из России, после чего оформить новый сервер там же.</p>
                   </div>
                 </div>
               </details>
 
-              <!-- 3.2 -->
               <details id="router-pane-3.2" data-router-pane="3.2" class="pane">
                 <summary class="pane-summary">
-                  <div class="flex items-center gap-3.5">
-                    <span class="pane-num">3.2</span>
-                    <span class="pane-title">Настройка подключения в Keenetic</span>
-                  </div>
-                  <span class="pane-toggle">
-                    <span class="pane-toggle-label">Нажмите для разворота</span>
-                    <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i>
-                  </span>
+                  <div class="flex items-center gap-3.5"><span class="pane-num">3.2</span><span class="pane-title">Настройка подключения в Keenetic</span></div>
+                  <span class="pane-toggle"><span class="pane-toggle-label">Нажмите для разворота</span><i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i></span>
                 </summary>
-
                 <div class="pane-body">
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Откройте веб-интерфейс роутера Keenetic. Для описанной настройки AmneziaWG 1.0 убедитесь, что установлена прошивка KeeneticOS 5.хх или новее и активен компонент «WireGuard VPN». Совместимость с AmneziaWG 1.5/2.0 проверяйте отдельно.
-                    </p>
+                    <p class="body-text max-w-4xl">Откройте веб-интерфейс роутера Keenetic. Для описанной настройки AmneziaWG 1.0 убедитесь, что установлена прошивка KeeneticOS 5.хх или новее и активен компонент «WireGuard VPN». Совместимость с AmneziaWG 1.5/2.0 проверяйте отдельно.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (1).png" alt="Проверка версии KeeneticOS и компонента WireGuard VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (2).png" alt="Компонент WireGuard VPN в веб-интерфейсе Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Импортируйте сохранённый файл <code class="icode">.conf</code> в разделе подключений WireGuard и активируйте опцию <strong>«Использовать для выхода в интернет»</strong>.
-                    </p>
+                    <p class="body-text max-w-4xl">Импортируйте сохранённый файл <code class="icode">.conf</code> в разделе подключений WireGuard и активируйте опцию <strong>«Использовать для выхода в интернет»</strong>.</p>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div class="shot">
-                        <img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (3).png" alt="Загрузка файла .conf в подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (4).png" alt="Параметры импортированного подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (5).png" alt="Включение опции Использовать для выхода в интернет" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3 max-w-4xl">
                     <div class="font-bold text-base">Задаём параметры AmneziaWG 1.0</div>
-                    <p class="body-text">
-                      Перейдите в командную строку (CLI) роутера Keenetic.
-                    </p>
+                    <p class="body-text">Перейдите в командную строку (CLI) роутера Keenetic.</p>
                     <pre class="code-block">show interface
 interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}
 system configuration save</pre>
                   </div>
-
-                  <div class="shot max-w-3xl">
-                    <img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                  </div>
-
+                  <div class="shot max-w-3xl"><img src="0001 (6).png" alt="Открытие командной строки роутера Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Выполните <code class="icode">show interface</code>, найдите в выводе интерфейс WireGuard (например, <code class="icode">Wireguard0</code> — удобно через <kbd class="kbd">Ctrl+F</kbd>) и зафиксируйте его точное имя.
-                    </p>
+                    <p class="body-text max-w-4xl">Выполните <code class="icode">show interface</code>, найдите в выводе интерфейс WireGuard (например, <code class="icode">Wireguard0</code> — удобно через <kbd class="kbd">Ctrl+F</kbd>) и зафиксируйте его точное имя.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (7).png" alt="Команда show interface в CLI роутера" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (7).png" alt="Команда show interface в CLI роутера" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (8).png" alt="Поиск имени интерфейса Wireguard в выводе CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-4">
-                    <p class="body-text max-w-4xl">
-                      Откройте экспортированный из AmneziaVPN файл <code class="icode">.conf</code> и возьмите из него значения параметров. Подставьте в шаблон для AmneziaWG 1.0 точное имя интерфейса вместо <code class="icode">{name}</code> и значения <code class="icode">Jc</code>, <code class="icode">Jmin</code>, <code class="icode">Jmax</code>, <code class="icode">S1</code>, <code class="icode">S2</code>, <code class="icode">H1</code>, <code class="icode">H2</code>, <code class="icode">H3</code>, <code class="icode">H4</code> (без фигурных скобок):
-                    </p>
-
+                    <p class="body-text max-w-4xl">Откройте экспортированный из AmneziaVPN файл <code class="icode">.conf</code> и возьмите из него значения параметров. Подставьте в шаблон для AmneziaWG 1.0 точное имя интерфейса вместо <code class="icode">{name}</code> и значения <code class="icode">Jc</code>, <code class="icode">Jmin</code>, <code class="icode">Jmax</code>, <code class="icode">S1</code>, <code class="icode">S2</code>, <code class="icode">H1</code>, <code class="icode">H2</code>, <code class="icode">H3</code>, <code class="icode">H4</code> (без фигурных скобок):</p>
                     <div class="code-box flex items-center justify-between gap-2 max-w-4xl">
                       <code id="awgTemplateLine" class="font-mono text-xs break-all leading-relaxed text-sky-200">interface {name} wireguard asc {jc} {jmin} {jmax} {s1} {s2} {h1} {h2} {h3} {h4}</code>
-                      <button type="button" aria-label="Копировать шаблон команды CLI" onclick="copyText(document.getElementById('awgTemplateLine').textContent, 'Шаблон команды скопирован!', this)" class="btn btn-dark btn-sm shrink-0">
-                        <span>Копировать</span>
-                      </button>
+                      <button type="button" aria-label="Копировать шаблон команды CLI" onclick="copyText(document.getElementById('awgTemplateLine').textContent, 'Шаблон команды скопирован!', this)" class="btn btn-dark btn-sm shrink-0"><span>Копировать</span></button>
                     </div>
-
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                      <!-- Агрегатор .conf в строку CLI -->
                       <div id="awgConfAggregator" class="tile aggregator p-4 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <span class="aggregator-title">Агрегатор .conf > команда CLI</span>
-                          <label class="btn btn-orange btn-sm cursor-pointer">
-                            Выбрать .conf
-                            <input id="awgConfFileInput" type="file" accept=".conf,text/plain" class="hidden" />
-                          </label>
+                          <label class="btn btn-orange btn-sm cursor-pointer">Выбрать .conf<input id="awgConfFileInput" type="file" accept=".conf,text/plain" class="hidden" /></label>
                         </div>
-
                         <div class="flex items-center gap-2">
                           <label for="awgInterfaceName" class="ctrl-label shrink-0">Интерфейс:</label>
                           <input id="awgInterfaceName" type="text" value="Wireguard0" placeholder="Wireguard0" class="input input-sm font-mono w-full" />
                         </div>
-
                         <textarea id="awgConfTextarea" rows="4" placeholder="Перетащите файл .conf сюда или вставьте содержимое файла .conf (Jc, Jmin, Jmax, S1, S2, H1–H4)..." class="textarea font-mono w-full"></textarea>
-
-                        <div id="awgParsedStatus" role="status" class="muted-text">
-                          Ожидается файл .conf или вставленный текст конфигурации.
-                        </div>
-
+                        <div id="awgParsedStatus" role="status" class="muted-text">Ожидается файл .conf или вставленный текст конфигурации.</div>
                         <div class="code-box space-y-2">
                           <div class="flex items-center justify-between gap-2">
                             <span class="code-box-label">Готовая строка</span>
-                            <button type="button" id="copyAwgGeneratedBtn" aria-label="Копировать готовую команду CLI" class="btn btn-orange btn-sm">
-                              <span>Копировать строку</span>
-                            </button>
+                            <button type="button" id="copyAwgGeneratedBtn" aria-label="Копировать готовую команду CLI" class="btn btn-orange btn-sm"><span>Копировать строку</span></button>
                           </div>
                           <code id="awgGeneratedCommand" class="generated-cmd">interface Wireguard0 wireguard asc ...</code>
                         </div>
                       </div>
-
-                      <div class="shot">
-                        <img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (9).png" alt="Параметры Jc, Jmin, Jmax, S1, S2, H1-H4 в файле .conf" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Вставьте готовую команду <code class="icode">interface Wireguard…</code> в командную строку роутера и проверьте ответ системы.
-                    </p>
+                    <p class="body-text max-w-4xl">Вставьте готовую команду <code class="icode">interface Wireguard…</code> в командную строку роутера и проверьте ответ системы.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (10).png" alt="Ввод команды interface wireguard asc в CLI" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (11).png" alt="Ответ CLI после применения параметров AmneziaWG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Зафиксируйте изменения в энергонезависимой памяти командой <code class="icode">system configuration save</code> — без сохранения после перезагрузки роутера настройки сбросятся.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Зафиксируйте изменения в энергонезависимой памяти командой <code class="icode">system configuration save</code> — без сохранения после перезагрузки роутера настройки сбросятся.</p>
+                    <div class="shot max-w-3xl"><img src="0001 (12).png" alt="Сохранение конфигурации командой system configuration save" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Включите подключение WireGuard в веб-интерфейсе роутера.
-                    </p>
+                    <p class="body-text max-w-4xl">Включите подключение WireGuard в веб-интерфейсе роутера.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (14).png" alt="Активное состояние подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (13).png" alt="Переключатель включения подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (14).png" alt="Активное состояние подключения WireGuard" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Создайте политику доступа и добавьте в неё созданное подключение WireGuard.
-                    </p>
+                    <p class="body-text max-w-4xl">Создайте политику доступа и добавьте в неё созданное подключение WireGuard.</p>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div class="shot">
-                        <img src="0001 (15).png" alt="Создание политики доступа в Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (17).png" alt="Сохранение политики доступа для VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (15).png" alt="Создание политики доступа в Keenetic" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (16).png" alt="Добавление подключения WireGuard в политику доступа" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (17).png" alt="Сохранение политики доступа для VPN" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="font-bold text-base pt-2">Создаём отдельный сегмент и сеть Wi-Fi для VPN</div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Перейдите в <strong>«Мои сети и Wi-Fi» > «Домашняя сеть»</strong> и добавьте новый сегмент.
-                    </p>
+                    <p class="body-text max-w-4xl">Перейдите в <strong>«Мои сети и Wi-Fi» > «Домашняя сеть»</strong> и добавьте новый сегмент.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (19).png" alt="Добавление нового сегмента сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (18).png" alt="Раздел Мои сети и Wi-Fi — Домашняя сеть" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (19).png" alt="Добавление нового сегмента сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Укажите имя сегмента, SSID, тип защиты и пароль Wi-Fi. На старом скриншоте для 5 ГГц выбрано «Без защиты»; в своей сети задайте защиту и пароль для обоих диапазонов (скриншот оставлен без изменений).
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Укажите имя сегмента, SSID, тип защиты и пароль Wi-Fi. На старом скриншоте для 5 ГГц выбрано «Без защиты»; в своей сети задайте защиту и пароль для обоих диапазонов (скриншот оставлен без изменений).</p>
+                    <div class="shot max-w-3xl"><img src="0001 (20).png" alt="Настройка имени сегмента, SSID, защиты и пароля Wi-Fi" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Включите диапазон 5 ГГц, если роутер его поддерживает. Для одинакового SSID в 2,4 и 5 ГГц задайте одинаковые защиту и пароль, проверьте <strong>«Использовать NAT»</strong>, выберите созданную политику доступа WG и нажмите <strong>«Сохранить»</strong>.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Включите диапазон 5 ГГц, если роутер его поддерживает. Для одинакового SSID в 2,4 и 5 ГГц задайте одинаковые защиту и пароль, проверьте <strong>«Использовать NAT»</strong>, выберите созданную политику доступа WG и нажмите <strong>«Сохранить»</strong>.</p>
+                    <div class="shot max-w-3xl"><img src="0001 (21).png" alt="Настройка 2.4 и 5 ГГц, NAT и политики доступа WG" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      При работе в Mesh-системе включите бесшовный роуминг и задайте свои ID домена мобильности и ключ — у всех узлов одного домена роуминга они должны совпадать. Затем сохраните настройки.
-                    </p>
+                    <p class="body-text max-w-4xl">При работе в Mesh-системе включите бесшовный роуминг и задайте свои ID домена мобильности и ключ — у всех узлов одного домена роуминга они должны совпадать. Затем сохраните настройки.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (22).png" alt="Настройка бесшовного роуминга в Mesh-сети" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (23).png" alt="Параметры домена мобильности и ключа Mesh-роуминга" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Если клиент оставался индивидуально привязан к прежней политике, удалите его регистрацию и отключите автоматическую регистрацию, как на скринншотах — иначе устройство подключится к VPN Wi-Fi, но продолжит работать по старой политике доступа.
-                    </p>
+                    <p class="body-text max-w-4xl">Если клиент оставался индивидуально привязан к прежней политике, удалите его регистрацию и отключите автоматическую регистрацию, как на скринншотах — иначе устройство подключится к VPN Wi-Fi, но продолжит работать по старой политике доступа.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="0001 (24).png" alt="Удаление регистрации клиента со старой привязкой" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="0001 (25).png" alt="Отключение автоматической регистрации клиента" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
-                  <p class="body-text max-w-4xl">
-                    Подключите устройство к сети Wi-Fi для VPN и проверьте внешний IP на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="inline-link">2ip.ru</a> — должен отображаться IP вашего VPS (на исходном скриншоте показан прежний сервер Aeza, у вас будут адрес и хостер вашего VPS).
-                  </p>
+                  <p class="body-text max-w-4xl">Подключите устройство к сети Wi-Fi для VPN и проверьте внешний IP на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="inline-link">2ip.ru</a> — должен отображаться IP вашего VPS (на исходном скриншоте показан прежний сервер Aeza, у вас будут адрес и хостер вашего VPS).</p>
                 </div>
               </details>
 
-              <!-- 3.3 -->
               <details id="router-pane-3.3" data-router-pane="3.3" class="pane">
                 <summary class="pane-summary">
-                  <div class="flex items-center gap-3.5">
-                    <span class="pane-num">3.3</span>
-                    <span class="pane-title">Настраиваем маршрутизацию на роутере Keenetic</span>
-                  </div>
-                  <span class="pane-toggle">
-                    <span class="pane-toggle-label">Нажмите для разворота</span>
-                    <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i>
-                  </span>
+                  <div class="flex items-center gap-3.5"><span class="pane-num">3.3</span><span class="pane-title">Настраиваем маршрутизацию на роутере Keenetic</span></div>
+                  <span class="pane-toggle"><span class="pane-toggle-label">Нажмите для разворота</span><i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i></span>
                 </summary>
-
                 <div class="pane-body">
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Возвращаемся в веб-интерфейс роутера. До настройки маршрутов отключим IPv6: в боковом меню откройте <strong>«Кабель Ethernet»</strong>, в параметрах активного подключения к интернету выберите для <strong>IPv6</strong> значение <strong>«Не используется»</strong> и сохраните изменения.
-                    </p>
+                    <p class="body-text max-w-4xl">Возвращаемся в веб-интерфейс роутера. До настройки маршрутов отключим IPv6: в боковом меню откройте <strong>«Кабель Ethernet»</strong>, в параметрах активного подключения к интернету выберите для <strong>IPv6</strong> значение <strong>«Не используется»</strong> и сохраните изменения.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="00001.webp" alt="Раздел Кабель Ethernet в панели управления роутером" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="00002.webp" alt="Отключение IPv6 в настройках подключения" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="00001.webp" alt="Раздел Кабель Ethernet в панели управления роутером" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="00002.webp" alt="Отключение IPv6 в настройках подключения" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
-                    <p class="body-text max-w-4xl">
-                      <strong>Зачем это нужно?</strong> Сама доменная маршрутизация не требует отключать IPv6, но если провайдер работает по IPv6, а VPN-туннель его не поддерживает, часть трафика может пойти мимо туннеля. Отключение IPv6 убирает этот риск.
-                    </p>
+                    <p class="body-text max-w-4xl"><strong>Зачем это нужно?</strong> Сама доменная маршрутизация не требует отключать IPv6, но если провайдер работает по IPv6, а VPN-туннель его не поддерживает, часть трафика может пойти мимо туннеля. Отключение IPv6 убирает этот риск.</p>
                   </div>
-
                   <div class="space-y-3">
                     <div class="font-bold text-base">Назначаем VPN основным подключением</div>
-                    <p class="body-text max-w-4xl">
-                      Откройте <strong>«Приоритеты подключений»</strong> и в <strong>«Политике по умолчанию»</strong> поднимите интерфейс Amnezia выше основного подключения к провайдеру — тогда по умолчанию весь трафик пойдёт через VPN.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="00003.webp" alt="Приоритет подключения Amnezia выше провайдера в Политике по умолчанию" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Откройте <strong>«Приоритеты подключений»</strong> и в <strong>«Политике по умолчанию»</strong> поднимите интерфейс Amnezia выше основного подключения к провайдеру — тогда по умолчанию весь трафик пойдёт через VPN.</p>
+                    <div class="shot max-w-3xl"><img src="00003.webp" alt="Приоритет подключения Amnezia выше провайдера в Политике по умолчанию" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      На вкладке <strong>«Применение политик»</strong> убедитесь, что нужные устройства и сегменты сети закреплены за <strong>«Политикой по умолчанию»</strong>.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="00004.webp" alt="Проверка устройств и сегментов во вкладке Применение политик" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">На вкладке <strong>«Применение политик»</strong> убедитесь, что нужные устройства и сегменты сети закреплены за <strong>«Политикой по умолчанию»</strong>.</p>
+                    <div class="shot max-w-3xl"><img src="00004.webp" alt="Проверка устройств и сегментов во вкладке Применение политик" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
                     <div class="font-bold text-base">Добавляем маршруты DNS для исключений</div>
-                    <p class="body-text max-w-4xl">
-                      Перейдите в раздел <strong>«Маршрутизация»</strong> и откройте вкладку <strong>«Маршруты DNS»</strong>.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="00005.webp" alt="Вкладка Маршруты DNS в разделе Маршрутизация" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Перейдите в раздел <strong>«Маршрутизация»</strong> и откройте вкладку <strong>«Маршруты DNS»</strong>.</p>
+                    <div class="shot max-w-3xl"><img src="00005.webp" alt="Вкладка Маршруты DNS в разделе Маршрутизация" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      В блоке <strong>«Списки доменных имён»</strong> нажмите <strong>«Добавить»</strong>, введите название (например, «Российские сайты 1»), вставьте первый скопированный из генератора список (или содержимое скачанного текстового файла) и нажмите <strong>«Сохранить»</strong>.
-                    </p>
+                    <p class="body-text max-w-4xl">В блоке <strong>«Списки доменных имён»</strong> нажмите <strong>«Добавить»</strong>, введите название (например, «Российские сайты 1»), вставьте первый скопированный из генератора список (или содержимое скачанного текстового файла) и нажмите <strong>«Сохранить»</strong>.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="00006.webp" alt="Добавление списка доменных имён в Маршрутах DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="00007.webp" alt="Заполнение и сохранение списка доменов" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="00006.webp" alt="Добавление списка доменных имён в Маршрутах DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="00007.webp" alt="Заполнение и сохранение списка доменов" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Далее в блоке <strong>«Правила маршрутизации»</strong> нажмите <strong>«Добавить»</strong>, выберите созданный список доменов, а в поле <strong>«Интерфейс»</strong> укажите подключение к провайдеру (не Amnezia) — тогда сайты из списка будут открываться напрямую.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="00008.webp" alt="Выбор списка доменов и интерфейса провайдера в правиле маршрутизации" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Далее в блоке <strong>«Правила маршрутизации»</strong> нажмите <strong>«Добавить»</strong>, выберите созданный список доменов, а в поле <strong>«Интерфейс»</strong> укажите подключение к провайдеру (не Amnezia) — тогда сайты из списка будут открываться напрямую.</p>
+                    <div class="shot max-w-3xl"><img src="00008.webp" alt="Выбор списка доменов и интерфейса провайдера в правиле маршрутизации" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      <strong>Интерфейс для исключений — подключение провайдера.</strong> Для каждого списка требуется отдельный маршрут DNS через провайдера. Включите <strong>«Добавлять автоматически»</strong>, сохраните правило и проверьте, что оно активно. Повторите эти шаги для остальных списков: под каждый создайте свой список доменных имён и правило через подключение провайдера (в примере добавляются все семь списков).
-                    </p>
+                    <p class="body-text max-w-4xl"><strong>Интерфейс для исключений — подключение провайдера.</strong> Для каждого списка требуется отдельный маршрут DNS через провайдера. Включите <strong>«Добавлять автоматически»</strong>, сохраните правило и проверьте, что оно активно. Повторите эти шаги для остальных списков: под каждый создайте свой список доменных имён и правило через подключение провайдера (в примере добавляются все семь списков).</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div class="shot">
-                        <img src="00009.webp" alt="Опция Добавлять автоматически в правиле маршрутизации DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
-                      <div class="shot">
-                        <img src="000010.webp" alt="Включённое правило маршрутизации DNS в списке" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                      </div>
+                      <div class="shot"><img src="00009.webp" alt="Опция Добавлять автоматически в правиле маршрутизации DNS" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
+                      <div class="shot"><img src="000010.webp" alt="Включённое правило маршрутизации DNS в списке" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                     </div>
                   </div>
-
                   <div class="font-bold text-base pt-2">Пускаем одно устройство напрямую</div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Если нужно пустить через провайдера весь трафик отдельного устройства (например, домашнего мини-ПК для торрентов, которому VPN не нужен), вынесите его в отдельную политику. В разделе <strong>«Приоритеты подключений»</strong> нажмите <strong>«Добавить политику»</strong>, задайте название «Только провайдер» и нажмите <strong>«Сохранить»</strong>.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="000011.webp" alt="Создание политики Только провайдер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Если нужно пустить через провайдера весь трафик отдельного устройства (например, домашнего мини-ПК для торрентов, которому VPN не нужен), вынесите его в отдельную политику. В разделе <strong>«Приоритеты подключений»</strong> нажмите <strong>«Добавить политику»</strong>, задайте название «Только провайдер» и нажмите <strong>«Сохранить»</strong>.</p>
+                    <div class="shot max-w-3xl"><img src="000011.webp" alt="Создание политики Только провайдер" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Откройте созданную политику, оставьте галочку только напротив подключения к провайдеру (например, Ethernet) и снова нажмите <strong>«Сохранить»</strong>.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="000012.webp" alt="Выбор только подключения провайдера в политике" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Откройте созданную политику, оставьте галочку только напротив подключения к провайдеру (например, Ethernet) и снова нажмите <strong>«Сохранить»</strong>.</p>
+                    <div class="shot max-w-3xl"><img src="000012.webp" alt="Выбор только подключения провайдера в политике" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-3">
-                    <p class="body-text max-w-4xl">
-                      Перейдите на вкладку <strong>«Применение политик»</strong>, найдите нужное устройство и назначьте ему политику <strong>«Только провайдер»</strong> — после этого весь его трафик (включая торренты и остальные программы) пойдёт напрямую через провайдера.
-                    </p>
-                    <div class="shot max-w-3xl">
-                      <img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" />
-                    </div>
+                    <p class="body-text max-w-4xl">Перейдите на вкладку <strong>«Применение политик»</strong>, найдите нужное устройство и назначьте ему политику <strong>«Только провайдер»</strong> — после этого весь его трафик (включая торренты и остальные программы) пойдёт напрямую через провайдера.</p>
+                    <div class="shot max-w-3xl"><img src="000015.webp" data-fallback-src="000013.webp" alt="Назначение политики Только провайдер нужному устройству" width="800" height="450" loading="lazy" decoding="async" onclick="openLightbox(this.src, this.alt)" /></div>
                   </div>
-
                   <div class="space-y-2 pt-2 max-w-4xl">
                     <div class="font-bold text-base">Проверка DNS на устройствах и на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="inline-link">2IP</a></div>
-                    <p class="body-text">
-                      Чтобы доменные правила срабатывали, DNS-запросы устройств должны идти через роутер, а не в обход него:
-                    </p>
+                    <p class="body-text">Чтобы доменные правила срабатывали, DNS-запросы устройств должны идти через роутер, а не в обход него:</p>
                     <ul class="list-body">
                       <li><strong>Android:</strong> отключите «Частный» или «Персональный DNS» в настройках.</li>
                       <li><strong>iPhone и iPad:</strong> в настройках Wi-Fi откройте информацию о сети и переключите «Настройка DNS» в режим «Автоматически».</li>
                       <li><strong>Windows:</strong> в свойствах сетевого подключения и параметрах IPv4 включите автоматическое получение DNS.</li>
                       <li><strong>macOS:</strong> в «Системные настройки» > «Сеть» > ваше подключение > «Подробнее» > «DNS» удалите вручную прописанные серверы.</li>
                     </ul>
-                    <p class="body-text">
-                      Дополнительно выключите защищённый DNS в браузере и убедитесь, что сторонние DNS-утилиты, профили или «Частный узел iCloud» не обходят роутер. Затем переподключитесь к Wi-Fi / сети, перезапустите браузер или приложение и проверьте на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="inline-link">2IP</a>, что зарубежный IP идёт через VPN, а российские сайты открываются напрямую.
-                    </p>
+                    <p class="body-text">Дополнительно выключите защищённый DNS в браузере и убедитесь, что сторонние DNS-утилиты, профили или «Частный узел iCloud» не обходят роутер. Затем переподключитесь к Wi-Fi / сети, перезапустите браузер или приложение и проверьте на <a href="https://2ip.ru/" target="_blank" rel="noopener noreferrer" class="inline-link">2IP</a>, что зарубежный IP идёт через VPN, а российские сайты открываются напрямую.</p>
                   </div>
                 </div>
               </details>
             </div>
 
-            <!-- ВЫДЕЛЕНИЕ: ЧАСТЫЕ ОШИБКИ В РАЗДЕЛЕ 3 -->
             <div class="note p-4 sm:p-5 space-y-2.5" style="border-width:2px; border-color: rgba(255,107,43,.55);">
-              <div class="flex items-center gap-2 font-bold text-sm text-orange-400">
-                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-                <span>Частые ошибки</span>
-              </div>
+              <div class="flex items-center gap-2 font-bold text-sm text-orange-400"><i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i><span>Частые ошибки</span></div>
               <ul class="list-body text-xs sm:text-sm">
                 <li><strong>Банк или российский сайт открывается через VPN.</strong> Проверьте, есть ли нужный сервис в выбранных исключениях. У списка с его доменами должен быть включён маршрут DNS через провайдера.</li>
                 <li><strong>Маршруты DNS не срабатывают на одном устройстве.</strong> Проверьте настройки DNS на устройстве и в браузере.</li>
@@ -1991,129 +1140,70 @@ system configuration save</pre>
             <div class="grid grid-cols-1 gap-4">
               <div class="note p-4 flex items-start gap-3">
                 <i data-lucide="alert-triangle" class="w-5 h-5 text-[#ff8242] shrink-0 mt-0.5"></i>
-                <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  <strong>Лимит 300 строк:</strong> Если в списке РУ больше 300 доменов, используйте готовые чанки из генератора ниже, чтобы каждый список корректно применился в роутере.
-                </div>
+                <div class="text-xs sm:text-sm text-slate-200 leading-relaxed"><strong>Лимит 300 строк:</strong> Если в списке РУ больше 300 доменов, используйте готовые чанки из генератора ниже, чтобы каждый список корректно применился в роутере.</div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- 4. ГЕНЕРАТОР МАРШРУТОВ KEENROUTE -->
         <section id="generator" class="scroll-mt-24 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div class="section-eyebrow">Этап 04 • Лимит 300 записей на список</div>
               <h2 class="section-title">4. Генератор списков доменов KeenRoute</h2>
-              <p class="section-sub">
-                Встроенные списки доменных имён в KeeneticOS не обновляются автоматически из внешних источников и вмещают до 300 строк на список. Генератор очищает домены, подтягивает актуальные маршруты из источников и автоматически разбивает списки на файлы по 300 строк.
-              </p>
+              <p class="section-sub">Встроенные списки доменных имён в KeeneticOS не обновляются автоматически из внешних источников и вмещают до 300 строк на список. Генератор очищает домены, подтягивает актуальные маршруты из источников и автоматически разбивает списки на файлы по 300 строк.</p>
             </div>
           </div>
 
           <div class="dash-card p-6 sm:p-8 space-y-5">
-            <!-- Источники маршрутов -->
             <div class="tile p-4 space-y-2.5">
-              <div class="text-xs font-bold text-sky-400">
-                Источники маршрутов для генерации списков
-              </div>
+              <div class="text-xs font-bold text-sky-400">Источники маршрутов для генерации списков</div>
               <p class="muted-text">Вы можете самостоятельно собрать нужные маршруты на этих ресурсах.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                <a href="https://github.com/hxehex/russia-mobile-internet-whitelist" target="_blank" rel="noopener noreferrer" class="source-link">
-                  <span>hxehex/russia-mobile-internet-whitelist</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
-                </a>
-                <a href="https://github.com/v2fly/domain-list-community" target="_blank" rel="noopener noreferrer" class="source-link">
-                  <span>v2fly/domain-list-community</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
-                </a>
-                <a href="https://github.com/rekryt/iplist" target="_blank" rel="noopener noreferrer" class="source-link">
-                  <span>rekryt/iplist</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
-                </a>
-                <a href="https://github.com/runetfreedom/russia-v2ray-rules-dat" target="_blank" rel="noopener noreferrer" class="source-link">
-                  <span>runetfreedom/russia-v2ray-rules-dat</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
-                </a>
+                <a href="https://github.com/hxehex/russia-mobile-internet-whitelist" target="_blank" rel="noopener noreferrer" class="source-link"><span>hxehex/russia-mobile-internet-whitelist</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i></a>
+                <a href="https://github.com/v2fly/domain-list-community" target="_blank" rel="noopener noreferrer" class="source-link"><span>v2fly/domain-list-community</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i></a>
+                <a href="https://github.com/rekryt/iplist" target="_blank" rel="noopener noreferrer" class="source-link"><span>rekryt/iplist</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i></a>
+                <a href="https://github.com/runetfreedom/russia-v2ray-rules-dat" target="_blank" rel="noopener noreferrer" class="source-link"><span>runetfreedom/russia-v2ray-rules-dat</span><i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i></a>
               </div>
             </div>
 
-            <!-- Пресеты как Quick Actions -->
             <div class="tile p-4 space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Пресеты и режимы</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <button type="button" id="loadExtendedPresetBtn" class="quick-action-card">
-                  <span class="quick-action-icon" style="background: rgba(255,107,43,0.2); color: #ff8e57;"><i data-lucide="list-plus" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold">Расширенный список РФ (Direct)</span>
-                </button>
-                <button type="button" id="loadCompactPresetBtn" class="quick-action-card">
-                  <span class="quick-action-icon"><i data-lucide="list" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold">Базовый список РФ (20 доменов)</span>
-                </button>
-                <button type="button" id="loadVpnPresetBtn" class="quick-action-card">
-                  <span class="quick-action-icon" style="background: rgba(45,212,191,0.18); color: #2dd4bf;"><i data-lucide="globe" class="w-5 h-5"></i></span>
-                  <span class="text-xs font-bold">Список доменов для VPN</span>
-                </button>
+                <button type="button" id="loadExtendedPresetBtn" class="quick-action-card"><span class="quick-action-icon" style="background: rgba(255,107,43,0.2); color: #ff8e57;"><i data-lucide="list-plus" class="w-5 h-5"></i></span><span class="text-xs font-bold">Расширенный список РФ (Direct)</span></button>
+                <button type="button" id="loadCompactPresetBtn" class="quick-action-card"><span class="quick-action-icon"><i data-lucide="list" class="w-5 h-5"></i></span><span class="text-xs font-bold">Базовый список РФ (20 доменов)</span></button>
+                <button type="button" id="loadVpnPresetBtn" class="quick-action-card"><span class="quick-action-icon" style="background: rgba(45,212,191,0.18); color: #2dd4bf;"><i data-lucide="globe" class="w-5 h-5"></i></span><span class="text-xs font-bold">Список доменов для VPN</span></button>
               </div>
-
               <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-sky-400/10">
-                <label class="ctrl-label">
-                  Цель автообновления:
+                <label class="ctrl-label">Цель автообновления:
                   <select id="autoUpdateTarget" class="select input-sm">
                     <option value="ru">РУ (Direct)</option>
                     <option value="vpn">VPN (AmneziaWG)</option>
                   </select>
                 </label>
-
-                <label class="ctrl-label" title="Максимум доменов с одного источника. Пусто — лимиты из DOMAIN_SOURCES (обычно 3000 для РУ и 2000 для VPN).">
-                  Лимит с источника РУ:
-                  <input id="limitRu" type="number" min="1" max="50000" placeholder="3000" class="input input-sm font-mono" style="width:84px;" />
+                <label class="ctrl-label" title="Максимум доменов с одного источника. Пусто — лимиты из DOMAIN_SOURCES (обычно 5000 для РУ и VPN).">Лимит с источника РУ:
+                  <input id="limitRu" type="number" min="1" max="50000" placeholder="5000" class="input input-sm font-mono" style="width:84px;" />
                 </label>
-                <label class="ctrl-label" title="Максимум доменов с одного источника. Пусто — лимиты из DOMAIN_SOURCES (обычно 3000 для РУ и 2000 для VPN).">
-                  VPN:
-                  <input id="limitVpn" type="number" min="1" max="50000" placeholder="2000" class="input input-sm font-mono" style="width:84px;" />
+                <label class="ctrl-label" title="Максимум доменов с одного источника. Пусто — лимиты из DOMAIN_SOURCES (обычно 5000 для РУ и VPN).">VPN:
+                  <input id="limitVpn" type="number" min="1" max="50000" placeholder="5000" class="input input-sm font-mono" style="width:84px;" />
                 </label>
-
-                <label class="check-label">
-                  <input id="autoUpdateToggle" type="checkbox" />
-                  <span>Автообновление раз в 24 ч</span>
-                </label>
+                <label class="check-label"><input id="autoUpdateToggle" type="checkbox" /><span>Автообновление раз в 24 ч</span></label>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-              <button type="button" id="autoUpdateRuBtn" class="btn btn-orange btn-sm">
-                <i data-lucide="cloud-download" class="w-4 h-4"></i>
-                Автообновить РУ
-              </button>
-              <button type="button" id="autoUpdateVpnBtn" class="btn btn-blue btn-sm">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                Автообновить VPN
-              </button>
-              <button type="button" id="updateListsBtn" class="btn btn-soft btn-sm">
-                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                Обновить списки
-              </button>
-              <button type="button" id="dedupeBtn" class="btn btn-soft btn-sm">
-                Очистить дубли
-              </button>
-              <button type="button" id="downloadAllBtn" class="btn btn-soft btn-sm">
-                <i data-lucide="download" class="w-4 h-4"></i>
-                Скачать все файлы
-              </button>
-
-              <label class="ctrl-label">
-                Имя файла:
+              <button type="button" id="autoUpdateRuBtn" class="btn btn-orange btn-sm"><i data-lucide="cloud-download" class="w-4 h-4"></i>Автообновить РУ</button>
+              <button type="button" id="autoUpdateVpnBtn" class="btn btn-blue btn-sm"><i data-lucide="shield-check" class="w-4 h-4"></i>Автообновить VPN</button>
+              <button type="button" id="updateListsBtn" class="btn btn-soft btn-sm"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Обновить списки</button>
+              <button type="button" id="dedupeBtn" class="btn btn-soft btn-sm">Очистить дубли</button>
+              <button type="button" id="downloadAllBtn" class="btn btn-soft btn-sm"><i data-lucide="download" class="w-4 h-4"></i>Скачать все файлы</button>
+              <label class="ctrl-label">Имя файла:
                 <input id="filePrefix" type="text" value="ru_domains" class="input input-sm font-mono" style="width:140px;" />
               </label>
-
-              <label class="ctrl-label">
-                Строк в файле (макс. 300):
+              <label class="ctrl-label">Строк в файле (макс. 300):
                 <input id="chunkLimit" type="number" min="1" max="300" value="300" class="input input-sm font-mono" style="width:84px;" />
               </label>
-
-              <label class="ctrl-label">
-                Формат:
+              <label class="ctrl-label">Формат:
                 <select id="exportFormat" class="select input-sm">
                   <option value="txt">.TXT</option>
                   <option value="lst">.LST</option>
@@ -2124,9 +1214,7 @@ system configuration save</pre>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="splitStatus" class="status-chip">
-                Готово
-              </span>
+              <span id="splitStatus" class="status-chip">Готово</span>
               <span id="lastSyncInfo" class="muted-text"></span>
             </div>
 
@@ -2136,37 +1224,24 @@ system configuration save</pre>
           </div>
         </section>
 
-        <!-- 5. ОШИБКИ И РЕШЕНИЯ -->
         <section id="errors" class="scroll-mt-24 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div class="section-eyebrow">Этап 05 • Справочник устранения неполадок</div>
               <h2 class="section-title">5. Ошибки и решения</h2>
-              <p class="section-sub">
-                Что ломается при настройке VPN и маршрутизации на роутере и как это исправить. Введите запрос: «пир не зелёный», «ошибка 203», «IPv6» — хватит пары букв.
-              </p>
+              <p class="section-sub">Что ломается при настройке VPN и маршрутизации на роутере и как это исправить. Введите запрос: «пир не зелёный», «ошибка 203», «IPv6» — хватит пары букв.</p>
             </div>
           </div>
-
           <details id="errors-pane" class="pane">
             <summary class="pane-summary">
-              <div class="flex items-center gap-3.5">
-                <span class="pane-num">5</span>
-                <span class="pane-title">Ошибки и решения</span>
-              </div>
-              <span class="pane-toggle">
-                <span class="pane-toggle-label">Нажмите для разворота</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i>
-              </span>
+              <div class="flex items-center gap-3.5"><span class="pane-num">5</span><span class="pane-title">Ошибки и решения</span></div>
+              <span class="pane-toggle"><span class="pane-toggle-label">Нажмите для разворота</span><i data-lucide="chevron-down" class="w-4 h-4 pane-chevron"></i></span>
             </summary>
-
             <div class="pane-body">
               <div class="space-y-3">
-                <div class="relative">
-                  <i data-lucide="search" class="w-4 h-4 search-ico"></i>
+                <div class="relative"><i data-lucide="search" class="w-4 h-4 search-ico"></i>
                   <input id="errorSearchInput" type="text" placeholder="Поиск по ошибкам: пир, 203, IPv6, MTU, 5.2, .рф..." class="input search-input w-full" />
                 </div>
-
                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
                   <span class="muted-text mr-1">Часто ищут:</span>
                   <button type="button" data-error-query="пир" class="tag-btn error-quick-tag">пир не зелёный</button>
@@ -2176,7 +1251,6 @@ system configuration save</pre>
                   <button type="button" data-error-query="MTU" class="tag-btn error-quick-tag">MTU</button>
                   <button type="button" data-error-query="5.2" class="tag-btn error-quick-tag">KeeneticOS 5.2</button>
                 </div>
-
                 <div id="errorCategoryFilters" class="flex flex-wrap items-center gap-2 pt-1">
                   <button type="button" data-category="all" class="btn btn-soft btn-sm error-cat-btn active">Все</button>
                   <button type="button" data-category="Обновление" class="btn btn-soft btn-sm error-cat-btn">Обновление</button>
@@ -2187,31 +1261,19 @@ system configuration save</pre>
                   <button type="button" data-category="Генератор" class="btn btn-soft btn-sm error-cat-btn">Генератор</button>
                 </div>
               </div>
-
               <div id="errorsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
           </details>
         </section>
 
-        <!-- ПОДДЕРЖАТЬ АВТОРА -->
         <section id="support-author" class="scroll-mt-24">
           <div class="dash-card support-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
-              <div class="support-badge">
-                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
-                Поддержать автора
-              </div>
+              <div class="support-badge"><i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>Поддержать автора</div>
               <h2 class="text-xl sm:text-2xl font-bold">Развитие проекта KeenRoute</h2>
-              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Если инструкция оказалась полезной, вы можете поддержать развитие проекта. Это помогает оплачивать серверы, тестовые сервисы и выпускать новые материалы.
-              </p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Если инструкция оказалась полезной, вы можете поддержать развитие проекта. Это помогает оплачивать серверы, тестовые сервисы и выпускать новые материалы.</p>
             </div>
-
-            <a href="https://www.donationalerts.com/r/de8989" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm shrink-0">
-              <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
-              <span>Поддержать автора</span>
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-            </a>
+            <a href="https://www.donationalerts.com/r/de8989" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm shrink-0"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><span>Поддержать автора</span><i data-lucide="external-link" class="w-4 h-4"></i></a>
           </div>
         </section>
       </main>
@@ -2287,128 +1349,107 @@ system configuration save</pre>
       "avito.ru", "gosuslugi.ru", "nalog.gov.ru", "2ip.ru", "rutube.ru", "kinopoisk.ru"
     ];
 
-    /* ============================================================
-       РАСШИРЕННЫЙ СПИСОК ДОМЕНОВ ДЛЯ VPN-СЕГМЕНТА
-       ============================================================ */
     const VPN_DOMAINS = [
-      // Google / YouTube
       "google.com","www.google.com","youtube.com","m.youtube.com","youtu.be","googlevideo.com",
       "ytimg.com","ggpht.com","googleapis.com","gstatic.com","googleusercontent.com","gmail.com",
       "google.co","google.ru","google.de","google.fr","google.it","google.es","google.nl",
       "youtubei.googleapis.com","youtube-nocookie.com","yt3.ggpht.com","i.ytimg.com",
       "s.ytimg.com","redirector.googlevideo.com","rr1---sn.googlevideo.com","googlesyndication.com",
       "googleadservices.com","doubleclick.net","gstatic.cn","google-analytics.com","googletagmanager.com",
-      // Telegram
       "telegram.org","t.me","telegram.me","tdesktop.com","telesco.pe","telegram-cdn.org",
       "cdn-telegram.org","core.telegram.org","web.telegram.org","api.telegram.org",
-      // Discord
       "discord.com","discord.gg","discordapp.com","discordapp.net","discord.media",
       "discordstatus.com","discordpartygames.com","discord-activities.com",
-      // Meta (Instagram / Facebook / WhatsApp)
       "instagram.com","cdninstagram.com","facebook.com","fbcdn.net","fb.com","messenger.com",
       "whatsapp.com","whatsapp.net","wa.me","m.me","fb.me","facebook.net","fbsbx.com",
       "instagramstatic-a.akamaihd.net","scontent.xx.fbcdn.net","video.xx.fbcdn.net","threads.net",
       "fb.gg","oculus.com","meta.com",
-      // Twitter / X
       "twitter.com","x.com","twimg.com","t.co","abs.twimg.com","pbs.twimg.com","video.twimg.com",
       "api.twitter.com","mobile.twitter.com","twitter.co","twitpic.com","x.ai",
-      // OpenAI / AI-сервисы
       "openai.com","chatgpt.com","anthropic.com","claude.ai","perplexity.ai","poe.com",
       "midjourney.com","character.ai","huggingface.co","replicate.com","together.xyz","gemini.google.com",
       "aistudio.google.com","copilot.microsoft.com","deepmind.com",
-      // Стриминг / медиа
       "netflix.com","nflxvideo.net","nflximg.net","nflxso.net","netflix.net",
       "spotify.com","spotifycdn.com","scdn.co","spotify.link","spoti.fi",
       "twitch.tv","twitchcdn.net","jtvnw.net","ttvnw.net","clips.twitch.tv",
       "disneyplus.com","disney-plus.net","dssott.com","hulu.com","hbomax.com","max.com",
       "primevideo.com","amazonvideo.com","aiv-cdn.net","aiv-delivery.net","vhx.tv","vimeo.com",
       "soundcloud.com","deezer.com","tidal.com","dailymotion.com",
-      // GitHub / разработка
       "github.com","githubusercontent.com","githubassets.com","github.io","gitlab.com",
       "bitbucket.org","raw.githubusercontent.com","gist.github.com","api.github.com",
       "codeload.github.com","objects.githubusercontent.com","github.dev","github.blog",
       "git-scm.com","sourceforge.net",
-      // Cloudflare / инфраструктура / хостинги
       "cloudflare.com","cloudflare-dns.com","workers.dev","pages.dev","vercel.com",
       "vercel.app","netlify.com","netlify.app","heroku.com","herokuapp.com","digitalocean.com",
       "linode.com","vultr.com","fly.io","render.com","railway.app","deno.dev","bun.sh",
-      // Amazon / Azure / Apple / Microsoft
       "amazon.com","amazonaws.com","awsstatic.com","cloudfront.net","azure.com",
       "microsoft.com","live.com","office.com","outlook.com","apple.com","icloud.com",
       "mzstatic.com","apple-dns.net","akamaihd.net","akamaized.net","office365.com",
-      // Proton / приватность / VPN-сервисы
       "proton.me","protonmail.com","protonvpn.com","duckduckgo.com","signal.org",
       "whonix.org","torproject.org","torproject.net","windscribe.com","mullvad.net",
       "nordvpn.com","expressvpn.com","surfshark.com","privacytools.io","privacyguides.org",
-      // Wikipedia / Wikimedia
       "wikipedia.org","wikimedia.org","wiktionary.org","wikinews.org","wikisource.org",
       "wikibooks.org","wikiquote.org","wikiversity.org","wikivoyage.org","mediawiki.org",
-      // Архивы
       "archive.org","web.archive.org","archive.ph","archive.is","archive.today",
-      // Инструменты / SaaS
       "notion.so","figma.com","canva.com","slack.com","zoom.us","dropbox.com","mega.nz",
       "nextcloud.com","owncloud.com","trello.com","asana.com","monday.com","airtable.com",
       "miro.com","loom.com","calendly.com","typeform.com","zapier.com","make.com",
-      // Docker / пакетные реестры
       "docker.com","hub.docker.com","docker.io","npmjs.com","pypi.org","crates.io",
       "golang.org","rust-lang.org","rubygems.org","packagist.org","nuget.org","repo.anaconda.com",
       "apt.llvm.org","brew.sh",
-      // StackOverflow / Q&A
       "stackoverflow.com","stackexchange.com","serverfault.com","superuser.com",
       "askubuntu.com","mathoverflow.net","stackapps.com",
-      // Новости / медиа
       "bbc.com","bbc.co.uk","cnn.com","nytimes.com","theguardian.com","reuters.com",
       "bloomberg.com","wsj.com","ft.com","economist.com","washingtonpost.com","apnews.com",
       "aljazeera.com","dw.com","france24.com","nhk.or.jp","timesofindia.indiatimes.com",
-      // Патреон / донаты
       "patreon.com","buymeacoffee.com","ko-fi.com","liberapay.com","opencollective.com",
       "substack.com","medium.com","ghost.org",
-      // Тесты / сетевые утилиты
       "speedtest.net","fast.com","ipleak.net","dnsleaktest.com","browserleaks.com",
       "whatismyipaddress.com","ipinfo.io","ifconfig.me","ip.sb","dnschecker.org",
-      // Хранилища / файлы
       "dropboxusercontent.com","box.com","pcloud.com","icedrive.net",
-      // Игровые платформы
       "steampowered.com","steamstatic.com","steamcommunity.com","epicgames.com","ea.com",
       "origin.com","ubisoft.com","battle.net","blizzard.com","riotgames.com","playstation.com",
       "xbox.com","nintendo.com",
-      // Мессенджеры
       "viber.com","line.me","signal.me","skype.com","wire.com","element.io","matrix.org",
-      // Поиск / альтернативы
       "startpage.com","searx.be","qwant.com","brave.com","search.brave.com",
-      // AI/LLM чаты
       "mistral.ai","cohere.com","groq.com","together.ai","fireworks.ai","ollama.com"
     ];
 
     /* ============================================================
-       ИСТОЧНИКИ ДЛЯ АВТООБНОВЛЕНИЯ — ПРАВИЛЬНОЕ РАЗДЕЛЕНИЕ
+       ИСТОЧНИКИ ДЛЯ АВТООБНОВЛЕНИЯ — СБАЛАНСИРОВАННОЕ РАЗДЕЛЕНИЕ
 
        RU (direct / ISP) = БЕЛЫЕ списки (доступные в РФ → идут напрямую)
        VPN (AmneziaWG) = ЗАБЛОКИРОВАННЫЕ в РФ + зарубежные сервисы
+
+       Важно: ru-direct файлы находятся в RELEASES (releases/latest/download),
+       а не в ветке release.
        ============================================================ */
     const DOMAIN_SOURCES = {
       ru: {
         limit: 5000,
         urls: [
-          // hxehex whitelist — белые списки РФ (доступные в РФ → идут напрямую через ISP)
+          // 1. hxehex whitelist — базовый белый список (SNI для мобильных сетей)
           "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
-          // v2fly category-ru — российские домены
+          // 2. v2fly category-ru — российские домены
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ru",
-          // iplist russia — домены, разрешённые в РФ (белый список)
-          "https://russia.iplist.opencck.org/?format=text&data=domains"
+          // 3. iplist russia — белый список РФ
+          "https://russia.iplist.opencck.org/?format=text&data=domains",
+          // 4. ru-direct (ru-lite) — банки, госуслуги, VK, Mail.ru, MAX, Rutube (из releases)
+          "https://github.com/kyoresuas/ru-direct/releases/latest/download/ru-lite.keenetic-cli.txt",
+          // 5. ru-direct (ru-standard) — плюс Ozon, WB, Яндекс, Авито, 2ГИС, стриминги (из releases)
+          "https://github.com/kyoresuas/ru-direct/releases/latest/download/ru-standard.keenetic-cli.txt",
+          // 6. Noktomezo whitelist — курируемый белый список (обновляется каждые 3 часа)
+          "https://raw.githubusercontent.com/Noktomezo/RussiaFancyLists/main/lists/whitelist/domains/domains.lst"
         ]
       },
       vpn: {
         limit: 5000,
         urls: [
-          // runetfreedom — домены, заблокированные в РФ (нужен VPN)
+          // 1. runetfreedom blocked — заблокированные в РФ
           "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/ru-blocked.txt",
-          // antifilter — заблокированные в РФ
+          // 2. antifilter — заблокированные в РФ
           "https://community.antifilter.download/list/domains.lst",
-          "https://community.antifilter.download/list/community.lst",
-          // iplist — заблокированные домены
-          "https://iplist.opencck.org/?format=text&data=domains",
-          // v2fly категории зарубежных сервисов
+          // 3. v2fly — целевые зарубежные сервисы (категории, а не всё подряд)
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/telegram",
           "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/discord",
@@ -2421,114 +1462,24 @@ system configuration save</pre>
     };
 
     const ERRORS = [
-      {
-        cat: "Подключение",
-        title: "Пир не зелёный / нет handshake",
-        text: "Проверьте, что в .conf указан правильный Endpoint (IP и порт до 9999), а на VPS открыт UDP-порт. Убедитесь, что после импорта .conf в Keenetic выполнены команды interface ... wireguard asc ... и system configuration save. Если параметры не применились, пир останется жёлтым или серым.",
-        keywords: ["пир", "зелёный", "handshake", "туннель", "подключение", "endpoint", "порт"]
-      },
-      {
-        cat: "Подключение",
-        title: "IP сервера недоступен из России (SSH timeout)",
-        text: "Напишите в поддержку хостера с запросом на смену IP-адреса либо удалите сервер в панели (отметив недоступность по SSH из РФ) и создайте новый. После смены IP обновите Endpoint в конфигурации и переимпортируйте .conf на роутере.",
-        keywords: ["ssh", "ip", "недоступен", "vps", "таймаут", "timeout", "сервер"]
-      },
-      {
-        cat: "Подключение",
-        title: "AmneziaWG 1.5 / 2.0 не работает на KeeneticOS 5.хх",
-        text: "Для KeeneticOS 5.хх используйте AmneziaWG Legacy (1.0) и клиент Amnezia 4.8.11.4. Более новые параметры обфускации (AWG 1.5/2.0) роутер может не принять. Пересоздайте сервер с протоколом AmneziaWG 1.0 и экспортируйте оригинальный .conf.",
-        keywords: ["legacy", "1.0", "1.5", "2.0", "amnezia", "версия", "прошивка"]
-      },
-      {
-        cat: "Подключение",
-        title: "MTU и фрагментация: сайты не открываются",
-        text: "Если пинг идёт, но страницы не загружаются или открываются частично — проблема в MTU. Уменьшите MTU WireGuard-интерфейса до 1420 или 1380 в настройках подключения и сохраните конфигурацию. Проверьте доступ к сайтам после переподключения.",
-        keywords: ["mtu", "фрагментация", "сайты", "пинг", "1380", "1420"]
-      },
-      {
-        cat: "Обновление",
-        title: "После обновления прошивки (5.2) пир не зелёный",
-        text: "Обновление KeeneticOS может сбросить применённые через CLI параметры AmneziaWG. Заново выполните команду interface <имя> wireguard asc ... с параметрами из .conf и обязательно сохраните: system configuration save. Затем включите подключение WireGuard.",
-        keywords: ["обновление", "прошивка", "5.2", "keeneticos", "пир", "сброс", "wireguard"]
-      },
-      {
-        cat: "Обновление",
-        title: "Ошибка 203 при установке компонента WireGuard VPN",
-        text: "Ошибка 203 в KeeneticOS обычно связана с установкой компонента: проверьте версию прошивки (нужна 5.хх или новее), наличие интернета на роутере и переустановите компонент «WireGuard VPN» в разделе «Управление компонентами». После установки перезагрузите роутер.",
-        keywords: ["203", "ошибка", "компонент", "wireguard", "установка", "keenetic"]
-      },
-      {
-        cat: "Приложение",
-        title: "AmneziaVPN не подключается к серверу при установке",
-        text: "Убедитесь, что используется чистая Ubuntu 24.04 без панелей управления, логин root и верный пароль, SSH-порт 22 доступен. Проверьте, что версия клиента — 4.8.11.4 (для Legacy 1.0). При ошибке доступа пересоздайте сервер и повторите установку.",
-        keywords: ["amnezia", "приложение", "установка", "root", "пароль", "ubuntu", "ssh"]
-      },
-      {
-        cat: "Приложение",
-        title: "Не удаётся экспортировать .conf",
-        text: "В настройках сервера AmneziaVPN откройте «Поделиться» и выберите именно «Оригинальный формат AmneziaWG» — это и есть файл .conf с параметрами Jc, Jmin, Jmax, S1, S2, H1–H4. Формат для других клиентов Keenetic не подойдёт.",
-        keywords: ["conf", "экспорт", "поделиться", "формат", "amneziawg"]
-      },
-      {
-        cat: "Маршрутизация",
-        title: "Банк или российский сайт открывается через VPN",
-        text: "Проверьте, что домены сервиса входят в один из списков РУ, для этого списка создан маршрут DNS с интерфейсом провайдера (не Amnezia) и правило активно. Также убедитесь, что DNS на устройстве не уходит в обход роутера.",
-        keywords: ["банк", "сайт", "исключения", "ру", "маршрут", "dns", "провайдер"]
-      },
-      {
-        cat: "Маршрутизация",
-        title: "Весь трафик устройства идёт через VPN",
-        text: "Создайте отдельную политику «Только провайдер» (отметьте только подключение к провайдеру) и во вкладке «Применение политик» назначьте её нужному устройству. После этого его трафик, включая торренты, пойдёт напрямую.",
-        keywords: ["политика", "устройство", "торренты", "провайдер", "применение", "напрямую"]
-      },
-      {
-        cat: "Маршрутизация",
-        title: "Часть исключений работает, а часть нет",
-        text: "В KeeneticOS для каждого списка доменных имён нужен отдельный маршрут DNS через провайдера. Если вы объединили все домены в один список длиннее 300 строк, он мог не примениться — используйте чанки из генератора и заведите по списку на каждый файл.",
-        keywords: ["исключения", "списки", "маршруты", "300", "чанки", "генератор"]
-      },
-      {
-        cat: "Маршрутизация",
-        title: "Лимит 300 строк на список доменов",
-        text: "KeeneticOS вмещает до 300 строк в одном списке доменных имён. Генератор автоматически делит домены на файлы по 300 строк — добавляйте каждый файл отдельным списком и создавайте для него отдельное правило через провайдера.",
-        keywords: ["300", "лимит", "генератор", "список", "строк"]
-      },
-      {
-        cat: "DNS и IPv6",
-        title: "IPv6 пускает трафик мимо туннеля",
-        text: "Если провайдер выдаёт IPv6, а туннель его не поддерживает, часть трафика может идти в обход VPN. Откройте «Кабель Ethernet» → активное подключение → IPv6: «Не используется» и сохраните настройки.",
-        keywords: ["ipv6", "трафик", "туннель", "провайдер", "ethernet"]
-      },
-      {
-        cat: "DNS и IPv6",
-        title: "Доменные правила не срабатывают на устройстве",
-        text: "DNS-запросы устройства должны идти через роутер. Отключите «Частный/Персональный DNS» на Android, на iPhone/iPad переключите DNS в режим «Автоматически», на Windows включите автоматическое получение DNS, на macOS удалите вручную прописанные DNS-серверы.",
-        keywords: ["dns", "android", "iphone", "windows", "macos", "правила", "устройство"]
-      },
-      {
-        cat: "DNS и IPv6",
-        title: "Утечка DNS: 2IP показывает провайдера",
-        text: "Выключите защищённый DNS (DoH) в браузере, отключите сторонние DNS-утилиты и «Частный узел iCloud». Переподключитесь к Wi-Fi, перезапустите браузер и проверьте на 2IP: зарубежный IP должен идти через VPN, а российские сайты открываться напрямую.",
-        keywords: ["dns", "утечка", "2ip", "doh", "icloud", "браузер"]
-      },
-      {
-        cat: "Генератор",
-        title: "Дубли доменов и www",
-        text: "Генератор очищает пробелы, пустые строки и повторяющиеся записи. Нажмите «Очистить дубли», чтобы нормализовать список перед разбиением на чанки. Строки с протоколом (http://) и путями обрезаются до домена.",
-        keywords: ["дубли", "генератор", "www", "очистка", "домены"]
-      },
-      {
-        cat: "Генератор",
-        title: "Автообновление не срабатывает",
-        text: "Автообновление обращается к raw.githubusercontent.com и community.antifilter.download. Убедитесь, что включён тумблер «Автообновление раз в 24 ч», сеть не блокирует эти адреса и CSP страницы не мешает запросам. Проверьте вручную кнопками «Автообновить РУ/VPN».",
-        keywords: ["автообновление", "github", "antifilter", "сеть", "тумблер"]
-      },
-      {
-        cat: "Генератор",
-        title: "Домены .рф и кириллица",
-        text: "Списки KeeneticOS рассчитаны на латиницу (punycode). Домены вида сайт.рф нужно предварительно преобразовать в xn--… формат. Генератор принимает только домены с латинскими буквами и цифрами и отбрасывает невалидные строки.",
-        keywords: ["рф", "punycode", "кириллица", "генератор", "домены"]
-      }
+      { cat: "Подключение", title: "Пир не зелёный / нет handshake", text: "Проверьте, что в .conf указан правильный Endpoint (IP и порт до 9999), а на VPS открыт UDP-порт. Убедитесь, что после импорта .conf в Keenetic выполнены команды interface ... wireguard asc ... и system configuration save. Если параметры не применились, пир останется жёлтым или серым.", keywords: ["пир", "зелёный", "handshake", "туннель", "подключение", "endpoint", "порт"] },
+      { cat: "Подключение", title: "IP сервера недоступен из России (SSH timeout)", text: "Напишите в поддержку хостера с запросом на смену IP-адреса либо удалите сервер в панели (отметив недоступность по SSH из РФ) и создайте новый. После смены IP обновите Endpoint в конфигурации и переимпортируйте .conf на роутере.", keywords: ["ssh", "ip", "недоступен", "vps", "таймаут", "timeout", "сервер"] },
+      { cat: "Подключение", title: "AmneziaWG 1.5 / 2.0 не работает на KeeneticOS 5.хх", text: "Для KeeneticOS 5.хх используйте AmneziaWG Legacy (1.0) и клиент Amnezia 4.8.11.4. Более новые параметры обфускации (AWG 1.5/2.0) роутер может не принять. Пересоздайте сервер с протоколом AmneziaWG 1.0 и экспортируйте оригинальный .conf.", keywords: ["legacy", "1.0", "1.5", "2.0", "amnezia", "версия", "прошивка"] },
+      { cat: "Подключение", title: "MTU и фрагментация: сайты не открываются", text: "Если пинг идёт, но страницы не загружаются или открываются частично — проблема в MTU. Уменьшите MTU WireGuard-интерфейса до 1420 или 1380 в настройках подключения и сохраните конфигурацию. Проверьте доступ к сайтам после переподключения.", keywords: ["mtu", "фрагментация", "сайты", "пинг", "1380", "1420"] },
+      { cat: "Обновление", title: "После обновления прошивки (5.2) пир не зелёный", text: "Обновление KeeneticOS может сбросить применённые через CLI параметры AmneziaWG. Заново выполните команду interface <имя> wireguard asc ... с параметрами из .conf и обязательно сохраните: system configuration save. Затем включите подключение WireGuard.", keywords: ["обновление", "прошивка", "5.2", "keeneticos", "пир", "сброс", "wireguard"] },
+      { cat: "Обновление", title: "Ошибка 203 при установке компонента WireGuard VPN", text: "Ошибка 203 в KeeneticOS обычно связана с установкой компонента: проверьте версию прошивки (нужна 5.хх или новее), наличие интернета на роутере и переустановите компонент «WireGuard VPN» в разделе «Управление компонентами». После установки перезагрузите роутер.", keywords: ["203", "ошибка", "компонент", "wireguard", "установка", "keenetic"] },
+      { cat: "Приложение", title: "AmneziaVPN не подключается к серверу при установке", text: "Убедитесь, что используется чистая Ubuntu 24.04 без панелей управления, логин root и верный пароль, SSH-порт 22 доступен. Проверьте, что версия клиента — 4.8.11.4 (для Legacy 1.0). При ошибке доступа пересоздайте сервер и повторите установку.", keywords: ["amnezia", "приложение", "установка", "root", "пароль", "ubuntu", "ssh"] },
+      { cat: "Приложение", title: "Не удаётся экспортировать .conf", text: "В настройках сервера AmneziaVPN откройте «Поделиться» и выберите именно «Оригинальный формат AmneziaWG» — это и есть файл .conf с параметрами Jc, Jmin, Jmax, S1, S2, H1–H4. Формат для других клиентов Keenetic не подойдёт.", keywords: ["conf", "экспорт", "поделиться", "формат", "amneziawg"] },
+      { cat: "Маршрутизация", title: "Банк или российский сайт открывается через VPN", text: "Проверьте, что домены сервиса входят в один из списков РУ, для этого списка создан маршрут DNS с интерфейсом провайдера (не Amnezia) и правило активно. Также убедитесь, что DNS на устройстве не уходит в обход роутера.", keywords: ["банк", "сайт", "исключения", "ру", "маршрут", "dns", "провайдер"] },
+      { cat: "Маршрутизация", title: "Весь трафик устройства идёт через VPN", text: "Создайте отдельную политику «Только провайдер» (отметьте только подключение к провайдеру) и во вкладке «Применение политик» назначьте её нужному устройству. После этого его трафик, включая торренты, пойдёт напрямую.", keywords: ["политика", "устройство", "торренты", "провайдер", "применение", "напрямую"] },
+      { cat: "Маршрутизация", title: "Часть исключений работает, а часть нет", text: "В KeeneticOS для каждого списка доменных имён нужен отдельный маршрут DNS через провайдера. Если вы объединили все домены в один список длиннее 300 строк, он мог не примениться — используйте чанки из генератора и заведите по списку на каждый файл.", keywords: ["исключения", "списки", "маршруты", "300", "чанки", "генератор"] },
+      { cat: "Маршрутизация", title: "Лимит 300 строк на список доменов", text: "KeeneticOS вмещает до 300 строк в одном списке доменных имён. Генератор автоматически делит домены на файлы по 300 строк — добавляйте каждый файл отдельным списком и создавайте для него отдельное правило через провайдера.", keywords: ["300", "лимит", "генератор", "список", "строк"] },
+      { cat: "DNS и IPv6", title: "IPv6 пускает трафик мимо туннеля", text: "Если провайдер выдаёт IPv6, а туннель его не поддерживает, часть трафика может идти в обход VPN. Откройте «Кабель Ethernet» → активное подключение → IPv6: «Не используется» и сохраните настройки.", keywords: ["ipv6", "трафик", "туннель", "провайдер", "ethernet"] },
+      { cat: "DNS и IPv6", title: "Доменные правила не срабатывают на устройстве", text: "DNS-запросы устройства должны идти через роутер. Отключите «Частный/Персональный DNS» на Android, на iPhone/iPad переключите DNS в режим «Автоматически», на Windows включите автоматическое получение DNS, на macOS удалите вручную прописанные DNS-серверы.", keywords: ["dns", "android", "iphone", "windows", "macos", "правила", "устройство"] },
+      { cat: "DNS и IPv6", title: "Утечка DNS: 2IP показывает провайдера", text: "Выключите защищённый DNS (DoH) в браузере, отключите сторонние DNS-утилиты и «Частный узел iCloud». Переподключитесь к Wi-Fi, перезапустите браузер и проверьте на 2IP: зарубежный IP должен идти через VPN, а российские сайты открываться напрямую.", keywords: ["dns", "утечка", "2ip", "doh", "icloud", "браузер"] },
+      { cat: "Генератор", title: "Дубли доменов и www", text: "Генератор очищает пробелы, пустые строки и повторяющиеся записи. Нажмите «Очистить дубли», чтобы нормализовать список перед разбиением на чанки. Строки с протоколом (http://) и путями обрезаются до домена.", keywords: ["дубли", "генератор", "www", "очистка", "домены"] },
+      { cat: "Генератор", title: "Автообновление не срабатывает", text: "Автообновление обращается к raw.githubusercontent.com, community.antifilter.download и github.com. Убедитесь, что включён тумблер «Автообновление раз в 24 ч», сеть не блокирует эти адреса и CSP страницы не мешает запросам. Проверьте вручную кнопками «Автообновить РУ/VPN».", keywords: ["автообновление", "github", "antifilter", "сеть", "тумблер"] },
+      { cat: "Генератор", title: "Домены .рф и кириллица", text: "Списки KeeneticOS рассчитаны на латиницу (punycode). Домены вида сайт.рф нужно предварительно преобразовать в xn--… формат. Генератор принимает только домены с латинскими буквами и цифрами и отбрасывает невалидные строки.", keywords: ["рф", "punycode", "кириллица", "генератор", "домены"] }
     ];
 
     function refreshIcons() {
@@ -2644,19 +1595,13 @@ system configuration save</pre>
         refreshIcons();
       });
 
-      if (overlay) {
-        overlay.addEventListener("click", closeSidebar);
-      }
+      if (overlay) overlay.addEventListener("click", closeSidebar);
 
       document.querySelectorAll(".side-link, .mobile-nav-link").forEach((link) => {
         link.addEventListener("click", () => {
           document.querySelectorAll(".side-link").forEach((l) => l.classList.remove("active"));
-          if (link.classList.contains("side-link")) {
-            link.classList.add("active");
-          }
-          if (window.innerWidth < 1024) {
-            closeSidebar();
-          }
+          if (link.classList.contains("side-link")) link.classList.add("active");
+          if (window.innerWidth < 1024) closeSidebar();
         });
       });
     }
@@ -2680,9 +1625,7 @@ system configuration save</pre>
         const anyClosed = panes.some((p) => !p.open);
         panes.forEach((p) => { p.open = anyClosed; });
         const label = toggleAllBtn.querySelector("span.text-xs");
-        if (label) {
-          label.textContent = anyClosed ? "Свернуть все" : "Развернуть все";
-        }
+        if (label) label.textContent = anyClosed ? "Свернуть все" : "Развернуть все";
       });
     }
 
@@ -2704,9 +1647,7 @@ system configuration save</pre>
           if (!m) return;
           const k = m[1].toLowerCase();
           const map = { jc: "Jc", jmin: "Jmin", jmax: "Jmax", s1: "S1", s2: "S2", h1: "H1", h2: "H2", h3: "H3", h4: "H4" };
-          if (map[k]) {
-            result[map[k]] = m[2].replace(/[;#].*$/, "").trim();
-          }
+          if (map[k]) result[map[k]] = m[2].replace(/[;#].*$/, "").trim();
         });
         return result;
       }
@@ -2737,10 +1678,7 @@ system configuration save</pre>
           const file = fileInput.files && fileInput.files[0];
           if (!file) return;
           const reader = new FileReader();
-          reader.onload = () => {
-            textarea.value = String(reader.result || "");
-            update();
-          };
+          reader.onload = () => { textarea.value = String(reader.result || ""); update(); };
           reader.readAsText(file);
         });
       }
@@ -2748,23 +1686,15 @@ system configuration save</pre>
       textarea.addEventListener("input", update);
       if (ifaceInput) ifaceInput.addEventListener("input", update);
 
-      textarea.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        textarea.style.borderColor = "#38bdf8";
-      });
-      textarea.addEventListener("dragleave", () => {
-        textarea.style.borderColor = "";
-      });
+      textarea.addEventListener("dragover", (e) => { e.preventDefault(); textarea.style.borderColor = "#38bdf8"; });
+      textarea.addEventListener("dragleave", () => { textarea.style.borderColor = ""; });
       textarea.addEventListener("drop", (e) => {
         e.preventDefault();
         textarea.style.borderColor = "";
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
-          textarea.value = String(reader.result || "");
-          update();
-        };
+        reader.onload = () => { textarea.value = String(reader.result || ""); update(); };
         reader.readAsText(file);
       });
 
@@ -2785,7 +1715,9 @@ system configuration save</pre>
     let currentChunks = [];
 
     /* ============================================================
-       ОЧИСТКА ДОМЕНОВ — ИСПРАВЛЕН REGEX (поддержка punycode / .рф)
+       ОЧИСТКА ДОМЕНОВ
+       - Исправлен regex (поддержка punycode / .рф)
+       - Исключены .ua домены (ресурсы Украины)
        ============================================================ */
     function getCleanedDomains() {
       const input = document.getElementById("domainInput");
@@ -2801,6 +1733,8 @@ system configuration save</pre>
         if (!d) return;
         // Исправленный regex: допускает punycode (дефисы и цифры в TLD, например xn--p1ai)
         if (!/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/i.test(d)) return;
+        // Исключаем .ua домены (ресурсы Украины)
+        if (d.endsWith(".ua")) return;
         if (seen.has(d)) return;
         seen.add(d);
         result.push(d);
@@ -2883,7 +1817,10 @@ system configuration save</pre>
     }
 
     /* ============================================================
-       ИЗВЛЕЧЕНИЕ ДОМЕНОВ ИЗ ТЕКСТА (обработка domain:/full:, игнор keyword:/regexp:/include:)
+       ИЗВЛЕЧЕНИЕ ДОМЕНОВ ИЗ ТЕКСТА
+       - Обработка domain:/full:
+       - Игнор keyword:/regexp:/include:
+       - Исключение .ua доменов
        ============================================================ */
     function extractDomains(text, limit) {
       const out = new Set();
@@ -2905,7 +1842,10 @@ system configuration save</pre>
           const cleaned = token.replace(/^\.+/, "").replace(/\.+$/, "");
           if (!cleaned || cleaned.indexOf("*") !== -1) continue;
           if (re.test(cleaned)) {
-            out.add(cleaned.toLowerCase());
+            const low = cleaned.toLowerCase();
+            // Исключаем .ua домены (ресурсы Украины)
+            if (low.endsWith(".ua")) continue;
+            out.add(low);
             if (out.size >= limit) return Array.from(out);
           }
         }
@@ -2916,7 +1856,7 @@ system configuration save</pre>
 
     async function fetchSource(url, limit) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -3005,86 +1945,68 @@ system configuration save</pre>
       const AUTO_TARGET_KEY = "keenroute_auto_target";
 
       try {
-        if (autoToggle && localStorage.getItem(AUTO_TOGGLE_KEY) === "1") {
-          autoToggle.checked = true;
-        }
+        if (autoToggle && localStorage.getItem(AUTO_TOGGLE_KEY) === "1") autoToggle.checked = true;
         if (autoTarget) {
           const savedTarget = localStorage.getItem(AUTO_TARGET_KEY);
           if (savedTarget === "vpn" || savedTarget === "ru") autoTarget.value = savedTarget;
         }
       } catch (_) {}
 
-      if (extendedBtn) {
-        extendedBtn.addEventListener("click", () => {
-          domainInput.value = EXTENDED_RU_DOMAINS.join("\n");
-          renderChunks();
-          showToast("Загружен расширенный список РФ");
-        });
-      }
+      if (extendedBtn) extendedBtn.addEventListener("click", () => {
+        domainInput.value = EXTENDED_RU_DOMAINS.join("\n");
+        renderChunks();
+        showToast("Загружен расширенный список РФ");
+      });
 
-      if (compactBtn) {
-        compactBtn.addEventListener("click", () => {
-          domainInput.value = COMPACT_RU_DOMAINS.join("\n");
-          renderChunks();
-          showToast("Загружен базовый список РФ");
-        });
-      }
+      if (compactBtn) compactBtn.addEventListener("click", () => {
+        domainInput.value = COMPACT_RU_DOMAINS.join("\n");
+        renderChunks();
+        showToast("Загружен базовый список РФ");
+      });
 
-      if (vpnBtn) {
-        vpnBtn.addEventListener("click", () => {
-          domainInput.value = VPN_DOMAINS.join("\n");
-          renderChunks();
-          showToast("Загружен список доменов для VPN");
-        });
-      }
+      if (vpnBtn) vpnBtn.addEventListener("click", () => {
+        domainInput.value = VPN_DOMAINS.join("\n");
+        renderChunks();
+        showToast("Загружен список доменов для VPN");
+      });
 
-      if (updateBtn) {
-        updateBtn.addEventListener("click", () => {
-          renderChunks();
-          showToast("Списки обновлены");
-        });
-      }
+      if (updateBtn) updateBtn.addEventListener("click", () => {
+        renderChunks();
+        showToast("Списки обновлены");
+      });
 
-      if (dedupeBtn) {
-        dedupeBtn.addEventListener("click", () => {
-          const cleaned = getCleanedDomains();
-          domainInput.value = cleaned.join("\n");
-          renderChunks();
-          showToast("Дубли удалены (" + cleaned.length + " доменов)");
-        });
-      }
+      if (dedupeBtn) dedupeBtn.addEventListener("click", () => {
+        const cleaned = getCleanedDomains();
+        domainInput.value = cleaned.join("\n");
+        renderChunks();
+        showToast("Дубли удалены (" + cleaned.length + " доменов)");
+      });
 
-      if (downloadAllBtn) {
-        downloadAllBtn.addEventListener("click", () => {
-          if (!currentChunks.length) {
-            showToast("Нет списков для скачивания", "error");
-            return;
-          }
-          currentChunks.forEach((chunk, idx) => {
-            setTimeout(() => {
-              const mime = chunk.filename.endsWith(".json") ? "application/json" : "text/plain";
-              downloadFile(chunk.filename, chunk.content, mime);
-            }, idx * 150);
-          });
-          showToast("Скачивание файлов: " + currentChunks.length);
+      if (downloadAllBtn) downloadAllBtn.addEventListener("click", () => {
+        if (!currentChunks.length) {
+          showToast("Нет списков для скачивания", "error");
+          return;
+        }
+        currentChunks.forEach((chunk, idx) => {
+          setTimeout(() => {
+            const mime = chunk.filename.endsWith(".json") ? "application/json" : "text/plain";
+            downloadFile(chunk.filename, chunk.content, mime);
+          }, idx * 150);
         });
-      }
+        showToast("Скачивание файлов: " + currentChunks.length);
+      });
 
       if (autoRuBtn) autoRuBtn.addEventListener("click", () => loadFromSources("ru"));
       if (autoVpnBtn) autoVpnBtn.addEventListener("click", () => loadFromSources("vpn"));
 
-      if (autoToggle) {
-        autoToggle.addEventListener("change", () => {
-          try { localStorage.setItem(AUTO_TOGGLE_KEY, autoToggle.checked ? "1" : "0"); } catch (_) {}
-          if (autoToggle.checked) checkAutoUpdate();
-        });
-      }
+      if (autoToggle) autoToggle.addEventListener("change", () => {
+        try { localStorage.setItem(AUTO_TOGGLE_KEY, autoToggle.checked ? "1" : "0"); } catch (_) {}
+        if (autoToggle.checked) checkAutoUpdate();
+      });
 
-      if (autoTarget) {
-        autoTarget.addEventListener("change", () => {
-          try { localStorage.setItem(AUTO_TARGET_KEY, autoTarget.value); } catch (_) {}
-        });
-      }
+      if (autoTarget) autoTarget.addEventListener("change", () => {
+        try { localStorage.setItem(AUTO_TARGET_KEY, autoTarget.value); } catch (_) {}
+      });
 
       let renderTimer = null;
       const scheduleRender = () => {
@@ -3170,9 +2092,7 @@ system configuration save</pre>
         });
       });
 
-      if (searchInput) {
-        searchInput.addEventListener("input", renderErrors);
-      }
+      if (searchInput) searchInput.addEventListener("input", renderErrors);
 
       renderErrors();
     }
