@@ -2161,44 +2161,57 @@ system configuration save</pre>
     });
   </script>
 <script>
-/* KeenRoute: раздельные списки РУ / VPN. Подключать ПОСЛЕ основного скрипта. */
+/* KeenRoute генератор v3: два режима и наборы по категориям */
 (function () {
   const V2 = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/";
-  const SRC = {
-    ru: [V2 + "category-ru",
-      "https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt",
-      "https://russia.iplist.opencck.org/?format=text&data=domains"],
-    vpn: ["google", "youtube", "telegram", "discord", "twitter", "meta", "openai"].map(n => V2 + n)
+  const v = s => s.split(" ").map(n => V2 + n);
+  // [название, источники, выбрано по умолчанию]
+  const CATS = {
+    ru: [
+      ["Банки и финансы", v("category-bank-ru"), 1], ["Госуслуги", v("category-gov-ru"), 1],
+      ["Магазины", v("category-ecommerce-ru category-retail-ru"), 1], ["Кино и развлечения", v("category-entertainment-ru"), 1],
+      ["СМИ", v("category-media-ru category-tech-media-ru"), 1], ["Путешествия", v("category-travel-ru"), 1],
+      ["Медицина", v("category-medicine-ru"), 1], ["Образование", v("category-education-ru"), 1],
+      ["Форумы", v("category-forums-ru"), 1], ["Нейросети РФ", v("category-ai-ru"), 1],
+      ["Белый список (мобильный интернет)", ["https://raw.githubusercontent.com/hxehex/russia-mobile-internet-whitelist/main/whitelist.txt"], 1],
+      ["Все из category-ru", v("category-ru"), 1]
+    ],
+    vpn: [
+      ["YouTube", v("youtube"), 1], ["Соцсети", v("meta twitter tiktok"), 1], ["Мессенджеры", v("telegram discord"), 1],
+      ["Нейросети", v("category-ai-!cn"), 1], ["Google", v("google"), 0], ["Музыка и стриминг", v("spotify netflix twitch"), 0],
+      ["Развлечения (все)", v("category-entertainment"), 0], ["Новости и СМИ", v("category-media"), 0],
+      ["Игры", v("category-games"), 0], ["Разработка", v("category-dev"), 0], ["GitHub и JetBrains", v("github jetbrains"), 0],
+      ["Учёба и наука", v("category-scholar-!cn"), 0], ["Магазины", v("category-ecommerce"), 0], ["Финансы", v("category-finance"), 0],
+      ["Криптовалюта", v("category-cryptocurrency"), 0], ["VPN и прокси", v("category-vpnservices category-anticensorship"), 0],
+      ["Проверка скорости", v("category-speedtest"), 0], ["18+", v("category-porn"), 0]
+    ]
   };
-  const NAME = { ru: "РУ", vpn: "VPN" };
-  const buf = { ru: "", vpn: "" };
-  let tab = "ru";
+  const NAME = { ru: "РУ", vpn: "VPN" }, buf = { ru: "", vpn: "" };
+  let tab = "ru", saved = {};
+  try { saved = JSON.parse(localStorage.getItem("keenroute_cats") || "{}"); } catch (_) {}
+  const on = {};
+  for (const k in CATS) on[k] = new Set(saved[k] || CATS[k].filter(c => c[2]).map(c => c[0]));
   const $ = id => document.getElementById(id);
-  const isUa = d => /\.(ua|xn--j1amh)$/.test(d);
-  const inSet = (d, set) => d.split(".").some((_, i, p) => i < p.length - 1 && set.has(p.slice(i).join(".")));
-  // убирает поддомены, если в списке уже есть родительский домен
-  const collapse = list => {
-    const set = new Set(list);
-    return list.filter(d => !inSet(d.slice(d.indexOf(".") + 1), set));
-  };
+  const RU_TLD = /\.(ru|su|xn--p1ai)$/, UA_TLD = /\.(ua|xn--j1amh)$/;
+  const inSet = (d, s) => d.split(".").some((_, i, p) => i < p.length - 1 && s.has(p.slice(i).join(".")));
   const ruSet = () => new Set([...EXTENDED_RU_DOMAINS, ...buf.ru.split("\n")].filter(Boolean));
-
+  // общий фильтр: без .ua; в VPN без РУ; без лишних поддоменов
+  function clean(list, kind) {
+    list = [...new Set(list)].filter(d => !UA_TLD.test(d));
+    if (kind === "vpn") { const ru = ruSet(); list = list.filter(d => !RU_TLD.test(d) && !inSet(d, ru)); }
+    const s = new Set(list);
+    return list.filter(d => !inSet(d.slice(d.indexOf(".") + 1), s));
+  }
   const baseClean = getCleanedDomains;
-  getCleanedDomains = function () {
-    let list = baseClean().filter(d => !isUa(d));
-    if (tab === "vpn") { const ru = ruSet(); list = list.filter(d => !inSet(d, ru)); }
-    return collapse(list);
-  };
+  getCleanedDomains = () => clean(baseClean(), tab);
 
-  // v2fly: раскрывает include:, пропускает рекламу, keyword и regexp
   async function load(url, seen) {
     if (seen.has(url)) return [];
     seen.add(url);
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 15000);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
     let text;
     try {
-      const r = await fetch(url, { signal: ctl.signal, cache: "no-store" });
+      const r = await fetch(url, { signal: ctl.signal });
       if (!r.ok) throw new Error("HTTP " + r.status);
       text = await r.text();
     } finally { clearTimeout(timer); }
@@ -2207,13 +2220,18 @@ system configuration save</pre>
       line = line.replace(/#.*$/, "").trim();
       if (!line || /@ads\b/.test(line)) return;
       const inc = line.match(/^include:(\S+)/);
-      if (inc) nested.push(load(V2 + inc[1], seen));
-      else plain.push(line);
+      if (!inc) plain.push(line);
+      else if (!/blocked/.test(inc[1])) nested.push(load(V2 + inc[1], seen)); // заблокированное не пускаем напрямую
     });
     const sub = await Promise.allSettled(nested);
-    return extractDomains(plain.join("\n"), 50000)
-      .concat(...sub.map(s => s.status === "fulfilled" ? s.value : []));
+    return extractDomains(plain.join("\n"), 50000).concat(...sub.map(s => s.status === "fulfilled" ? s.value : []));
   }
+
+  function chips() {
+    $("catBox").innerHTML = CATS[tab].map(c => '<label class="check-label tile px-3 py-2"><input type="checkbox" value="' +
+      escHtml(c[0]) + '"' + (on[tab].has(c[0]) ? " checked" : "") + '><span>' + escHtml(c[0]) + '</span></label>').join("");
+  }
+  const remember = () => { try { localStorage.setItem("keenroute_cats", JSON.stringify({ ru: [...on.ru], vpn: [...on.vpn] })); } catch (_) {} };
 
   function show(kind) {
     buf[tab] = $("domainInput").value;
@@ -2221,42 +2239,47 @@ system configuration save</pre>
     $("domainInput").value = buf[tab];
     $("filePrefix").value = tab + "_domains";
     ["ru", "vpn"].forEach(k => $("tab-" + k).className = "btn btn-sm " + (k === tab ? "btn-orange" : "btn-soft"));
+    chips();
     renderChunks();
   }
 
   loadFromSources = async function (kind) {
     show(kind);
+    const urls = CATS[kind].filter(c => on[kind].has(c[0])).flatMap(c => c[1]);
+    if (!urls.length) return showToast("Выберите хотя бы одну категорию", "error");
     showToast("Загрузка: " + NAME[kind]);
     const seen = new Set();
-    const res = await Promise.allSettled(SRC[kind].map(u => load(u, seen)));
+    const res = await Promise.allSettled(urls.map(u => load(u, seen)));
     let list = [].concat(...res.map(r => r.status === "fulfilled" ? r.value : []));
     if (!list.length) return showToast("Источники недоступны: " + NAME[kind], "error");
-    const failed = res.filter(r => r.status === "rejected").length;
     if (kind === "ru") list = EXTENDED_RU_DOMAINS.concat(list);
-    list = [...new Set(list)].filter(d => !isUa(d));
-    if (kind === "vpn") { const ru = ruSet(); list = list.filter(d => !inSet(d, ru)); }
+    list = clean(list, kind);
     const max = parseInt($(kind === "ru" ? "limitRu" : "limitVpn").value, 10);
-    list = collapse(list);
-    if (max > 0) list = list.slice(0, max);   // лимит теперь на весь список
+    if (max > 0) list = list.slice(0, max);
     buf[kind] = list.join("\n");
     if (tab === kind) { $("domainInput").value = buf[kind]; renderChunks(); }
     lastSync[kind] = Date.now();
     try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(lastSync)); } catch (_) {}
-    $("lastSyncInfo").textContent = NAME[kind] + ": " + list.length + " доменов" +
-      (failed ? ", не загрузилось источников: " + failed : "");
+    const failed = res.filter(r => r.status === "rejected").length;
+    $("lastSyncInfo").textContent = "v3 • " + NAME[kind] + ": " + list.length + " доменов" + (failed ? ", не загрузилось: " + failed : "");
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    const bar = document.createElement("div");
-    bar.className = "flex gap-2";
-    bar.innerHTML = '<button type="button" id="tab-ru">Список РУ (напрямую)</button><button type="button" id="tab-vpn">Список VPN</button>';
-    $("domainInput").before(bar);
+    const box = document.createElement("div");
+    box.className = "space-y-3";
+    box.innerHTML = '<div class="flex flex-wrap gap-2"><button type="button" id="tab-ru">Всё, кроме российских (список РУ)</button><button type="button" id="tab-vpn">Только выбранные через VPN</button></div>' +
+      '<div id="catBox" class="flex flex-wrap gap-2"></div><div class="flex flex-wrap gap-2"><button type="button" id="catAll" class="btn btn-soft btn-sm">Выбрать все</button><button type="button" id="catNone" class="btn btn-soft btn-sm">Снять все</button><button type="button" id="catBuild" class="btn btn-blue btn-sm">Собрать списки</button></div>';
+    $("domainInput").before(box);
     $("tab-ru").onclick = () => show("ru");
     $("tab-vpn").onclick = () => show("vpn");
-    // пресет сначала открывает свою вкладку, затем заполняет её
+    $("catBox").onchange = e => { on[tab][e.target.checked ? "add" : "delete"](e.target.value); remember(); };
+    $("catAll").onclick = () => { on[tab] = new Set(CATS[tab].map(c => c[0])); remember(); chips(); };
+    $("catNone").onclick = () => { on[tab] = new Set(); remember(); chips(); };
+    $("catBuild").onclick = () => loadFromSources(tab);
     [["loadExtendedPresetBtn", "ru"], ["loadCompactPresetBtn", "ru"], ["loadVpnPresetBtn", "vpn"]]
       .forEach(([id, k]) => $(id).addEventListener("click", () => show(k), true));
     show("ru");
+    $("lastSyncInfo").textContent = "Генератор v3";
   });
 })();
 </script>
